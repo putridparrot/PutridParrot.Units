@@ -72,6 +72,46 @@ namespace PutridParrot.Units.Tests
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
+		[Property]
+		public void FromDynesToPoundsForceAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Force.Dynes.ToPoundsForce(value);
+				var convertBack = Force.PoundsForce.ToDynes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(812500.0, 1.826572662685)]
+		[TestCase(4219500.0, 9.485813354092)]
+		[TestCase(1.1e+6, 2.472898374097)]
+		public void ConvertKnownDynesToPoundsForce(double input, double expectation)
+		{
+			var result = Force.Dynes.ToPoundsForce(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromDynesToKilonewtonsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Force.Dynes.ToKilonewtons(value);
+				var convertBack = Force.Kilonewtons.ToDynes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7e+8, 6.7)]
+		[TestCase(1.234e+8, 1.234)]
+		[TestCase(3.66e+8, 3.66)]
+		public void ConvertKnownDynesToKilonewtons(double input, double expectation)
+		{
+			var result = Force.Dynes.ToKilonewtons(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 	}
 	public class KilogramforceTests
 	{
@@ -132,6 +172,149 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownKilogramforceToPoundals(double input, double expectation)
 		{
 			var result = Force.Kilogramforce.ToPoundals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilogramforceToPoundsForceAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Force.Kilogramforce.ToPoundsForce(value);
+				var convertBack = Force.PoundsForce.ToKilogramforce(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(150.0, 330.6933932773)]
+		[TestCase(3.3, 7.275254652101)]
+		[TestCase(71.3, 157.1895929378)]
+		public void ConvertKnownKilogramforceToPoundsForce(double input, double expectation)
+		{
+			var result = Force.Kilogramforce.ToPoundsForce(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilogramforceToKilonewtonsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Force.Kilogramforce.ToKilonewtons(value);
+				var convertBack = Force.Kilonewtons.ToKilogramforce(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(366.0, 3.5892339)]
+		[TestCase(987.6, 9.68504754)]
+		[TestCase(713.0, 6.99214145)]
+		public void ConvertKnownKilogramforceToKilonewtons(double input, double expectation)
+		{
+			var result = Force.Kilogramforce.ToKilonewtons(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class KilonewtonsTests
+	{
+		[Property]
+		public void FromKilonewtonsToNewtonsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Force.Kilonewtons.ToNewtons(value);
+				var convertBack = Force.Newtons.ToKilonewtons(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(25.0, 25000.0)]
+		[TestCase(12.0, 12000.0)]
+		[TestCase(150.0, 150000.0)]
+		public void ConvertKnownKilonewtonsToNewtons(double input, double expectation)
+		{
+			var result = Force.Kilonewtons.ToNewtons(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilonewtonsToDynesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Force.Kilonewtons.ToDynes(value);
+				var convertBack = Force.Dynes.ToKilonewtons(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.001234, 123400.0)]
+		[TestCase(0.00713, 713000.0)]
+		[TestCase(0.0025, 250000.0)]
+		public void ConvertKnownKilonewtonsToDynes(double input, double expectation)
+		{
+			var result = Force.Kilonewtons.ToDynes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilonewtonsToPoundalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Force.Kilonewtons.ToPoundals(value);
+				var convertBack = Force.Poundals.ToKilonewtons(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.1, 7956.315236331)]
+		[TestCase(123.4, 892553.9092393)]
+		[TestCase(7.89, 57068.47928605)]
+		public void ConvertKnownKilonewtonsToPoundals(double input, double expectation)
+		{
+			var result = Force.Kilonewtons.ToPoundals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilonewtonsToKilogramforceAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Force.Kilonewtons.ToKilogramforce(value);
+				var convertBack = Force.Kilogramforce.ToKilonewtons(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7, 683.2098626952)]
+		[TestCase(64.0, 6526.183763059)]
+		[TestCase(4.5, 458.8722958401)]
+		public void ConvertKnownKilonewtonsToKilogramforce(double input, double expectation)
+		{
+			var result = Force.Kilonewtons.ToKilogramforce(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilonewtonsToPoundsForceAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Force.Kilonewtons.ToPoundsForce(value);
+				var convertBack = Force.PoundsForce.ToKilonewtons(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(55.55, 12488.13678919)]
+		[TestCase(2.5, 562.0223577493)]
+		[TestCase(123.4, 27741.4235785)]
+		public void ConvertKnownKilonewtonsToPoundsForce(double input, double expectation)
+		{
+			var result = Force.Kilonewtons.ToPoundsForce(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -198,6 +381,46 @@ namespace PutridParrot.Units.Tests
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
+		[Property]
+		public void FromNewtonsToPoundsForceAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Force.Newtons.ToPoundsForce(value);
+				var convertBack = Force.PoundsForce.ToNewtons(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(17.0, 3.821752032695)]
+		[TestCase(8.1, 1.820952439108)]
+		[TestCase(33.0, 7.41869512229)]
+		public void ConvertKnownNewtonsToPoundsForce(double input, double expectation)
+		{
+			var result = Force.Newtons.ToPoundsForce(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromNewtonsToKilonewtonsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Force.Newtons.ToKilonewtons(value);
+				var convertBack = Force.Kilonewtons.ToNewtons(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1200.0, 1.2)]
+		[TestCase(4219.5, 4.2195)]
+		[TestCase(5080.0, 5.08)]
+		public void ConvertKnownNewtonsToKilonewtons(double input, double expectation)
+		{
+			var result = Force.Newtons.ToKilonewtons(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 	}
 	public class PoundalsTests
 	{
@@ -258,6 +481,149 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownPoundalsToKilogramforce(double input, double expectation)
 		{
 			var result = Force.Poundals.ToKilogramforce(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPoundalsToPoundsForceAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Force.Poundals.ToPoundsForce(value);
+				var convertBack = Force.PoundsForce.ToPoundals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(36.6, 1.137562776279)]
+		[TestCase(110.0, 3.418904518872)]
+		[TestCase(45.0, 1.398642757721)]
+		public void ConvertKnownPoundalsToPoundsForce(double input, double expectation)
+		{
+			var result = Force.Poundals.ToPoundsForce(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPoundalsToKilonewtonsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Force.Poundals.ToKilonewtons(value);
+				var convertBack = Force.Kilonewtons.ToPoundals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(11000.0, 1.520804498136)]
+		[TestCase(50800.0, 7.023351682301)]
+		[TestCase(64000.0, 8.848317080064)]
+		public void ConvertKnownPoundalsToKilonewtons(double input, double expectation)
+		{
+			var result = Force.Poundals.ToKilonewtons(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class PoundsForceTests
+	{
+		[Property]
+		public void FromPoundsForceToNewtonsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Force.PoundsForce.ToNewtons(value);
+				var convertBack = Force.Newtons.ToPoundsForce(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(42.195, 187.6927110559)]
+		[TestCase(6.7, 29.80308482225)]
+		[TestCase(90.9, 404.3433448272)]
+		public void ConvertKnownPoundsForceToNewtons(double input, double expectation)
+		{
+			var result = Force.PoundsForce.ToNewtons(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPoundsForceToDynesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Force.PoundsForce.ToDynes(value);
+				var convertBack = Force.Dynes.ToPoundsForce(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.45, 200169.9726867)]
+		[TestCase(0.9876, 439306.3667231)]
+		[TestCase(1.7, 756197.6745943)]
+		public void ConvertKnownPoundsForceToDynes(double input, double expectation)
+		{
+			var result = Force.PoundsForce.ToDynes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPoundsForceToPoundalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Force.PoundsForce.ToPoundals(value);
+				var convertBack = Force.Poundals.ToPoundsForce(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(333.0, 10713.95816929)]
+		[TestCase(42.195, 1357.583978839)]
+		[TestCase(36.6, 1177.570177165)]
+		public void ConvertKnownPoundsForceToPoundals(double input, double expectation)
+		{
+			var result = Force.PoundsForce.ToPoundals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPoundsForceToKilogramforceAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Force.PoundsForce.ToKilogramforce(value);
+				var convertBack = Force.Kilogramforce.ToPoundsForce(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.3, 1.496854821)]
+		[TestCase(36.6, 16.601480742)]
+		[TestCase(7.89, 3.5788437993)]
+		public void ConvertKnownPoundsForceToKilogramforce(double input, double expectation)
+		{
+			var result = Force.PoundsForce.ToKilogramforce(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPoundsForceToKilonewtonsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Force.PoundsForce.ToKilonewtons(value);
+				var convertBack = Force.Kilonewtons.ToPoundsForce(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(713.0, 3.171582011681)]
+		[TestCase(1200.0, 5.337865938313)]
+		[TestCase(812.5, 3.614180062399)]
+		public void ConvertKnownPoundsForceToKilonewtons(double input, double expectation)
+		{
+			var result = Force.PoundsForce.ToKilonewtons(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 

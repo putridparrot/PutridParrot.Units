@@ -33,6 +33,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromBitsToKibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bits.ToKibibits(value);
+				var convertBack = DataStorage.Kibibits.ToBits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(67.0, 0.0654297)]
+		[TestCase(90112.0, 88.0)]
+		[TestCase(900.0, 0.878906)]
+		public void ConvertKnownBitsToKibibits(double input, double expectation)
+		{
+			var result = DataStorage.Bits.ToKibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromBitsToMegabitsAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -49,6 +69,26 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownBitsToMegabits(double input, double expectation)
 		{
 			var result = DataStorage.Bits.ToMegabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBitsToMebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bits.ToMebibits(value);
+				var convertBack = DataStorage.Mebibits.ToBits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(83886.08, 0.08)]
+		[TestCase(100900.0, 0.0962257385)]
+		[TestCase(9437.184, 0.009)]
+		public void ConvertKnownBitsToMebibits(double input, double expectation)
+		{
+			var result = DataStorage.Bits.ToMebibits(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -73,6 +113,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromBitsToGibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bits.ToGibibits(value);
+				var convertBack = DataStorage.Gibibits.ToBits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(107374.182, 0.0001)]
+		[TestCase(800900700.0, 0.745896901935)]
+		[TestCase(96636.76416, 0.00009)]
+		public void ConvertKnownBitsToGibibits(double input, double expectation)
+		{
+			var result = DataStorage.Bits.ToGibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromBitsToTerabitsAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -89,6 +149,86 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownBitsToTerabits(double input, double expectation)
 		{
 			var result = DataStorage.Bits.ToTerabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBitsToTebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bits.ToTebibits(value);
+				var convertBack = DataStorage.Tebibits.ToBits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(989560465.0, 0.0009)]
+		[TestCase(199000990000.0, 0.180990346052567)]
+		[TestCase(1352399302.0, 0.00123)]
+		public void ConvertKnownBitsToTebibits(double input, double expectation)
+		{
+			var result = DataStorage.Bits.ToTebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBitsToPetabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bits.ToPetabits(value);
+				var convertBack = DataStorage.Petabits.ToBits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(800900700600.0, 0.0008009007006)]
+		[TestCase(123456789876543.0, 0.123456789876543002)]
+		[TestCase(4219500000000000.0, 4.2195)]
+		public void ConvertKnownBitsToPetabits(double input, double expectation)
+		{
+			var result = DataStorage.Bits.ToPetabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBitsToPebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bits.ToPebibits(value);
+				var convertBack = DataStorage.Pebibits.ToBits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(123456789800000.0, 0.109651656465814928)]
+		[TestCase(900080007000600.0, 0.799431638221473451)]
+		[TestCase(908012345678890.0, 0.806476970253283243)]
+		public void ConvertKnownBitsToPebibits(double input, double expectation)
+		{
+			var result = DataStorage.Bits.ToPebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBitsToBytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bits.ToBytes(value);
+				var convertBack = DataStorage.Bytes.ToBits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(100.0, 12.5)]
+		[TestCase(980.0, 122.5)]
+		[TestCase(454.4, 56.8)]
+		public void ConvertKnownBitsToBytes(double input, double expectation)
+		{
+			var result = DataStorage.Bits.ToBytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -113,6 +253,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromBitsToKibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bits.ToKibibytes(value);
+				var convertBack = DataStorage.Kibibytes.ToBits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(100000.0, 12.207031)]
+		[TestCase(7372.8, 0.9)]
+		[TestCase(700.0, 0.0854492)]
+		public void ConvertKnownBitsToKibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Bits.ToKibibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromBitsToMegabytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -129,6 +289,26 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownBitsToMegabytes(double input, double expectation)
 		{
 			var result = DataStorage.Bits.ToMegabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBitsToMebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bits.ToMebibytes(value);
+				var convertBack = DataStorage.Mebibytes.ToBits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(800000.0, 0.0953674316)]
+		[TestCase(83886.08, 0.01)]
+		[TestCase(123456.0, 0.0147171021)]
+		public void ConvertKnownBitsToMebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Bits.ToMebibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -153,6 +333,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromBitsToGibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bits.ToGibibytes(value);
+				var convertBack = DataStorage.Gibibytes.ToBits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(800900800.0, 0.0932371243834)]
+		[TestCase(42949673.0, 0.005)]
+		[TestCase(201433966.2, 0.02345)]
+		public void ConvertKnownBitsToGibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Bits.ToGibibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromBitsToTerabytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -173,42 +373,1331 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
-		public void FromBitsToKibibitsAndBack()
+		public void FromBitsToTebibytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
 			{
-				var convertTo = DataStorage.Bits.ToKibibits(value);
-				var convertBack = DataStorage.Kibibits.ToBits(convertTo);
+				var convertTo = DataStorage.Bits.ToTebibytes(value);
+				var convertBack = DataStorage.Tebibytes.ToBits(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(1800.0, 1.757813)]
-		[TestCase(888.0, 0.867188)]
-		[TestCase(7687.0, 7.506836)]
-		public void ConvertKnownBitsToKibibits(double input, double expectation)
+		[TestCase(800999000000.0, 0.0910630433281767)]
+		[TestCase(1234567890800.0, 0.1403541194576974)]
+		[TestCase(791648372.0, 0.00009)]
+		public void ConvertKnownBitsToTebibytes(double input, double expectation)
 		{
-			var result = DataStorage.Bits.ToKibibits(input);
+			var result = DataStorage.Bits.ToTebibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 		[Property]
-		public void FromBitsToMebibitsAndBack()
+		public void FromBitsToPetabytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
 			{
-				var convertTo = DataStorage.Bits.ToMebibits(value);
-				var convertBack = DataStorage.Mebibits.ToBits(convertTo);
+				var convertTo = DataStorage.Bits.ToPetabytes(value);
+				var convertBack = DataStorage.Petabytes.ToBits(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(999888.0, 0.953567505)]
-		[TestCase(1234567.0, 1.17737484)]
-		[TestCase(900800.0, 0.859069824)]
-		public void ConvertKnownBitsToMebibits(double input, double expectation)
+		[TestCase(112233445566.0, 1.402918069575e-5)]
+		[TestCase(7849876480000.0, 0.00098123456)]
+		[TestCase(123456789109876.0, 0.0154320986387344993)]
+		public void ConvertKnownBitsToPetabytes(double input, double expectation)
 		{
-			var result = DataStorage.Bits.ToMebibits(input);
+			var result = DataStorage.Bits.ToPetabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBitsToPebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bits.ToPebibytes(value);
+				var convertBack = DataStorage.Pebibytes.ToBits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(123456789109876.0, 0.013706456981607662)]
+		[TestCase(100000090000.0, 1.1102240238259e-5)]
+		[TestCase(810647932.9267, 0.00000009)]
+		public void ConvertKnownBitsToPebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Bits.ToPebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class BytesTests
+	{
+		[Property]
+		public void FromBytesToBitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bytes.ToBits(value);
+				var convertBack = DataStorage.Bits.ToBytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(812.5, 6500.0)]
+		[TestCase(123.4, 987.2)]
+		[TestCase(55.55, 444.4)]
+		public void ConvertKnownBytesToBits(double input, double expectation)
+		{
+			var result = DataStorage.Bytes.ToBits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBytesToKilobitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bytes.ToKilobits(value);
+				var convertBack = DataStorage.Kilobits.ToBytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(670.0, 5.36)]
+		[TestCase(170.0, 1.36)]
+		[TestCase(987.6, 7.9008)]
+		public void ConvertKnownBytesToKilobits(double input, double expectation)
+		{
+			var result = DataStorage.Bytes.ToKilobits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBytesToKibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bytes.ToKibibits(value);
+				var convertBack = DataStorage.Kibibits.ToBytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(810.0, 6.328125)]
+		[TestCase(700.0, 5.46875)]
+		[TestCase(789.0, 6.1640625)]
+		public void ConvertKnownBytesToKibibits(double input, double expectation)
+		{
+			var result = DataStorage.Bytes.ToKibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBytesToMegabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bytes.ToMegabits(value);
+				var convertBack = DataStorage.Megabits.ToBytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(713000.0, 5.704)]
+		[TestCase(421950.0, 3.3756)]
+		[TestCase(450000.0, 3.6)]
+		public void ConvertKnownBytesToMegabits(double input, double expectation)
+		{
+			var result = DataStorage.Bytes.ToMegabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBytesToMebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bytes.ToMebibits(value);
+				var convertBack = DataStorage.Mebibits.ToBytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.234e+6, 9.414672851563)]
+		[TestCase(555500.0, 4.238128662109)]
+		[TestCase(1.1e+6, 8.392333984375)]
+		public void ConvertKnownBytesToMebibits(double input, double expectation)
+		{
+			var result = DataStorage.Bytes.ToMebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBytesToGigabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bytes.ToGigabits(value);
+				var convertBack = DataStorage.Gigabits.ToBytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.999e+8, 1.5992)]
+		[TestCase(7.13e+8, 5.704)]
+		[TestCase(1.234e+9, 9.872)]
+		public void ConvertKnownBytesToGigabits(double input, double expectation)
+		{
+			var result = DataStorage.Bytes.ToGigabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBytesToGibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bytes.ToGibibits(value);
+				var convertBack = DataStorage.Gibibits.ToBytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.4e+8, 4.768371582031)]
+		[TestCase(3.66e+8, 2.726912498474)]
+		[TestCase(2.5e+8, 1.862645149231)]
+		public void ConvertKnownBytesToGibibits(double input, double expectation)
+		{
+			var result = DataStorage.Bytes.ToGibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBytesToTerabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bytes.ToTerabits(value);
+				var convertBack = DataStorage.Terabits.ToBytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5.08e+11, 4.064)]
+		[TestCase(7.13e+11, 5.704)]
+		[TestCase(8.1e+11, 6.48)]
+		public void ConvertKnownBytesToTerabits(double input, double expectation)
+		{
+			var result = DataStorage.Bytes.ToTerabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBytesToTebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bytes.ToTebibits(value);
+				var convertBack = DataStorage.Tebibits.ToBytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.234e+12, 8.978531695902)]
+		[TestCase(1.5e+11, 1.091393642128)]
+		[TestCase(1.999e+11, 1.454463927075)]
+		public void ConvertKnownBytesToTebibits(double input, double expectation)
+		{
+			var result = DataStorage.Bytes.ToTebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBytesToPetabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bytes.ToPetabits(value);
+				var convertBack = DataStorage.Petabits.ToBytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5.555e+14, 4.444)]
+		[TestCase(1.1e+15, 8.8)]
+		[TestCase(1.234e+15, 9.872)]
+		public void ConvertKnownBytesToPetabits(double input, double expectation)
+		{
+			var result = DataStorage.Bytes.ToPetabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBytesToPebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bytes.ToPebibits(value);
+				var convertBack = DataStorage.Pebibits.ToBytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.234e+15, 8.76809735928)]
+		[TestCase(1.999e+14, 1.420374928784)]
+		[TestCase(3.3e+14, 2.344791028008)]
+		public void ConvertKnownBytesToPebibits(double input, double expectation)
+		{
+			var result = DataStorage.Bytes.ToPebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBytesToKilobytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bytes.ToKilobytes(value);
+				var convertBack = DataStorage.Kilobytes.ToBytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1999.0, 1.999)]
+		[TestCase(1500.0, 1.5)]
+		[TestCase(6400.0, 6.4)]
+		public void ConvertKnownBytesToKilobytes(double input, double expectation)
+		{
+			var result = DataStorage.Bytes.ToKilobytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBytesToKibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bytes.ToKibibytes(value);
+				var convertBack = DataStorage.Kibibytes.ToBytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(8125.0, 7.9345703125)]
+		[TestCase(1700.0, 1.66015625)]
+		[TestCase(6400.0, 6.25)]
+		public void ConvertKnownBytesToKibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Bytes.ToKibibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBytesToMegabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bytes.ToMegabytes(value);
+				var convertBack = DataStorage.Megabytes.ToBytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(8.125e+6, 8.125)]
+		[TestCase(7.0e+6, 7.0)]
+		[TestCase(5.555e+6, 5.555)]
+		public void ConvertKnownBytesToMegabytes(double input, double expectation)
+		{
+			var result = DataStorage.Bytes.ToMegabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBytesToMebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bytes.ToMebibytes(value);
+				var convertBack = DataStorage.Mebibytes.ToBytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(9.876e+6, 9.418487548828)]
+		[TestCase(6.4e+6, 6.103515625)]
+		[TestCase(3.3e+6, 3.147125244141)]
+		public void ConvertKnownBytesToMebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Bytes.ToMebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBytesToGigabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bytes.ToGigabytes(value);
+				var convertBack = DataStorage.Gigabytes.ToBytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.999e+9, 1.999)]
+		[TestCase(2.5e+9, 2.5)]
+		[TestCase(4.5e+9, 4.5)]
+		public void ConvertKnownBytesToGigabytes(double input, double expectation)
+		{
+			var result = DataStorage.Bytes.ToGigabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBytesToGibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bytes.ToGibibytes(value);
+				var convertBack = DataStorage.Gibibytes.ToBytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.89e+9, 7.348135113716)]
+		[TestCase(1.5e+9, 1.396983861923)]
+		[TestCase(1.234e+9, 1.149252057076)]
+		public void ConvertKnownBytesToGibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Bytes.ToGibibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBytesToTerabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bytes.ToTerabytes(value);
+				var convertBack = DataStorage.Terabytes.ToBytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.3e+12, 3.3)]
+		[TestCase(5.08e+12, 5.08)]
+		[TestCase(1.5e+12, 1.5)]
+		public void ConvertKnownBytesToTerabytes(double input, double expectation)
+		{
+			var result = DataStorage.Bytes.ToTerabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBytesToTebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bytes.ToTebibytes(value);
+				var convertBack = DataStorage.Tebibytes.ToBytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7e+12, 6.093614501879)]
+		[TestCase(9.09e+12, 8.267306839116)]
+		[TestCase(3.3e+12, 3.001332515851)]
+		public void ConvertKnownBytesToTebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Bytes.ToTebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBytesToPetabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bytes.ToPetabytes(value);
+				var convertBack = DataStorage.Petabytes.ToBytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5.555e+15, 5.555)]
+		[TestCase(9.876e+15, 9.876)]
+		[TestCase(1.7e+15, 1.7)]
+		public void ConvertKnownBytesToPetabytes(double input, double expectation)
+		{
+			var result = DataStorage.Bytes.ToPetabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBytesToPebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Bytes.ToPebibytes(value);
+				var convertBack = DataStorage.Pebibytes.ToBytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.4e+15, 5.684341886081)]
+		[TestCase(8.1e+15, 7.194245199571)]
+		[TestCase(1.5e+15, 1.33226762955)]
+		public void ConvertKnownBytesToPebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Bytes.ToPebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class GibibitsTests
+	{
+		[Property]
+		public void FromGibibitsToBitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibits.ToBits(value);
+				var convertBack = DataStorage.Bits.ToGibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0001, 107374.182)]
+		[TestCase(0.838936027139, 900800700.0)]
+		[TestCase(0.00033, 354334.80192)]
+		public void ConvertKnownGibibitsToBits(double input, double expectation)
+		{
+			var result = DataStorage.Gibibits.ToBits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsToKilobitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibits.ToKilobits(value);
+				var convertBack = DataStorage.Kilobits.ToGibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.08381912485, 90000.1)]
+		[TestCase(0.366, 392989.507584)]
+		[TestCase(0.12, 128849.01888)]
+		public void ConvertKnownGibibitsToKilobits(double input, double expectation)
+		{
+			var result = DataStorage.Gibibits.ToKilobits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsToKibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibits.ToKibibits(value);
+				var convertBack = DataStorage.Kibibits.ToGibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.07, 73400.32)]
+		[TestCase(0.25, 262144.0)]
+		[TestCase(0.333, 349175.808)]
+		public void ConvertKnownGibibitsToKibibits(double input, double expectation)
+		{
+			var result = DataStorage.Gibibits.ToKibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsToMegabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibits.ToMegabits(value);
+				var convertBack = DataStorage.Megabits.ToGibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.7, 751.619)]
+		[TestCase(0.09, 96.63676)]
+		[TestCase(6.7, 7194.0702208)]
+		public void ConvertKnownGibibitsToMegabits(double input, double expectation)
+		{
+			var result = DataStorage.Gibibits.ToMegabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsToMebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibits.ToMebibits(value);
+				var convertBack = DataStorage.Mebibits.ToGibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.1, 102.4)]
+		[TestCase(2.9, 2969.6)]
+		[TestCase(17.1, 17510.4)]
+		public void ConvertKnownGibibitsToMebibits(double input, double expectation)
+		{
+			var result = DataStorage.Gibibits.ToMebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsToGigabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibits.ToGigabits(value);
+				var convertBack = DataStorage.Gigabits.ToGibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(17.1, 18.36099)]
+		[TestCase(1.2, 1.28849)]
+		[TestCase(10.0, 10.7374)]
+		public void ConvertKnownGibibitsToGigabits(double input, double expectation)
+		{
+			var result = DataStorage.Gibibits.ToGigabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsToTerabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibits.ToTerabits(value);
+				var convertBack = DataStorage.Terabits.ToGibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(900.0, 0.966368)]
+		[TestCase(7357.45, 7.9)]
+		[TestCase(80.9, 0.08686571)]
+		public void ConvertKnownGibibitsToTerabits(double input, double expectation)
+		{
+			var result = DataStorage.Gibibits.ToTerabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsToTebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibits.ToTebibits(value);
+				var convertBack = DataStorage.Tebibits.ToGibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(80.0, 0.078125)]
+		[TestCase(100900.0, 98.5351563)]
+		[TestCase(34304.0, 33.5)]
+		public void ConvertKnownGibibitsToTebibits(double input, double expectation)
+		{
+			var result = DataStorage.Gibibits.ToTebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsToPetabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibits.ToPetabits(value);
+				var convertBack = DataStorage.Petabits.ToGibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(34304.0, 0.03683364)]
+		[TestCase(20000.1, 0.02147494385)]
+		[TestCase(745058.0, 0.8)]
+		public void ConvertKnownGibibitsToPetabits(double input, double expectation)
+		{
+			var result = DataStorage.Gibibits.ToPetabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsToPebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibits.ToPebibits(value);
+				var convertBack = DataStorage.Pebibits.ToGibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(745058.0, 0.710542679)]
+		[TestCase(2.202e+6, 2.1)]
+		[TestCase(134900.0, 0.128650665)]
+		public void ConvertKnownGibibitsToPebibits(double input, double expectation)
+		{
+			var result = DataStorage.Gibibits.ToPebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsToBytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibits.ToBytes(value);
+				var convertBack = DataStorage.Bytes.ToGibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.812790609896, 109090909.0)]
+		[TestCase(0.06705522537, 9000000.0)]
+		[TestCase(0.00081, 108716.35968)]
+		public void ConvertKnownGibibitsToBytes(double input, double expectation)
+		{
+			var result = DataStorage.Gibibits.ToBytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsToKilobytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibits.ToKilobytes(value);
+				var convertBack = DataStorage.Kilobytes.ToGibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.789, 105897.787392)]
+		[TestCase(4.2195, 566331.703296)]
+		[TestCase(1.7, 228170.1376)]
+		public void ConvertKnownGibibitsToKilobytes(double input, double expectation)
+		{
+			var result = DataStorage.Gibibits.ToKilobytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsToKibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibits.ToKibibytes(value);
+				var convertBack = DataStorage.Kibibytes.ToGibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.76981277466, 100900.9)]
+		[TestCase(0.5, 65536.0)]
+		[TestCase(1.5, 196608.0)]
+		public void ConvertKnownGibibitsToKibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Gibibits.ToKibibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsToMegabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibits.ToMegabytes(value);
+				var convertBack = DataStorage.Megabytes.ToGibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.5, 67.1089)]
+		[TestCase(2.9, 389.231)]
+		[TestCase(0.09611249, 12.9)]
+		public void ConvertKnownGibibitsToMegabytes(double input, double expectation)
+		{
+			var result = DataStorage.Gibibits.ToMegabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsToMebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibits.ToMebibytes(value);
+				var convertBack = DataStorage.Mebibytes.ToGibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7, 857.6)]
+		[TestCase(90.9, 11635.2)]
+		[TestCase(98.76, 12641.28)]
+		public void ConvertKnownGibibitsToMebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Gibibits.ToMebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsToGigabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibits.ToGigabytes(value);
+				var convertBack = DataStorage.Gigabytes.ToGibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(17.0, 2.281701376)]
+		[TestCase(42.195, 5.66331703296)]
+		[TestCase(25.0, 3.3554432)]
+		public void ConvertKnownGibibitsToGigabytes(double input, double expectation)
+		{
+			var result = DataStorage.Gibibits.ToGigabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsToGibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibits.ToGibibytes(value);
+				var convertBack = DataStorage.Gibibytes.ToGibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(90.9, 11.3625)]
+		[TestCase(42.195, 5.274375)]
+		[TestCase(98.76, 12.345)]
+		public void ConvertKnownGibibitsToGibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Gibibits.ToGibibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsToTerabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibits.ToTerabytes(value);
+				var convertBack = DataStorage.Terabytes.ToGibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(33000.0, 4.429185024)]
+		[TestCase(15000.0, 2.01326592)]
+		[TestCase(11000.0, 1.476395008)]
+		public void ConvertKnownGibibitsToTerabytes(double input, double expectation)
+		{
+			var result = DataStorage.Gibibits.ToTerabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsToTebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibits.ToTebibytes(value);
+				var convertBack = DataStorage.Tebibytes.ToGibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(71300.0, 8.70361328125)]
+		[TestCase(19990.0, 2.440185546875)]
+		[TestCase(81250.0, 9.918212890625)]
+		public void ConvertKnownGibibitsToTebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Gibibits.ToTebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsToPetabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibits.ToPetabytes(value);
+				var convertBack = DataStorage.Petabytes.ToGibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5e+7, 3.3554432)]
+		[TestCase(7.0e+7, 9.39524096)]
+		[TestCase(1.2e+7, 1.610612736)]
+		public void ConvertKnownGibibitsToPetabytes(double input, double expectation)
+		{
+			var result = DataStorage.Gibibits.ToPetabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsToPebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibits.ToPebibytes(value);
+				var convertBack = DataStorage.Pebibytes.ToGibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.4e+7, 7.62939453125)]
+		[TestCase(7.13e+7, 8.499622344971)]
+		[TestCase(42195000.0, 5.030035972595)]
+		public void ConvertKnownGibibitsToPebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Gibibits.ToPebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class GibibytesTests
+	{
+		[Property]
+		public void FromGibibytesToBitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibytes.ToBits(value);
+				var convertBack = DataStorage.Bits.ToGibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0000789, 677745.8393088)]
+		[TestCase(0.000042195, 362452.2901094)]
+		[TestCase(0.000012, 103079.215104)]
+		public void ConvertKnownGibibytesToBits(double input, double expectation)
+		{
+			var result = DataStorage.Gibibytes.ToBits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesToKilobitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibytes.ToKilobits(value);
+				var convertBack = DataStorage.Kilobits.ToGibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.067, 575525.617664)]
+		[TestCase(0.0508, 436368.6772736)]
+		[TestCase(0.017, 146028.888064)]
+		public void ConvertKnownGibibytesToKilobits(double input, double expectation)
+		{
+			var result = DataStorage.Gibibytes.ToKilobits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesToKibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibytes.ToKibibits(value);
+				var convertBack = DataStorage.Kibibits.ToGibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.01999, 167688.27392)]
+		[TestCase(0.01234, 103515.42272)]
+		[TestCase(0.08125, 681574.4)]
+		public void ConvertKnownGibibytesToKibibits(double input, double expectation)
+		{
+			var result = DataStorage.Gibibytes.ToKibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesToMegabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibytes.ToMegabits(value);
+				var convertBack = DataStorage.Megabits.ToGibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.7, 6012.9542144)]
+		[TestCase(36.6, 314391.6060672)]
+		[TestCase(55.55, 477170.8665856)]
+		public void ConvertKnownGibibytesToMegabits(double input, double expectation)
+		{
+			var result = DataStorage.Gibibytes.ToMegabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesToMebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibytes.ToMebibits(value);
+				var convertBack = DataStorage.Mebibits.ToGibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.89, 64634.88)]
+		[TestCase(3.3, 27033.6)]
+		[TestCase(55.55, 455065.6)]
+		public void ConvertKnownGibibytesToMebibits(double input, double expectation)
+		{
+			var result = DataStorage.Gibibytes.ToMebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesToGigabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibytes.ToGigabits(value);
+				var convertBack = DataStorage.Gigabits.ToGibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5, 21.47483648)]
+		[TestCase(812.5, 6979.321856)]
+		[TestCase(8.1, 69.5784701952)]
+		public void ConvertKnownGibibytesToGigabits(double input, double expectation)
+		{
+			var result = DataStorage.Gibibytes.ToGigabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesToGibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibytes.ToGibibits(value);
+				var convertBack = DataStorage.Gibibits.ToGibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(123.4, 987.2)]
+		[TestCase(4.5, 36.0)]
+		[TestCase(0.7, 5.6)]
+		public void ConvertKnownGibibytesToGibibits(double input, double expectation)
+		{
+			var result = DataStorage.Gibibytes.ToGibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesToTerabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibytes.ToTerabits(value);
+				var convertBack = DataStorage.Terabits.ToGibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(508.0, 4.363686772736)]
+		[TestCase(700.0, 6.0129542144)]
+		[TestCase(789.0, 6.777458393088)]
+		public void ConvertKnownGibibytesToTerabits(double input, double expectation)
+		{
+			var result = DataStorage.Gibibytes.ToTerabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesToTebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibytes.ToTebibits(value);
+				var convertBack = DataStorage.Tebibits.ToGibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1200.0, 9.375)]
+		[TestCase(713.0, 5.5703125)]
+		[TestCase(150.0, 1.171875)]
+		public void ConvertKnownGibibytesToTebibits(double input, double expectation)
+		{
+			var result = DataStorage.Gibibytes.ToTebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesToPetabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibytes.ToPetabits(value);
+				var convertBack = DataStorage.Petabits.ToGibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(555500.0, 4.771708665856)]
+		[TestCase(909000.0, 7.808250544128)]
+		[TestCase(812500.0, 6.979321856)]
+		public void ConvertKnownGibibytesToPetabits(double input, double expectation)
+		{
+			var result = DataStorage.Gibibytes.ToPetabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesToPebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibytes.ToPebibits(value);
+				var convertBack = DataStorage.Pebibits.ToGibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(508000.0, 3.875732421875)]
+		[TestCase(909000.0, 6.935119628906)]
+		[TestCase(1.1e+6, 8.392333984375)]
+		public void ConvertKnownGibibytesToPebibits(double input, double expectation)
+		{
+			var result = DataStorage.Gibibytes.ToPebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesToBytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibytes.ToBytes(value);
+				var convertBack = DataStorage.Bytes.ToGibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.000713, 765577.920512)]
+		[TestCase(0.00025, 268435.456)]
+		[TestCase(0.00015, 161061.2736)]
+		public void ConvertKnownGibibytesToBytes(double input, double expectation)
+		{
+			var result = DataStorage.Gibibytes.ToBytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesToKilobytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibytes.ToKilobytes(value);
+				var convertBack = DataStorage.Kilobytes.ToGibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.81, 869730.87744)]
+		[TestCase(0.1999, 214640.9906176)]
+		[TestCase(0.909, 976031.318016)]
+		public void ConvertKnownGibibytesToKilobytes(double input, double expectation)
+		{
+			var result = DataStorage.Gibibytes.ToKilobytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesToKibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibytes.ToKibibytes(value);
+				var convertBack = DataStorage.Kibibytes.ToGibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.17, 178257.92)]
+		[TestCase(0.25, 262144.0)]
+		[TestCase(0.09876, 103557.36576)]
+		public void ConvertKnownGibibytesToKibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Gibibytes.ToKibibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesToMegabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibytes.ToMegabytes(value);
+				var convertBack = DataStorage.Megabytes.ToGibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(19.99, 21464.09906176)]
+		[TestCase(3.3, 3543.3480192)]
+		[TestCase(42.195, 45306.53626368)]
+		public void ConvertKnownGibibytesToMegabytes(double input, double expectation)
+		{
+			var result = DataStorage.Gibibytes.ToMegabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesToMebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibytes.ToMebibytes(value);
+				var convertBack = DataStorage.Mebibytes.ToGibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7, 6860.8)]
+		[TestCase(8.1, 8294.4)]
+		[TestCase(17.0, 17408.0)]
+		public void ConvertKnownGibibytesToMebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Gibibytes.ToMebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesToGigabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibytes.ToGigabytes(value);
+				var convertBack = DataStorage.Gigabytes.ToGibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.1, 1.1811160064)]
+		[TestCase(17.0, 18.253611008)]
+		[TestCase(19.99, 21.46409906176)]
+		public void ConvertKnownGibibytesToGigabytes(double input, double expectation)
+		{
+			var result = DataStorage.Gibibytes.ToGigabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesToTerabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibytes.ToTerabytes(value);
+				var convertBack = DataStorage.Terabytes.ToGibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3660.0, 3.92989507584)]
+		[TestCase(9090.0, 9.76031318016)]
+		[TestCase(4500.0, 4.831838208)]
+		public void ConvertKnownGibibytesToTerabytes(double input, double expectation)
+		{
+			var result = DataStorage.Gibibytes.ToTerabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesToTebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibytes.ToTebibytes(value);
+				var convertBack = DataStorage.Tebibytes.ToGibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(9876.0, 9.64453125)]
+		[TestCase(6400.0, 6.25)]
+		[TestCase(1999.0, 1.9521484375)]
+		public void ConvertKnownGibibytesToTebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Gibibytes.ToTebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesToPetabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibytes.ToPetabytes(value);
+				var convertBack = DataStorage.Petabytes.ToGibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(9.09e+6, 9.76031318016)]
+		[TestCase(6.7e+6, 7.1940702208)]
+		[TestCase(2.5e+6, 2.68435456)]
+		public void ConvertKnownGibibytesToPetabytes(double input, double expectation)
+		{
+			var result = DataStorage.Gibibytes.ToPetabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesToPebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gibibytes.ToPebibytes(value);
+				var convertBack = DataStorage.Pebibytes.ToGibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7e+6, 6.389617919922)]
+		[TestCase(1.7e+6, 1.621246337891)]
+		[TestCase(8.1e+6, 7.724761962891)]
+		public void ConvertKnownGibibytesToPebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Gibibytes.ToPebibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -256,6 +1745,27 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromGigabitsToKibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gigabits.ToKibibits(value);
+				var convertBack = DataStorage.Kibibits.ToGigabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.1026048, 100200.0)]
+		[TestCase(0.8, 781250.0)]
+		[TestCase(0.012, 11718.75)]
+		[TestCase(0.002, 1953.125)]
+		public void ConvertKnownGigabitsToKibibits(double input, double expectation)
+		{
+			var result = DataStorage.Gigabits.ToKibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromGigabitsToMegabitsAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -272,6 +1782,46 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownGigabitsToMegabits(double input, double expectation)
 		{
 			var result = DataStorage.Gigabits.ToMegabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGigabitsToMebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gigabits.ToMebibits(value);
+				var convertBack = DataStorage.Mebibits.ToGigabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.002, 1.9073486)]
+		[TestCase(0.9, 858.30688476562)]
+		[TestCase(6.1, 5817.413330078125)]
+		public void ConvertKnownGigabitsToMebibits(double input, double expectation)
+		{
+			var result = DataStorage.Gigabits.ToMebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGigabitsToGibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gigabits.ToGibibits(value);
+				var convertBack = DataStorage.Gibibits.ToGigabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4.5, 4.19095158577)]
+		[TestCase(98.76, 91.97741746902)]
+		[TestCase(333.0, 310.130417347)]
+		public void ConvertKnownGigabitsToGibibits(double input, double expectation)
+		{
+			var result = DataStorage.Gigabits.ToGibibits(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -296,6 +1846,86 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromGigabitsToTebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gigabits.ToTebibits(value);
+				var convertBack = DataStorage.Tebibits.ToGigabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(600.5, 0.54615157)]
+		[TestCase(1319.41, 1.2)]
+		[TestCase(900.0, 0.818545)]
+		public void ConvertKnownGigabitsToTebibits(double input, double expectation)
+		{
+			var result = DataStorage.Gigabits.ToTebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGigabitsToPetabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gigabits.ToPetabits(value);
+				var convertBack = DataStorage.Petabits.ToGigabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(90000.0, 0.09)]
+		[TestCase(1234567.0, 1.234567)]
+		[TestCase(2.4e+6, 2.4)]
+		public void ConvertKnownGigabitsToPetabits(double input, double expectation)
+		{
+			var result = DataStorage.Gigabits.ToPetabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGigabitsToPebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gigabits.ToPebibits(value);
+				var convertBack = DataStorage.Pebibits.ToGigabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4000099.0, 3.552801608)]
+		[TestCase(123456.0, 0.109650955)]
+		[TestCase(1.7e+6, 1.50990331349)]
+		public void ConvertKnownGigabitsToPebibits(double input, double expectation)
+		{
+			var result = DataStorage.Gigabits.ToPebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGigabitsToBytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gigabits.ToBytes(value);
+				var convertBack = DataStorage.Bytes.ToGigabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.44e-8, 1.8)]
+		[TestCase(0.98765, 123456250.0)]
+		[TestCase(11.1, 1.3875e+9)]
+		public void ConvertKnownGigabitsToBytes(double input, double expectation)
+		{
+			var result = DataStorage.Gigabits.ToBytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromGigabitsToKilobytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -312,6 +1942,26 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownGigabitsToKilobytes(double input, double expectation)
 		{
 			var result = DataStorage.Gigabits.ToKilobytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGigabitsToKibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gigabits.ToKibibytes(value);
+				var convertBack = DataStorage.Kibibytes.ToGigabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5, 305175.78125)]
+		[TestCase(3.66, 446777.34375)]
+		[TestCase(6.4, 781250.0)]
+		public void ConvertKnownGigabitsToKibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Gigabits.ToKibibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -336,6 +1986,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromGigabitsToMebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gigabits.ToMebibytes(value);
+				var convertBack = DataStorage.Mebibytes.ToGigabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0562037, 6.7)]
+		[TestCase(2.3, 274.181)]
+		[TestCase(14.8, 1764.297)]
+		public void ConvertKnownGigabitsToMebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Gigabits.ToMebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromGigabitsToGigabytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -352,6 +2022,26 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownGigabitsToGigabytes(double input, double expectation)
 		{
 			var result = DataStorage.Gigabits.ToGigabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGigabitsToGibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gigabits.ToGibibytes(value);
+				var convertBack = DataStorage.Gibibytes.ToGigabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(56.9, 6.624032)]
+		[TestCase(123.0, 14.3191)]
+		[TestCase(7730.94, 900.0)]
+		public void ConvertKnownGigabitsToGibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Gigabits.ToGibibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -376,42 +2066,62 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
-		public void FromGigabitsToKibibitsAndBack()
+		public void FromGigabitsToTebibytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
 			{
-				var convertTo = DataStorage.Gigabits.ToKibibits(value);
-				var convertBack = DataStorage.Kibibits.ToGigabits(convertTo);
+				var convertTo = DataStorage.Gigabits.ToTebibytes(value);
+				var convertBack = DataStorage.Tebibytes.ToGigabits(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(0.8, 781250.0)]
-		[TestCase(0.012, 11718.75)]
-		[TestCase(0.002, 1953.125)]
-		public void ConvertKnownGigabitsToKibibits(double input, double expectation)
+		[TestCase(7730.0, 0.8787993)]
+		[TestCase(800.0, 0.0909495)]
+		[TestCase(10555.3, 1.2)]
+		public void ConvertKnownGigabitsToTebibytes(double input, double expectation)
 		{
-			var result = DataStorage.Gigabits.ToKibibits(input);
+			var result = DataStorage.Gigabits.ToTebibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 		[Property]
-		public void FromGigabitsToMebibitsAndBack()
+		public void FromGigabitsToPetabytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
 			{
-				var convertTo = DataStorage.Gigabits.ToMebibits(value);
-				var convertBack = DataStorage.Mebibits.ToGigabits(convertTo);
+				var convertTo = DataStorage.Gigabits.ToPetabytes(value);
+				var convertBack = DataStorage.Petabytes.ToGigabits(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(0.002, 1.9073486)]
-		[TestCase(0.9, 858.30688476562)]
-		[TestCase(6.1, 5817.413330078125)]
-		public void ConvertKnownGigabitsToMebibits(double input, double expectation)
+		[TestCase(1.6e+6, 0.2)]
+		[TestCase(480909.5, 0.0601136875)]
+		[TestCase(900890.0, 0.11261125)]
+		public void ConvertKnownGigabitsToPetabytes(double input, double expectation)
 		{
-			var result = DataStorage.Gigabits.ToMebibits(input);
+			var result = DataStorage.Gigabits.ToPetabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGigabitsToPebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gigabits.ToPebibytes(value);
+				var convertBack = DataStorage.Pebibytes.ToGigabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(900890.0, 0.100018882)]
+		[TestCase(100200300.0, 11.1244680134)]
+		[TestCase(810648.0, 0.09)]
+		public void ConvertKnownGigabitsToPebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Gigabits.ToPebibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -431,7 +2141,7 @@ namespace PutridParrot.Units.Tests
 
 		[TestCase(0.004, 32000000.0)]
 		[TestCase(0.012, 96000000.0)]
-		[TestCase(3e-9, 24.0)]
+		[TestCase(3.0e-9, 24.0)]
 		public void ConvertKnownGigabytesToBits(double input, double expectation)
 		{
 			var result = DataStorage.Gigabytes.ToBits(input);
@@ -459,6 +2169,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromGigabytesToKibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gigabytes.ToKibibits(value);
+				var convertBack = DataStorage.Kibibits.ToGigabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.05, 390625.0)]
+		[TestCase(0.008, 62500.0)]
+		[TestCase(0.00123, 9609.375)]
+		public void ConvertKnownGigabytesToKibibits(double input, double expectation)
+		{
+			var result = DataStorage.Gigabytes.ToKibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromGigabytesToMegabitsAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -475,6 +2205,26 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownGigabytesToMegabits(double input, double expectation)
 		{
 			var result = DataStorage.Gigabytes.ToMegabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGigabytesToMebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gigabytes.ToMebibits(value);
+				var convertBack = DataStorage.Mebibits.ToGigabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.009, 68.66451)]
+		[TestCase(15.0, 114440.9179688)]
+		[TestCase(5.08, 38757.32421875)]
+		public void ConvertKnownGigabytesToMebibits(double input, double expectation)
+		{
+			var result = DataStorage.Gigabytes.ToMebibits(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -499,6 +2249,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromGigabytesToGibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gigabytes.ToGibibits(value);
+				var convertBack = DataStorage.Gibibits.ToGigabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.3, 24.58691596985)]
+		[TestCase(5.08, 37.84894943237)]
+		[TestCase(7.89, 58.78508090973)]
+		public void ConvertKnownGigabytesToGibibits(double input, double expectation)
+		{
+			var result = DataStorage.Gigabytes.ToGibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromGigabytesToTerabitsAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -515,6 +2285,86 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownGigabytesToTerabits(double input, double expectation)
 		{
 			var result = DataStorage.Gigabytes.ToTerabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGigabytesToTebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gigabytes.ToTebibits(value);
+				var convertBack = DataStorage.Tebibits.ToGigabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(713.0, 5.187757778913)]
+		[TestCase(909.0, 6.613845471293)]
+		[TestCase(1200.0, 8.73114913702)]
+		public void ConvertKnownGigabytesToTebibits(double input, double expectation)
+		{
+			var result = DataStorage.Gigabytes.ToTebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGigabytesToPetabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gigabytes.ToPetabits(value);
+				var convertBack = DataStorage.Petabits.ToGigabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(250000.0, 2.0)]
+		[TestCase(366000.0, 2.928)]
+		[TestCase(421950.0, 3.3756)]
+		public void ConvertKnownGigabytesToPetabits(double input, double expectation)
+		{
+			var result = DataStorage.Gigabytes.ToPetabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGigabytesToPebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gigabytes.ToPebibits(value);
+				var convertBack = DataStorage.Pebibits.ToGigabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(713000.0, 5.06616970597)]
+		[TestCase(508000.0, 3.609557097661)]
+		[TestCase(670000.0, 4.760636329593)]
+		public void ConvertKnownGigabytesToPebibits(double input, double expectation)
+		{
+			var result = DataStorage.Gigabytes.ToPebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGigabytesToBytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gigabytes.ToBytes(value);
+				var convertBack = DataStorage.Bytes.ToGigabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00012, 120000.0)]
+		[TestCase(0.000333, 333000.0)]
+		[TestCase(0.000508, 508000.0)]
+		public void ConvertKnownGigabytesToBytes(double input, double expectation)
+		{
+			var result = DataStorage.Gigabytes.ToBytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -539,6 +2389,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromGigabytesToKibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gigabytes.ToKibibytes(value);
+				var convertBack = DataStorage.Kibibytes.ToGigabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.15, 146484.375)]
+		[TestCase(0.17, 166015.625)]
+		[TestCase(0.789, 770507.8125)]
+		public void ConvertKnownGigabytesToKibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Gigabytes.ToKibibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromGigabytesToMegabytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -555,6 +2425,46 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownGigabytesToMegabytes(double input, double expectation)
 		{
 			var result = DataStorage.Gigabytes.ToMegabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGigabytesToMebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gigabytes.ToMebibytes(value);
+				var convertBack = DataStorage.Mebibytes.ToGigabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5, 2384.185791016)]
+		[TestCase(17.0, 16212.46337891)]
+		[TestCase(8.1, 7724.761962891)]
+		public void ConvertKnownGigabytesToMebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Gigabytes.ToMebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGigabytesToGibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gigabytes.ToGibibytes(value);
+				var convertBack = DataStorage.Gibibytes.ToGigabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(812.5, 756.6995918751)]
+		[TestCase(55.55, 51.73496901989)]
+		[TestCase(90.9, 84.65722203255)]
+		public void ConvertKnownGigabytesToGibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Gigabytes.ToGibibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -579,42 +2489,62 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
-		public void FromGigabytesToKibibitsAndBack()
+		public void FromGigabytesToTebibytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
 			{
-				var convertTo = DataStorage.Gigabytes.ToKibibits(value);
-				var convertBack = DataStorage.Kibibits.ToGigabytes(convertTo);
+				var convertTo = DataStorage.Gigabytes.ToTebibytes(value);
+				var convertBack = DataStorage.Tebibytes.ToGigabytes(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(0.05, 390625.0)]
-		[TestCase(0.008, 62500.0)]
-		[TestCase(0.00123, 9609.375)]
-		public void ConvertKnownGigabytesToKibibits(double input, double expectation)
+		[TestCase(7000.0, 6.36646291241)]
+		[TestCase(3330.0, 3.028617356904)]
+		[TestCase(4219.5, 3.837612894131)]
+		public void ConvertKnownGigabytesToTebibytes(double input, double expectation)
 		{
-			var result = DataStorage.Gigabytes.ToKibibits(input);
+			var result = DataStorage.Gigabytes.ToTebibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 		[Property]
-		public void FromGigabytesToMebibitsAndBack()
+		public void FromGigabytesToPetabytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
 			{
-				var convertTo = DataStorage.Gigabytes.ToMebibits(value);
-				var convertBack = DataStorage.Mebibits.ToGigabytes(convertTo);
+				var convertTo = DataStorage.Gigabytes.ToPetabytes(value);
+				var convertBack = DataStorage.Petabytes.ToGigabytes(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(0.009, 68.66451)]
-		[TestCase(1.2, 9155.268)]
-		[TestCase(19.2, 146484.288)]
-		public void ConvertKnownGigabytesToMebibits(double input, double expectation)
+		[TestCase(3.3e+6, 3.3)]
+		[TestCase(1.5e+6, 1.5)]
+		[TestCase(1.7e+6, 1.7)]
+		public void ConvertKnownGigabytesToPetabytes(double input, double expectation)
 		{
-			var result = DataStorage.Gigabytes.ToMebibits(input);
+			var result = DataStorage.Gigabytes.ToPetabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGigabytesToPebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Gigabytes.ToPebibytes(value);
+				var convertBack = DataStorage.Pebibytes.ToGigabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5.555e+6, 4.933831121434)]
+		[TestCase(3.3e+6, 2.93098878501)]
+		[TestCase(7.0e+6, 6.217248937901)]
+		public void ConvertKnownGigabytesToPebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Gigabytes.ToPebibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -682,6 +2612,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromKibibitsToMebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibits.ToMebibits(value);
+				var convertBack = DataStorage.Mebibits.ToKibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(454.4, 0.44375)]
+		[TestCase(90.1, 0.08798828)]
+		[TestCase(2969.6, 2.9)]
+		public void ConvertKnownKibibitsToMebibits(double input, double expectation)
+		{
+			var result = DataStorage.Kibibits.ToMebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromKibibitsToGigabitsAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -698,6 +2648,26 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownKibibitsToGigabits(double input, double expectation)
 		{
 			var result = DataStorage.Kibibits.ToGigabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibitsToGibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibits.ToGibibits(value);
+				var convertBack = DataStorage.Gibibits.ToKibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(900900.0, 0.859165192)]
+		[TestCase(838861.0, 0.8)]
+		[TestCase(1020304.0, 0.9730377197)]
+		public void ConvertKnownKibibitsToGibibits(double input, double expectation)
+		{
+			var result = DataStorage.Kibibits.ToGibibits(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -722,6 +2692,86 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromKibibitsToTebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibits.ToTebibits(value);
+				var convertBack = DataStorage.Tebibits.ToKibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(23456789.0, 0.021845837124)]
+		[TestCase(9.6637e+7, 0.09)]
+		[TestCase(123456789.0, 0.114978094585)]
+		public void ConvertKnownKibibitsToTebibits(double input, double expectation)
+		{
+			var result = DataStorage.Kibibits.ToTebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibitsToPetabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibits.ToPetabits(value);
+				var convertBack = DataStorage.Petabits.ToKibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(100200300400.0, 0.1026051076096)]
+		[TestCase(9988776.0, 1.02285066e-5)]
+		[TestCase(986190828767.0, 1.00985940865741)]
+		public void ConvertKnownKibibitsToPetabits(double input, double expectation)
+		{
+			var result = DataStorage.Kibibits.ToPetabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibitsToPebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibits.ToPebibits(value);
+				var convertBack = DataStorage.Pebibits.ToKibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(986190828767.0, 0.896935333700643)]
+		[TestCase(50090010.0, 4.555659871e-5)]
+		[TestCase(123490087657.0, 0.112313580445516)]
+		public void ConvertKnownKibibitsToPebibits(double input, double expectation)
+		{
+			var result = DataStorage.Kibibits.ToPebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibitsToBytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibits.ToBytes(value);
+				var convertBack = DataStorage.Bytes.ToKibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(900.0, 115200.0)]
+		[TestCase(8.9, 1139.2)]
+		[TestCase(1.6, 204.8)]
+		public void ConvertKnownKibibitsToBytes(double input, double expectation)
+		{
+			var result = DataStorage.Kibibits.ToBytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromKibibitsToKilobytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -738,6 +2788,26 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownKibibitsToKilobytes(double input, double expectation)
 		{
 			var result = DataStorage.Kibibits.ToKilobytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibitsToKibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibits.ToKibibytes(value);
+				var convertBack = DataStorage.Kibibytes.ToKibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(90.12, 11.265)]
+		[TestCase(45.6, 5.7)]
+		[TestCase(900.0, 112.5)]
+		public void ConvertKnownKibibitsToKibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Kibibits.ToKibibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -762,6 +2832,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromKibibitsToMebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibits.ToMebibytes(value);
+				var convertBack = DataStorage.Mebibytes.ToKibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(900.0, 0.109863)]
+		[TestCase(500.9, 0.06114502)]
+		[TestCase(8000.8, 0.976660156)]
+		public void ConvertKnownKibibitsToMebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Kibibits.ToMebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromKibibitsToGigabytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -773,11 +2863,31 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[TestCase(12345678.0, 1.580347926)]
-		[TestCase(8e12, 1024000.00)]
+		[TestCase(8.0e12, 1024000.00)]
 		[TestCase(1.2e5, 0.01536)]
 		public void ConvertKnownKibibitsToGigabytes(double input, double expectation)
 		{
 			var result = DataStorage.Kibibits.ToGigabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibitsToGibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibits.ToGibibytes(value);
+				var convertBack = DataStorage.Gibibytes.ToKibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(900000.0, 0.107288361)]
+		[TestCase(5.872e+6, 0.7)]
+		[TestCase(1234567.0, 0.147171855)]
+		public void ConvertKnownKibibitsToGibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Kibibits.ToGibibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -793,7 +2903,7 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[TestCase(120000000.0, 0.01536)]
-		[TestCase(88e12, 11264.0)]
+		[TestCase(88.0e12, 11264.0)]
 		[TestCase(9000000.0, 0.001152)]
 		public void ConvertKnownKibibitsToTerabytes(double input, double expectation)
 		{
@@ -802,22 +2912,485 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
-		public void FromKibibitsToMebibitsAndBack()
+		public void FromKibibitsToTebibytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
 			{
-				var convertTo = DataStorage.Kibibits.ToMebibits(value);
-				var convertBack = DataStorage.Mebibits.ToKibibits(convertTo);
+				var convertTo = DataStorage.Kibibits.ToTebibytes(value);
+				var convertBack = DataStorage.Tebibytes.ToKibibits(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(600.0, 0.5859375)]
-		[TestCase(12345.0, 12.055664)]
-		[TestCase(101.0, 0.0986328)]
-		public void ConvertKnownKibibitsToMebibits(double input, double expectation)
+		[TestCase(90000000.0, 0.010477378964)]
+		[TestCase(77309411.0, 0.009)]
+		[TestCase(123456.0, 1.437217e-5)]
+		public void ConvertKnownKibibitsToTebibytes(double input, double expectation)
 		{
-			var result = DataStorage.Kibibits.ToMebibits(input);
+			var result = DataStorage.Kibibits.ToTebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibitsToPetabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibits.ToPetabytes(value);
+				var convertBack = DataStorage.Petabytes.ToKibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(900080007000.0, 0.115210240896)]
+		[TestCase(90001000888.0, 0.011520128113664)]
+		[TestCase(5.08e+13, 6.5024)]
+		public void ConvertKnownKibibitsToPetabytes(double input, double expectation)
+		{
+			var result = DataStorage.Kibibits.ToPetabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibitsToPebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibits.ToPebibytes(value);
+				var convertBack = DataStorage.Pebibytes.ToKibibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(90001000888.0, 0.010231929182737)]
+		[TestCase(7.036874e+9, 0.0008)]
+		[TestCase(5679183278655678.0, 645.6483877918433336)]
+		public void ConvertKnownKibibitsToPebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Kibibits.ToPebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class KibibytesTests
+	{
+		[Property]
+		public void FromKibibytesToBitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibytes.ToBits(value);
+				var convertBack = DataStorage.Bits.ToKibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(12.0, 98304.0)]
+		[TestCase(15.0, 122880.0)]
+		[TestCase(1.1, 9011.2)]
+		public void ConvertKnownKibibytesToBits(double input, double expectation)
+		{
+			var result = DataStorage.Kibibytes.ToBits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesToKilobitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibytes.ToKilobits(value);
+				var convertBack = DataStorage.Kilobits.ToKibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(333.0, 2727.936)]
+		[TestCase(36.6, 299.8272)]
+		[TestCase(150.0, 1228.8)]
+		public void ConvertKnownKibibytesToKilobits(double input, double expectation)
+		{
+			var result = DataStorage.Kibibytes.ToKilobits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesToKibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibytes.ToKibibits(value);
+				var convertBack = DataStorage.Kibibits.ToKibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(12.0, 96.0)]
+		[TestCase(8.1, 64.8)]
+		[TestCase(150.0, 1200.0)]
+		public void ConvertKnownKibibytesToKibibits(double input, double expectation)
+		{
+			var result = DataStorage.Kibibytes.ToKibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesToMegabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibytes.ToMegabits(value);
+				var convertBack = DataStorage.Megabits.ToKibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1100.0, 9.0112)]
+		[TestCase(450.0, 3.6864)]
+		[TestCase(640.0, 5.24288)]
+		public void ConvertKnownKibibytesToMegabits(double input, double expectation)
+		{
+			var result = DataStorage.Kibibytes.ToMegabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesToMebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibytes.ToMebibits(value);
+				var convertBack = DataStorage.Mebibits.ToKibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(508.0, 3.96875)]
+		[TestCase(450.0, 3.515625)]
+		[TestCase(199.9, 1.56171875)]
+		public void ConvertKnownKibibytesToMebibits(double input, double expectation)
+		{
+			var result = DataStorage.Kibibytes.ToMebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesToGigabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibytes.ToGigabits(value);
+				var convertBack = DataStorage.Gigabits.ToKibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(150000.0, 1.2288)]
+		[TestCase(250000.0, 2.048)]
+		[TestCase(330000.0, 2.70336)]
+		public void ConvertKnownKibibytesToGigabits(double input, double expectation)
+		{
+			var result = DataStorage.Kibibytes.ToGigabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesToGibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibytes.ToGibibits(value);
+				var convertBack = DataStorage.Gibibits.ToKibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(450000.0, 3.433227539063)]
+		[TestCase(150000.0, 1.144409179688)]
+		[TestCase(1.234e+6, 9.414672851563)]
+		public void ConvertKnownKibibytesToGibibits(double input, double expectation)
+		{
+			var result = DataStorage.Kibibytes.ToGibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesToTerabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibytes.ToTerabits(value);
+				var convertBack = DataStorage.Terabits.ToKibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(9.876e+8, 8.0904192)]
+		[TestCase(3.33e+8, 2.727936)]
+		[TestCase(3.3e+8, 2.70336)]
+		public void ConvertKnownKibibytesToTerabits(double input, double expectation)
+		{
+			var result = DataStorage.Kibibytes.ToTerabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesToTebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibytes.ToTebibits(value);
+				var convertBack = DataStorage.Tebibits.ToKibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.7e+8, 1.266598701477)]
+		[TestCase(6.7e+8, 4.991888999939)]
+		[TestCase(1.234e+9, 9.194016456604)]
+		public void ConvertKnownKibibytesToTebibits(double input, double expectation)
+		{
+			var result = DataStorage.Kibibytes.ToTebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesToPetabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibytes.ToPetabits(value);
+				var convertBack = DataStorage.Petabits.ToKibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(421950000000.0, 3.4566144)]
+		[TestCase(6.7e+11, 5.48864)]
+		[TestCase(9.09e+11, 7.446528)]
+		public void ConvertKnownKibibytesToPetabits(double input, double expectation)
+		{
+			var result = DataStorage.Kibibytes.ToPetabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesToPebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibytes.ToPebibits(value);
+				var convertBack = DataStorage.Pebibits.ToKibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(8.1e+11, 5.893525667489)]
+		[TestCase(7.0e+11, 5.093170329928)]
+		[TestCase(2.5e+11, 1.818989403546)]
+		public void ConvertKnownKibibytesToPebibits(double input, double expectation)
+		{
+			var result = DataStorage.Kibibytes.ToPebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesToBytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibytes.ToBytes(value);
+				var convertBack = DataStorage.Bytes.ToKibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(19.99, 20469.76)]
+		[TestCase(12.0, 12288.0)]
+		[TestCase(98.76, 101130.24)]
+		public void ConvertKnownKibibytesToBytes(double input, double expectation)
+		{
+			var result = DataStorage.Kibibytes.ToBytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesToKilobytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibytes.ToKilobytes(value);
+				var convertBack = DataStorage.Kilobytes.ToKibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.0, 7.168)]
+		[TestCase(64.0, 65.536)]
+		[TestCase(333.0, 340.992)]
+		public void ConvertKnownKibibytesToKilobytes(double input, double expectation)
+		{
+			var result = DataStorage.Kibibytes.ToKilobytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesToMegabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibytes.ToMegabytes(value);
+				var convertBack = DataStorage.Megabytes.ToKibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5555.0, 5.68832)]
+		[TestCase(4500.0, 4.608)]
+		[TestCase(987.6, 1.0113024)]
+		public void ConvertKnownKibibytesToMegabytes(double input, double expectation)
+		{
+			var result = DataStorage.Kibibytes.ToMegabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesToMebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibytes.ToMebibytes(value);
+				var convertBack = DataStorage.Mebibytes.ToKibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3300.0, 3.22265625)]
+		[TestCase(7000.0, 6.8359375)]
+		[TestCase(1700.0, 1.66015625)]
+		public void ConvertKnownKibibytesToMebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Kibibytes.ToMebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesToGigabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibytes.ToGigabytes(value);
+				var convertBack = DataStorage.Gigabytes.ToKibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.33e+6, 3.40992)]
+		[TestCase(5.555e+6, 5.68832)]
+		[TestCase(7.89e+6, 8.07936)]
+		public void ConvertKnownKibibytesToGigabytes(double input, double expectation)
+		{
+			var result = DataStorage.Kibibytes.ToGigabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesToGibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibytes.ToGibibytes(value);
+				var convertBack = DataStorage.Gibibytes.ToKibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.0e+6, 6.675720214844)]
+		[TestCase(9.09e+6, 8.668899536133)]
+		[TestCase(4219500.0, 4.024028778076)]
+		public void ConvertKnownKibibytesToGibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Kibibytes.ToGibibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesToTerabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibytes.ToTerabytes(value);
+				var convertBack = DataStorage.Terabytes.ToKibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.7e+9, 1.7408)]
+		[TestCase(9.876e+8, 1.0113024)]
+		[TestCase(1.234e+9, 1.263616)]
+		public void ConvertKnownKibibytesToTerabytes(double input, double expectation)
+		{
+			var result = DataStorage.Kibibytes.ToTerabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesToTebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibytes.ToTebibytes(value);
+				var convertBack = DataStorage.Tebibytes.ToKibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.4e+9, 5.960464477539)]
+		[TestCase(4219500000.0, 3.92971560359)]
+		[TestCase(3.33e+9, 3.10130417347)]
+		public void ConvertKnownKibibytesToTebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Kibibytes.ToTebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesToPetabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibytes.ToPetabytes(value);
+				var convertBack = DataStorage.Petabytes.ToKibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5.08e+12, 5.20192)]
+		[TestCase(2.5e+12, 2.56)]
+		[TestCase(1.5e+12, 1.536)]
+		public void ConvertKnownKibibytesToPetabytes(double input, double expectation)
+		{
+			var result = DataStorage.Kibibytes.ToPetabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesToPebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kibibytes.ToPebibytes(value);
+				var convertBack = DataStorage.Pebibytes.ToKibibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(9.09e+12, 8.267306839116)]
+		[TestCase(3.3e+12, 3.001332515851)]
+		[TestCase(7.0e+12, 6.36646291241)]
+		public void ConvertKnownKibibytesToPebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Kibibytes.ToPebibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -845,6 +3418,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromKilobitsToKibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kilobits.ToKibibits(value);
+				var convertBack = DataStorage.Kibibits.ToKilobits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.0, 5.85938)]
+		[TestCase(0.9, 0.878906)]
+		[TestCase(1.23, 1.201172)]
+		public void ConvertKnownKilobitsToKibibits(double input, double expectation)
+		{
+			var result = DataStorage.Kilobits.ToKibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromKilobitsToMegabitsAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -861,6 +3454,26 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownKilobitsToMegabits(double input, double expectation)
 		{
 			var result = DataStorage.Kilobits.ToMegabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilobitsToMebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kilobits.ToMebibits(value);
+				var convertBack = DataStorage.Mebibits.ToKilobits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1234.0, 1.176834)]
+		[TestCase(943.718, 0.9)]
+		[TestCase(80.0, 0.0762939)]
+		public void ConvertKnownKilobitsToMebibits(double input, double expectation)
+		{
+			var result = DataStorage.Kilobits.ToMebibits(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -885,6 +3498,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromKilobitsToGibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kilobits.ToGibibits(value);
+				var convertBack = DataStorage.Gibibits.ToKilobits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(128849.0, 0.12)]
+		[TestCase(800900.0, 0.74589625)]
+		[TestCase(837.5186227, 0.00078)]
+		public void ConvertKnownKilobitsToGibibits(double input, double expectation)
+		{
+			var result = DataStorage.Kilobits.ToGibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromKilobitsToTerabitsAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -901,6 +3534,86 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownKilobitsToTerabits(double input, double expectation)
 		{
 			var result = DataStorage.Kilobits.ToTerabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilobitsToTebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kilobits.ToTebibits(value);
+				var convertBack = DataStorage.Tebibits.ToKilobits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(989560.465, 0.0009)]
+		[TestCase(123456789.123, 0.1122832956052662)]
+		[TestCase(135679735.0, 0.1234)]
+		public void ConvertKnownKilobitsToTebibits(double input, double expectation)
+		{
+			var result = DataStorage.Kilobits.ToTebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilobitsToPetabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kilobits.ToPetabits(value);
+				var convertBack = DataStorage.Petabits.ToKilobits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(900800700600.0, 0.9008007006)]
+		[TestCase(12345678900.0, 0.0123456789)]
+		[TestCase(90000000.0, 0.00009)]
+		public void ConvertKnownKilobitsToPetabits(double input, double expectation)
+		{
+			var result = DataStorage.Kilobits.ToPetabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilobitsToPebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kilobits.ToPebibits(value);
+				var convertBack = DataStorage.Pebibits.ToKilobits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(900900900900.0, 0.800160738467784)]
+		[TestCase(100000999001.0, 0.0888187292611423)]
+		[TestCase(50090060.0, 4.448891033e-5)]
+		public void ConvertKnownKilobitsToPebibits(double input, double expectation)
+		{
+			var result = DataStorage.Kilobits.ToPebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilobitsToBytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kilobits.ToBytes(value);
+				var convertBack = DataStorage.Bytes.ToKilobits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(8.0, 1000.0)]
+		[TestCase(0.9, 112.5)]
+		[TestCase(77.9, 9737.5)]
+		public void ConvertKnownKilobitsToBytes(double input, double expectation)
+		{
+			var result = DataStorage.Kilobits.ToBytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -925,6 +3638,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromKilobitsToKibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kilobits.ToKibibytes(value);
+				var convertBack = DataStorage.Kibibytes.ToKilobits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(100.0, 12.207)]
+		[TestCase(1.2, 0.146484)]
+		[TestCase(7.3728, 0.9)]
+		public void ConvertKnownKilobitsToKibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Kilobits.ToKibibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromKilobitsToMegabytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -941,6 +3674,26 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownKilobitsToMegabytes(double input, double expectation)
 		{
 			var result = DataStorage.Kilobits.ToMegabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilobitsToMebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kilobits.ToMebibytes(value);
+				var convertBack = DataStorage.Mebibytes.ToKilobits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(600.6, 0.071597099)]
+		[TestCase(6710.89, 0.8)]
+		[TestCase(24327.0, 2.9)]
+		public void ConvertKnownKilobitsToMebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Kilobits.ToMebibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -965,6 +3718,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromKilobitsToGibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kilobits.ToGibibytes(value);
+				var convertBack = DataStorage.Gibibytes.ToKilobits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(24326.0, 0.00283191910)]
+		[TestCase(687194.8, 0.08)]
+		[TestCase(60009.0, 0.006985967)]
+		public void ConvertKnownKilobitsToGibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Kilobits.ToGibibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromKilobitsToTerabytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -985,42 +3758,62 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
-		public void FromKilobitsToKibibitsAndBack()
+		public void FromKilobitsToTebibytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
 			{
-				var convertTo = DataStorage.Kilobits.ToKibibits(value);
-				var convertBack = DataStorage.Kibibits.ToKilobits(convertTo);
+				var convertTo = DataStorage.Kilobits.ToTebibytes(value);
+				var convertBack = DataStorage.Tebibytes.ToKilobits(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(89.1, 87.01172)]
-		[TestCase(7.1, 6.93359)]
-		[TestCase(438.0, 427.734)]
-		public void ConvertKnownKilobitsToKibibits(double input, double expectation)
+		[TestCase(79164837.0, 0.009)]
+		[TestCase(900000000.0, 0.102318153949)]
+		[TestCase(8796093.0, 0.001)]
+		public void ConvertKnownKilobitsToTebibytes(double input, double expectation)
 		{
-			var result = DataStorage.Kilobits.ToKibibits(input);
+			var result = DataStorage.Kilobits.ToTebibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 		[Property]
-		public void FromKilobitsToMebibitsAndBack()
+		public void FromKilobitsToPetabytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
 			{
-				var convertTo = DataStorage.Kilobits.ToMebibits(value);
-				var convertBack = DataStorage.Mebibits.ToKilobits(convertTo);
+				var convertTo = DataStorage.Kilobits.ToPetabytes(value);
+				var convertBack = DataStorage.Petabytes.ToKilobits(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(77790.0, 74.186325)]
-		[TestCase(123456.0, 117.736816)]
-		[TestCase(23972.0, 22.861481)]
-		public void ConvertKnownKilobitsToMebibits(double input, double expectation)
+		[TestCase(100900700800.0, 0.0126125876)]
+		[TestCase(7920000000.0, 0.00099)]
+		[TestCase(112233445566.0, 0.01402918069575)]
+		public void ConvertKnownKilobitsToPetabytes(double input, double expectation)
 		{
-			var result = DataStorage.Kilobits.ToMebibits(input);
+			var result = DataStorage.Kilobits.ToPetabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilobitsToPebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kilobits.ToPebibytes(value);
+				var convertBack = DataStorage.Pebibytes.ToKilobits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.0e+13, 7.771561172376)]
+		[TestCase(1.999e+13, 2.219335826226)]
+		[TestCase(2.5e+13, 2.775557561563)]
+		public void ConvertKnownKilobitsToPebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Kilobits.ToPebibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -1068,6 +3861,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromKilobytesToKibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kilobytes.ToKibibits(value);
+				var convertBack = DataStorage.Kibibits.ToKilobytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.009, 0.0703125)]
+		[TestCase(6.0e+3, 46875.0)]
+		[TestCase(1.23, 9.609375)]
+		public void ConvertKnownKilobytesToKibibits(double input, double expectation)
+		{
+			var result = DataStorage.Kilobytes.ToKibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromKilobytesToMegabitsAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -1084,6 +3897,26 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownKilobytesToMegabits(double input, double expectation)
 		{
 			var result = DataStorage.Kilobytes.ToMegabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilobytesToMebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kilobytes.ToMebibits(value);
+				var convertBack = DataStorage.Mebibits.ToKilobytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(70.0, 0.534058)]
+		[TestCase(9.0, 0.0686646)]
+		[TestCase(10022.0, 76.461792)]
+		public void ConvertKnownKilobytesToMebibits(double input, double expectation)
+		{
+			var result = DataStorage.Kilobytes.ToMebibits(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -1108,6 +3941,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromKilobytesToGibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kilobytes.ToGibibits(value);
+				var convertBack = DataStorage.Gibibits.ToKilobytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(812500.0, 6.053596735001)]
+		[TestCase(987600.0, 7.358193397522)]
+		[TestCase(250000.0, 1.862645149231)]
+		public void ConvertKnownKilobytesToGibibits(double input, double expectation)
+		{
+			var result = DataStorage.Kilobytes.ToGibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromKilobytesToTerabitsAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -1124,6 +3977,106 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownKilobytesToTerabits(double input, double expectation)
 		{
 			var result = DataStorage.Kilobytes.ToTerabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilobytesToTebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kilobytes.ToTebibits(value);
+				var convertBack = DataStorage.Tebibits.ToKilobytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(9.876e+8, 7.185735739768)]
+		[TestCase(7.13e+8, 5.187757778913)]
+		[TestCase(1.2e+9, 8.73114913702)]
+		public void ConvertKnownKilobytesToTebibits(double input, double expectation)
+		{
+			var result = DataStorage.Kilobytes.ToTebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilobytesToPetabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kilobytes.ToPetabits(value);
+				var convertBack = DataStorage.Petabits.ToKilobytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5e+11, 2.0)]
+		[TestCase(3.33e+11, 2.664)]
+		[TestCase(8.1e+11, 6.48)]
+		public void ConvertKnownKilobytesToPetabits(double input, double expectation)
+		{
+			var result = DataStorage.Kilobytes.ToPetabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilobytesToPebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kilobytes.ToPebibits(value);
+				var convertBack = DataStorage.Pebibits.ToKilobytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(9.09e+11, 6.458833468059)]
+		[TestCase(3.66e+11, 2.600586412882)]
+		[TestCase(9.876e+11, 7.017320058367)]
+		public void ConvertKnownKilobytesToPebibits(double input, double expectation)
+		{
+			var result = DataStorage.Kilobytes.ToPebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilobytesToBytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kilobytes.ToBytes(value);
+				var convertBack = DataStorage.Bytes.ToKilobytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(64.0, 64000.0)]
+		[TestCase(812.5, 812500.0)]
+		[TestCase(36.6, 36600.0)]
+		public void ConvertKnownKilobytesToBytes(double input, double expectation)
+		{
+			var result = DataStorage.Kilobytes.ToBytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilobytesToKibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kilobytes.ToKibibytes(value);
+				var convertBack = DataStorage.Kibibytes.ToKilobytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(71.3, 69.62890625)]
+		[TestCase(123.4, 120.5078125)]
+		[TestCase(8.1, 7.91015625)]
+		public void ConvertKnownKilobytesToKibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Kilobytes.ToKibibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -1148,6 +4101,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromKilobytesToMebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kilobytes.ToMebibytes(value);
+				var convertBack = DataStorage.Mebibytes.ToKilobytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1100.0, 1.049041748047)]
+		[TestCase(3660.0, 3.490447998047)]
+		[TestCase(1700.0, 1.621246337891)]
+		public void ConvertKnownKilobytesToMebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Kilobytes.ToMebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromKilobytesToGigabytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -1168,6 +4141,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromKilobytesToGibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kilobytes.ToGibibytes(value);
+				var convertBack = DataStorage.Gibibytes.ToKilobytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7e+6, 6.239861249924)]
+		[TestCase(3.33e+6, 3.10130417347)]
+		[TestCase(5.08e+6, 4.731118679047)]
+		public void ConvertKnownKilobytesToGibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Kilobytes.ToGibibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromKilobytesToTerabytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -1178,9 +4171,9 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(0.9, 9e-10)]
+		[TestCase(0.9, 9.0e-10)]
 		[TestCase(140000000.0, 0.14)]
-		[TestCase(7.0, 7e-9)]
+		[TestCase(7.0, 7.0e-9)]
 		public void ConvertKnownKilobytesToTerabytes(double input, double expectation)
 		{
 			var result = DataStorage.Kilobytes.ToTerabytes(input);
@@ -1188,42 +4181,62 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
-		public void FromKilobytesToKibibitsAndBack()
+		public void FromKilobytesToTebibytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
 			{
-				var convertTo = DataStorage.Kilobytes.ToKibibits(value);
-				var convertBack = DataStorage.Kibibits.ToKilobytes(convertTo);
+				var convertTo = DataStorage.Kilobytes.ToTebibytes(value);
+				var convertBack = DataStorage.Tebibytes.ToKilobytes(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(0.009, 0.0703125)]
-		[TestCase(6e+3, 46875.0)]
-		[TestCase(1.23, 9.609375)]
-		public void ConvertKnownKilobytesToKibibits(double input, double expectation)
+		[TestCase(3.33e+9, 3.028617356904)]
+		[TestCase(4.5e+9, 4.092726157978)]
+		[TestCase(1.2e+9, 1.091393642128)]
+		public void ConvertKnownKilobytesToTebibytes(double input, double expectation)
 		{
-			var result = DataStorage.Kilobytes.ToKibibits(input);
+			var result = DataStorage.Kilobytes.ToTebibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 		[Property]
-		public void FromKilobytesToMebibitsAndBack()
+		public void FromKilobytesToPetabytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
 			{
-				var convertTo = DataStorage.Kilobytes.ToMebibits(value);
-				var convertBack = DataStorage.Mebibits.ToKilobytes(convertTo);
+				var convertTo = DataStorage.Kilobytes.ToPetabytes(value);
+				var convertBack = DataStorage.Petabytes.ToKilobytes(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(70.0, 0.534058)]
-		[TestCase(9.0, 0.0686646)]
-		[TestCase(10022.0, 76.461792)]
-		public void ConvertKnownKilobytesToMebibits(double input, double expectation)
+		[TestCase(8.1e+12, 8.1)]
+		[TestCase(2.5e+12, 2.5)]
+		[TestCase(8.125e+12, 8.125)]
+		public void ConvertKnownKilobytesToPetabytes(double input, double expectation)
 		{
-			var result = DataStorage.Kilobytes.ToMebibits(input);
+			var result = DataStorage.Kilobytes.ToPetabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilobytesToPebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Kilobytes.ToPebibytes(value);
+				var convertBack = DataStorage.Pebibytes.ToKilobytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.234e+12, 1.09601216991)]
+		[TestCase(5.08e+12, 4.511946372077)]
+		[TestCase(8.1e+12, 7.194245199571)]
+		public void ConvertKnownKilobytesToPebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Kilobytes.ToPebibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -1271,6 +4284,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromMebibitsToKibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibits.ToKibibits(value);
+				var convertBack = DataStorage.Kibibits.ToMebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.9, 921.6)]
+		[TestCase(67.1, 68710.4)]
+		[TestCase(7.625977, 7809.0)]
+		public void ConvertKnownMebibitsToKibibits(double input, double expectation)
+		{
+			var result = DataStorage.Mebibits.ToKibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromMebibitsToMegabitsAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -1311,6 +4344,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromMebibitsToGibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibits.ToGibibits(value);
+				var convertBack = DataStorage.Gibibits.ToMebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7270.4, 7.1)]
+		[TestCase(800.0, 0.78125)]
+		[TestCase(9318.4, 9.1)]
+		public void ConvertKnownMebibitsToGibibits(double input, double expectation)
+		{
+			var result = DataStorage.Mebibits.ToGibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromMebibitsToTerabitsAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -1327,6 +4380,86 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownMebibitsToTerabits(double input, double expectation)
 		{
 			var result = DataStorage.Mebibits.ToTerabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibitsToTebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibits.ToTebibits(value);
+				var convertBack = DataStorage.Tebibits.ToMebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(943718.0, 0.9)]
+		[TestCase(900100.0, 0.858402252)]
+		[TestCase(1234567.0, 1.17737484)]
+		public void ConvertKnownMebibitsToTebibits(double input, double expectation)
+		{
+			var result = DataStorage.Mebibits.ToTebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibitsToPetabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibits.ToPetabits(value);
+				var convertBack = DataStorage.Petabits.ToMebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(900100900.0, 0.943824201318)]
+		[TestCase(8583068.8, 0.009)]
+		[TestCase(5.555e+9, 5.82483968)]
+		public void ConvertKnownMebibitsToPetabits(double input, double expectation)
+		{
+			var result = DataStorage.Mebibits.ToPetabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibitsToPebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibits.ToPebibits(value);
+				var convertBack = DataStorage.Pebibits.ToMebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(900100900.0, 0.838284287602)]
+		[TestCase(8589934.6, 0.008)]
+		[TestCase(98765432.0, 0.091982476413)]
+		public void ConvertKnownMebibitsToPebibits(double input, double expectation)
+		{
+			var result = DataStorage.Mebibits.ToPebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibitsToBytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibits.ToBytes(value);
+				var convertBack = DataStorage.Bytes.ToMebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.87332153, 900900.0)]
+		[TestCase(5.08, 665845.76)]
+		[TestCase(0.9876, 129446.7072)]
+		public void ConvertKnownMebibitsToBytes(double input, double expectation)
+		{
+			var result = DataStorage.Mebibits.ToBytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -1351,6 +4484,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromMebibitsToKibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibits.ToKibibytes(value);
+				var convertBack = DataStorage.Kibibytes.ToMebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.2, 153.6)]
+		[TestCase(0.8, 102.4)]
+		[TestCase(109.0, 13952.0)]
+		public void ConvertKnownMebibitsToKibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Mebibits.ToKibibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromMebibitsToMegabytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -1367,6 +4520,26 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownMebibitsToMegabytes(double input, double expectation)
 		{
 			var result = DataStorage.Mebibits.ToMegabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibitsToMebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibits.ToMebibytes(value);
+				var convertBack = DataStorage.Mebibytes.ToMebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(109.0, 13.625)]
+		[TestCase(8001.0, 1000.125)]
+		[TestCase(123.456, 15.432)]
+		public void ConvertKnownMebibitsToMebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Mebibits.ToMebibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -1391,6 +4564,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromMebibitsToGibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibits.ToGibibytes(value);
+				var convertBack = DataStorage.Gibibytes.ToMebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(9000.0, 1.098633)]
+		[TestCase(49152.0, 6.0)]
+		[TestCase(80123.0, 9.7806396)]
+		public void ConvertKnownMebibitsToGibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Mebibits.ToGibibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromMebibitsToTerabytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -1411,22 +4604,485 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
-		public void FromMebibitsToKibibitsAndBack()
+		public void FromMebibitsToTebibytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
 			{
-				var convertTo = DataStorage.Mebibits.ToKibibits(value);
-				var convertBack = DataStorage.Kibibits.ToMebibits(convertTo);
+				var convertTo = DataStorage.Mebibits.ToTebibytes(value);
+				var convertBack = DataStorage.Tebibytes.ToMebibits(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(5.0, 5120.0)]
-		[TestCase(1234.56, 1264189.44)]
-		[TestCase(505.0, 517120.0)]
-		public void ConvertKnownMebibitsToKibibits(double input, double expectation)
+		[TestCase(754974.7, 0.09)]
+		[TestCase(910839.1, 0.10858048201)]
+		[TestCase(11223344.0, 1.3379268646)]
+		public void ConvertKnownMebibitsToTebibytes(double input, double expectation)
 		{
-			var result = DataStorage.Mebibits.ToKibibits(input);
+			var result = DataStorage.Mebibits.ToTebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibitsToPetabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibits.ToPetabytes(value);
+				var convertBack = DataStorage.Petabytes.ToMebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(68664551.0, 0.009)]
+		[TestCase(12345678.9, 0.001618172824781)]
+		[TestCase(7.6294e+7, 0.01)]
+		public void ConvertKnownMebibitsToPetabytes(double input, double expectation)
+		{
+			var result = DataStorage.Mebibits.ToPetabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibitsToPebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibits.ToPebibytes(value);
+				var convertBack = DataStorage.Pebibytes.ToMebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1009009987.0, 0.1174642223632)]
+		[TestCase(999888777.0, 0.116402373766)]
+		[TestCase(1.718e+9, 0.2)]
+		public void ConvertKnownMebibitsToPebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Mebibits.ToPebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class MebibytesTests
+	{
+		[Property]
+		public void FromMebibytesToBitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibytes.ToBits(value);
+				var convertBack = DataStorage.Bits.ToMebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.033, 276824.064)]
+		[TestCase(0.0909, 762524.4672)]
+		[TestCase(0.09876, 828458.92608)]
+		public void ConvertKnownMebibytesToBits(double input, double expectation)
+		{
+			var result = DataStorage.Mebibytes.ToBits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesToKilobitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibytes.ToKilobits(value);
+				var convertBack = DataStorage.Kilobits.ToMebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(55.55, 465987.1744)]
+		[TestCase(12.34, 103515.42272)]
+		[TestCase(71.3, 598107.7504)]
+		public void ConvertKnownMebibytesToKilobits(double input, double expectation)
+		{
+			var result = DataStorage.Mebibytes.ToKilobits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesToKibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibytes.ToKibibits(value);
+				var convertBack = DataStorage.Kibibits.ToMebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(90.9, 744652.8)]
+		[TestCase(55.55, 455065.6)]
+		[TestCase(19.99, 163758.08)]
+		public void ConvertKnownMebibytesToKibibits(double input, double expectation)
+		{
+			var result = DataStorage.Mebibytes.ToKibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesToMegabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibytes.ToMegabits(value);
+				var convertBack = DataStorage.Megabits.ToMebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(8.1, 67.9477248)]
+		[TestCase(90.9, 762.5244672)]
+		[TestCase(98.76, 828.45892608)]
+		public void ConvertKnownMebibytesToMegabits(double input, double expectation)
+		{
+			var result = DataStorage.Mebibytes.ToMegabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesToMebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibytes.ToMebibits(value);
+				var convertBack = DataStorage.Mebibits.ToMebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(98.76, 790.08)]
+		[TestCase(7.89, 63.12)]
+		[TestCase(71.3, 570.4)]
+		public void ConvertKnownMebibytesToMebibits(double input, double expectation)
+		{
+			var result = DataStorage.Mebibytes.ToMebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesToGigabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibytes.ToGigabits(value);
+				var convertBack = DataStorage.Gigabits.ToMebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(150.0, 1.2582912)]
+		[TestCase(909.0, 7.625244672)]
+		[TestCase(700.0, 5.8720256)]
+		public void ConvertKnownMebibytesToGigabits(double input, double expectation)
+		{
+			var result = DataStorage.Mebibytes.ToGigabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesToGibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibytes.ToGibibits(value);
+				var convertBack = DataStorage.Gibibits.ToMebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(670.0, 5.234375)]
+		[TestCase(700.0, 5.46875)]
+		[TestCase(199.9, 1.56171875)]
+		public void ConvertKnownMebibytesToGibibits(double input, double expectation)
+		{
+			var result = DataStorage.Mebibytes.ToGibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesToTerabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibytes.ToTerabits(value);
+				var convertBack = DataStorage.Terabits.ToMebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(555500.0, 4.659871744)]
+		[TestCase(508000.0, 4.261412864)]
+		[TestCase(812500.0, 6.815744)]
+		public void ConvertKnownMebibytesToTerabits(double input, double expectation)
+		{
+			var result = DataStorage.Mebibytes.ToTerabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesToTebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibytes.ToTebibits(value);
+				var convertBack = DataStorage.Tebibits.ToMebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(909000.0, 6.935119628906)]
+		[TestCase(1.2e+6, 9.1552734375)]
+		[TestCase(366000.0, 2.792358398438)]
+		public void ConvertKnownMebibytesToTebibits(double input, double expectation)
+		{
+			var result = DataStorage.Mebibytes.ToTebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesToPetabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibytes.ToPetabits(value);
+				var convertBack = DataStorage.Petabits.ToMebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.234e+8, 1.0351542272)]
+		[TestCase(9.876e+8, 8.2845892608)]
+		[TestCase(2.5e+8, 2.097152)]
+		public void ConvertKnownMebibytesToPetabits(double input, double expectation)
+		{
+			var result = DataStorage.Mebibytes.ToPetabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesToPebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibytes.ToPebibits(value);
+				var convertBack = DataStorage.Pebibits.ToMebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.4e+8, 4.768371582031)]
+		[TestCase(3.66e+8, 2.726912498474)]
+		[TestCase(1.1e+9, 8.195638656616)]
+		public void ConvertKnownMebibytesToPebibits(double input, double expectation)
+		{
+			var result = DataStorage.Mebibytes.ToPebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesToBytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibytes.ToBytes(value);
+				var convertBack = DataStorage.Bytes.ToMebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.67, 702545.92)]
+		[TestCase(0.09876, 103557.36576)]
+		[TestCase(0.15, 157286.4)]
+		public void ConvertKnownMebibytesToBytes(double input, double expectation)
+		{
+			var result = DataStorage.Mebibytes.ToBytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesToKilobytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibytes.ToKilobytes(value);
+				var convertBack = DataStorage.Kilobytes.ToMebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.1, 1153.4336)]
+		[TestCase(6.7, 7025.4592)]
+		[TestCase(36.6, 38377.8816)]
+		public void ConvertKnownMebibytesToKilobytes(double input, double expectation)
+		{
+			var result = DataStorage.Mebibytes.ToKilobytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesToKibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibytes.ToKibibytes(value);
+				var convertBack = DataStorage.Kibibytes.ToMebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(98.76, 101130.24)]
+		[TestCase(7.89, 8079.36)]
+		[TestCase(71.3, 73011.2)]
+		public void ConvertKnownMebibytesToKibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Mebibytes.ToKibibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesToMegabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibytes.ToMegabytes(value);
+				var convertBack = DataStorage.Megabytes.ToMebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.3, 3.4603008)]
+		[TestCase(8.1, 8.4934656)]
+		[TestCase(42.195, 44.24466432)]
+		public void ConvertKnownMebibytesToMegabytes(double input, double expectation)
+		{
+			var result = DataStorage.Mebibytes.ToMegabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesToGigabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibytes.ToGigabytes(value);
+				var convertBack = DataStorage.Gigabytes.ToMebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6700.0, 7.0254592)]
+		[TestCase(1999.0, 2.096103424)]
+		[TestCase(9090.0, 9.53155584)]
+		public void ConvertKnownMebibytesToGigabytes(double input, double expectation)
+		{
+			var result = DataStorage.Mebibytes.ToGigabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesToGibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibytes.ToGibibytes(value);
+				var convertBack = DataStorage.Gibibytes.ToMebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(9876.0, 9.64453125)]
+		[TestCase(1500.0, 1.46484375)]
+		[TestCase(4500.0, 4.39453125)]
+		public void ConvertKnownMebibytesToGibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Mebibytes.ToGibibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesToTerabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibytes.ToTerabytes(value);
+				var convertBack = DataStorage.Terabytes.ToMebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5e+6, 2.62144)]
+		[TestCase(5.555e+6, 5.82483968)]
+		[TestCase(7.0e+6, 7.340032)]
+		public void ConvertKnownMebibytesToTerabytes(double input, double expectation)
+		{
+			var result = DataStorage.Mebibytes.ToTerabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesToTebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibytes.ToTebibytes(value);
+				var convertBack = DataStorage.Tebibytes.ToMebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4.5e+6, 4.291534423828)]
+		[TestCase(5.08e+6, 4.844665527344)]
+		[TestCase(1.7e+6, 1.621246337891)]
+		public void ConvertKnownMebibytesToTebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Mebibytes.ToTebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesToPetabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibytes.ToPetabytes(value);
+				var convertBack = DataStorage.Petabytes.ToMebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(9.09e+9, 9.53155584)]
+		[TestCase(1.999e+9, 2.096103424)]
+		[TestCase(9.876e+8, 1.0355736576)]
+		public void ConvertKnownMebibytesToPetabytes(double input, double expectation)
+		{
+			var result = DataStorage.Mebibytes.ToPetabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesToPebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Mebibytes.ToPebibytes(value);
+				var convertBack = DataStorage.Pebibytes.ToMebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5.08e+9, 4.731118679047)]
+		[TestCase(4.5e+9, 4.19095158577)]
+		[TestCase(2.5e+9, 2.328306436539)]
+		public void ConvertKnownMebibytesToPebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Mebibytes.ToPebibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -1474,6 +5130,46 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromMegabitsToKibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Megabits.ToKibibits(value);
+				var convertBack = DataStorage.Kibibits.ToMegabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(150.0, 146484.375)]
+		[TestCase(17.0, 16601.5625)]
+		[TestCase(5.08, 4960.9375)]
+		public void ConvertKnownMegabitsToKibibits(double input, double expectation)
+		{
+			var result = DataStorage.Megabits.ToKibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegabitsToMebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Megabits.ToMebibits(value);
+				var convertBack = DataStorage.Mebibits.ToMegabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(80.9, 77.15225)]
+		[TestCase(12.34, 11.768341)]
+		[TestCase(900.0, 858.307)]
+		public void ConvertKnownMegabitsToMebibits(double input, double expectation)
+		{
+			var result = DataStorage.Megabits.ToMebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromMegabitsToGigabitsAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -1490,6 +5186,26 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownMegabitsToGigabits(double input, double expectation)
 		{
 			var result = DataStorage.Megabits.ToGigabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegabitsToGibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Megabits.ToGibibits(value);
+				var convertBack = DataStorage.Gibibits.ToMegabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(90.0, 0.083819)]
+		[TestCase(100.4, 0.093504786)]
+		[TestCase(1288.49, 1.2)]
+		public void ConvertKnownMegabitsToGibibits(double input, double expectation)
+		{
+			var result = DataStorage.Megabits.ToGibibits(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -1514,6 +5230,86 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromMegabitsToTebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Megabits.ToTebibits(value);
+				var convertBack = DataStorage.Tebibits.ToMegabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(18990.0, 0.017271304)]
+		[TestCase(600900.0, 0.546515366)]
+		[TestCase(989560.0, 0.9)]
+		public void ConvertKnownMegabitsToTebibits(double input, double expectation)
+		{
+			var result = DataStorage.Megabits.ToTebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegabitsToPetabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Megabits.ToPetabits(value);
+				var convertBack = DataStorage.Petabits.ToMegabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(10090000.0, 0.01009)]
+		[TestCase(100900666.0, 0.100900666)]
+		[TestCase(8.1e+9, 8.1)]
+		public void ConvertKnownMegabitsToPetabits(double input, double expectation)
+		{
+			var result = DataStorage.Megabits.ToPetabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegabitsToPebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Megabits.ToPebibits(value);
+				var convertBack = DataStorage.Pebibits.ToMegabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(100900666.0, 0.0896177940746)]
+		[TestCase(50012345.0, 0.044419885548)]
+		[TestCase(3.33e+9, 2.957634137601)]
+		public void ConvertKnownMegabitsToPebibits(double input, double expectation)
+		{
+			var result = DataStorage.Megabits.ToPebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegabitsToBytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Megabits.ToBytes(value);
+				var convertBack = DataStorage.Bytes.ToMegabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.2, 150000.0)]
+		[TestCase(0.3, 37500.0)]
+		[TestCase(0.0987664, 12345.8)]
+		public void ConvertKnownMegabitsToBytes(double input, double expectation)
+		{
+			var result = DataStorage.Megabits.ToBytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromMegabitsToKilobytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -1530,6 +5326,26 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownMegabitsToKilobytes(double input, double expectation)
 		{
 			var result = DataStorage.Megabits.ToKilobytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegabitsToKibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Megabits.ToKibibytes(value);
+				var convertBack = DataStorage.Kibibytes.ToMegabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.09876639999999999, 12.0564453125)]
+		[TestCase(3.2, 390.625)]
+		[TestCase(5.08, 620.1171875)]
+		public void ConvertKnownMegabitsToKibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Megabits.ToKibibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -1554,6 +5370,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromMegabitsToMebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Megabits.ToMebibytes(value);
+				var convertBack = DataStorage.Mebibytes.ToMegabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(90.1, 10.74076)]
+		[TestCase(123.0, 14.6627)]
+		[TestCase(800.0, 95.3674)]
+		public void ConvertKnownMegabitsToMebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Megabits.ToMebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromMegabitsToGigabytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -1570,6 +5406,26 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownMegabitsToGigabytes(double input, double expectation)
 		{
 			var result = DataStorage.Megabits.ToGigabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegabitsToGibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Megabits.ToGibibytes(value);
+				var convertBack = DataStorage.Gibibytes.ToMegabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1002.0, 0.1166482)]
+		[TestCase(1717.99, 0.2)]
+		[TestCase(900.0, 0.104774)]
+		public void ConvertKnownMegabitsToGibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Megabits.ToGibibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -1594,42 +5450,62 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
-		public void FromMegabitsToKibibitsAndBack()
+		public void FromMegabitsToTebibytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
 			{
-				var convertTo = DataStorage.Megabits.ToKibibits(value);
-				var convertBack = DataStorage.Kibibits.ToMegabits(convertTo);
+				var convertTo = DataStorage.Megabits.ToTebibytes(value);
+				var convertBack = DataStorage.Tebibytes.ToMegabits(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(12.0, 11718.756)]
-		[TestCase(0.9, 878.906)]
-		[TestCase(1.23, 1201.172)]
-		public void ConvertKnownMegabitsToKibibits(double input, double expectation)
+		[TestCase(100900.0, 0.0114710019)]
+		[TestCase(90.0, 1.0232e-5)]
+		[TestCase(703687.4, 0.08)]
+		public void ConvertKnownMegabitsToTebibytes(double input, double expectation)
 		{
-			var result = DataStorage.Megabits.ToKibibits(input);
+			var result = DataStorage.Megabits.ToTebibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 		[Property]
-		public void FromMegabitsToMebibitsAndBack()
+		public void FromMegabitsToPetabytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
 			{
-				var convertTo = DataStorage.Megabits.ToMebibits(value);
-				var convertBack = DataStorage.Mebibits.ToMegabits(convertTo);
+				var convertTo = DataStorage.Megabits.ToPetabytes(value);
+				var convertBack = DataStorage.Petabytes.ToMegabits(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(4.5, 4.29153)]
-		[TestCase(0.8, 0.762939)]
-		[TestCase(900.0, 858.307)]
-		public void ConvertKnownMegabitsToMebibits(double input, double expectation)
+		[TestCase(90000800.0, 0.0112501)]
+		[TestCase(123456789.0, 0.015432098625)]
+		[TestCase(64000000.0, 0.008)]
+		public void ConvertKnownMegabitsToPetabytes(double input, double expectation)
 		{
-			var result = DataStorage.Megabits.ToMebibits(input);
+			var result = DataStorage.Megabits.ToPetabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegabitsToPebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Megabits.ToPebibytes(value);
+				var convertBack = DataStorage.Pebibytes.ToMegabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(640000000.0, 0.071054273576)]
+		[TestCase(81064793.0, 0.009)]
+		[TestCase(9201232876.0, 1.021542059387)]
+		public void ConvertKnownMegabitsToPebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Megabits.ToPebibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -1649,7 +5525,7 @@ namespace PutridParrot.Units.Tests
 
 		[TestCase(0.04, 320000.0)]
 		[TestCase(0.0091, 72800.0)]
-		[TestCase(3e-5, 240.0)]
+		[TestCase(3.0e-5, 240.0)]
 		public void ConvertKnownMegabytesToBits(double input, double expectation)
 		{
 			var result = DataStorage.Megabytes.ToBits(input);
@@ -1677,6 +5553,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromMegabytesToKibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Megabytes.ToKibibits(value);
+				var convertBack = DataStorage.Kibibits.ToMegabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.0, 46875.0)]
+		[TestCase(0.9, 7031.25)]
+		[TestCase(0.03, 234.375)]
+		public void ConvertKnownMegabytesToKibibits(double input, double expectation)
+		{
+			var result = DataStorage.Megabytes.ToKibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromMegabytesToMegabitsAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -1693,6 +5589,26 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownMegabytesToMegabits(double input, double expectation)
 		{
 			var result = DataStorage.Megabytes.ToMegabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegabytesToMebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Megabytes.ToMebibits(value);
+				var convertBack = DataStorage.Mebibits.ToMegabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.03, 0.2288818)]
+		[TestCase(4.5, 34.3323)]
+		[TestCase(80.1, 611.1145)]
+		public void ConvertKnownMegabytesToMebibits(double input, double expectation)
+		{
+			var result = DataStorage.Megabytes.ToMebibits(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -1717,6 +5633,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromMegabytesToGibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Megabytes.ToGibibits(value);
+				var convertBack = DataStorage.Gibibits.ToMegabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(250.0, 1.862645149231)]
+		[TestCase(987.6, 7.358193397522)]
+		[TestCase(330.0, 2.458691596985)]
+		public void ConvertKnownMegabytesToGibibits(double input, double expectation)
+		{
+			var result = DataStorage.Megabytes.ToGibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromMegabytesToTerabitsAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -1729,10 +5665,90 @@ namespace PutridParrot.Units.Tests
 
 		[TestCase(18000.0, 0.144)]
 		[TestCase(9718290.0, 77.74632)]
-		[TestCase(9e12, 72000000.0)]
+		[TestCase(9.0e12, 72000000.0)]
 		public void ConvertKnownMegabytesToTerabits(double input, double expectation)
 		{
 			var result = DataStorage.Megabytes.ToTerabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegabytesToTebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Megabytes.ToTebibits(value);
+				var convertBack = DataStorage.Tebibits.ToMegabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(700000.0, 5.093170329928)]
+		[TestCase(1.234e+6, 8.978531695902)]
+		[TestCase(1.2e+6, 8.73114913702)]
+		public void ConvertKnownMegabytesToTebibits(double input, double expectation)
+		{
+			var result = DataStorage.Megabytes.ToTebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegabytesToPetabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Megabytes.ToPetabits(value);
+				var convertBack = DataStorage.Petabits.ToMegabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.89e+8, 6.312)]
+		[TestCase(2.5e+8, 2.0)]
+		[TestCase(7.0e+8, 5.6)]
+		public void ConvertKnownMegabytesToPetabits(double input, double expectation)
+		{
+			var result = DataStorage.Megabytes.ToPetabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegabytesToPebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Megabytes.ToPebibits(value);
+				var convertBack = DataStorage.Pebibits.ToMegabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(9.876e+8, 7.017320058367)]
+		[TestCase(8.1e+8, 5.755396159657)]
+		[TestCase(8.125e+8, 5.773159728051)]
+		public void ConvertKnownMegabytesToPebibits(double input, double expectation)
+		{
+			var result = DataStorage.Megabytes.ToPebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegabytesToBytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Megabytes.ToBytes(value);
+				var convertBack = DataStorage.Bytes.ToMegabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.64, 640000.0)]
+		[TestCase(0.1234, 123400.0)]
+		[TestCase(0.5555, 555500.0)]
+		public void ConvertKnownMegabytesToBytes(double input, double expectation)
+		{
+			var result = DataStorage.Megabytes.ToBytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -1757,6 +5773,46 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromMegabytesToKibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Megabytes.ToKibibytes(value);
+				var convertBack = DataStorage.Kibibytes.ToMegabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(36.6, 35742.1875)]
+		[TestCase(8.1, 7910.15625)]
+		[TestCase(90.9, 88769.53125)]
+		public void ConvertKnownMegabytesToKibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Megabytes.ToKibibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegabytesToMebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Megabytes.ToMebibytes(value);
+				var convertBack = DataStorage.Mebibytes.ToMegabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.89, 7.524490356445)]
+		[TestCase(333.0, 317.5735473633)]
+		[TestCase(7.0, 6.675720214844)]
+		public void ConvertKnownMegabytesToMebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Megabytes.ToMebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromMegabytesToGigabytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -1769,10 +5825,30 @@ namespace PutridParrot.Units.Tests
 
 		[TestCase(123.4, 0.1234)]
 		[TestCase(900.0, 0.9)]
-		[TestCase(8e6, 8000.0)]
+		[TestCase(8.0e6, 8000.0)]
 		public void ConvertKnownMegabytesToGigabytes(double input, double expectation)
 		{
 			var result = DataStorage.Megabytes.ToGigabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegabytesToGibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Megabytes.ToGibibytes(value);
+				var convertBack = DataStorage.Gibibytes.ToMegabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1700.0, 1.583248376846)]
+		[TestCase(1500.0, 1.396983861923)]
+		[TestCase(4219.5, 3.92971560359)]
+		public void ConvertKnownMegabytesToGibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Megabytes.ToGibibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -1797,42 +5873,2600 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
-		public void FromMegabytesToKibibitsAndBack()
+		public void FromMegabytesToTebibytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
 			{
-				var convertTo = DataStorage.Megabytes.ToKibibits(value);
-				var convertBack = DataStorage.Kibibits.ToMegabytes(convertTo);
+				var convertTo = DataStorage.Megabytes.ToTebibytes(value);
+				var convertBack = DataStorage.Tebibytes.ToMegabytes(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(6.0, 46875.0)]
-		[TestCase(0.9, 7031.25)]
-		[TestCase(0.03, 234.375)]
-		public void ConvertKnownMegabytesToKibibits(double input, double expectation)
+		[TestCase(7.89e+6, 7.175913196988)]
+		[TestCase(5.08e+6, 4.620233085006)]
+		[TestCase(1.7e+6, 1.546140993014)]
+		public void ConvertKnownMegabytesToTebibytes(double input, double expectation)
 		{
-			var result = DataStorage.Megabytes.ToKibibits(input);
+			var result = DataStorage.Megabytes.ToTebibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 		[Property]
-		public void FromMegabytesToMebibitsAndBack()
+		public void FromMegabytesToPetabytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
 			{
-				var convertTo = DataStorage.Megabytes.ToMebibits(value);
-				var convertBack = DataStorage.Mebibits.ToMegabytes(convertTo);
+				var convertTo = DataStorage.Megabytes.ToPetabytes(value);
+				var convertBack = DataStorage.Petabytes.ToMegabytes(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(0.03, 0.2288818)]
-		[TestCase(4.5, 34.3323)]
-		[TestCase(80.1, 611.1145)]
-		public void ConvertKnownMegabytesToMebibits(double input, double expectation)
+		[TestCase(4.5e+9, 4.5)]
+		[TestCase(3.33e+9, 3.33)]
+		[TestCase(1.5e+9, 1.5)]
+		public void ConvertKnownMegabytesToPetabytes(double input, double expectation)
 		{
-			var result = DataStorage.Megabytes.ToMebibits(input);
+			var result = DataStorage.Megabytes.ToPetabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegabytesToPebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Megabytes.ToPebibytes(value);
+				var convertBack = DataStorage.Pebibytes.ToMegabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.66e+9, 3.250733016102)]
+		[TestCase(1.1e+10, 9.769962616701)]
+		[TestCase(1.234e+9, 1.09601216991)]
+		public void ConvertKnownMegabytesToPebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Megabytes.ToPebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class PebibitsTests
+	{
+		[Property]
+		public void FromPebibitsToBitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibits.ToBits(value);
+				var convertBack = DataStorage.Bits.ToPebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(8.125e-10, 914793.6743096)]
+		[TestCase(9.09e-11, 102344.301532)]
+		[TestCase(3.33e-10, 374924.6689786)]
+		public void ConvertKnownPebibitsToBits(double input, double expectation)
+		{
+			var result = DataStorage.Pebibits.ToBits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsToKilobitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibits.ToKilobits(value);
+				var convertBack = DataStorage.Kilobits.ToPebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5.555e-7, 625437.3982511)]
+		[TestCase(1.999e-7, 225067.3913778)]
+		[TestCase(1.2e-7, 135107.9888211)]
+		public void ConvertKnownPebibitsToKilobits(double input, double expectation)
+		{
+			var result = DataStorage.Pebibits.ToKilobits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsToKibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibits.ToKibibits(value);
+				var convertBack = DataStorage.Kibibits.ToPebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5.555e-7, 610778.7092296)]
+		[TestCase(4.2195e-7, 463938.9313401)]
+		[TestCase(7.13e-7, 783951.7906043)]
+		public void ConvertKnownPebibitsToKibibits(double input, double expectation)
+		{
+			var result = DataStorage.Pebibits.ToKibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsToMegabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibits.ToMegabits(value);
+				var convertBack = DataStorage.Megabits.ToPebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0001999, 225067.3913778)]
+		[TestCase(0.00025, 281474.9767107)]
+		[TestCase(0.0007, 788129.9347898)]
+		public void ConvertKnownPebibitsToMegabits(double input, double expectation)
+		{
+			var result = DataStorage.Pebibits.ToMegabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsToMebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibits.ToMebibits(value);
+				var convertBack = DataStorage.Mebibits.ToPebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00009876, 106042.7425382)]
+		[TestCase(0.0008125, 872415.232)]
+		[TestCase(0.00025, 268435.456)]
+		public void ConvertKnownPebibitsToMebibits(double input, double expectation)
+		{
+			var result = DataStorage.Pebibits.ToMebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsToGigabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibits.ToGigabits(value);
+				var convertBack = DataStorage.Gigabits.ToPebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.366, 412079.3659044)]
+		[TestCase(0.25, 281474.9767107)]
+		[TestCase(0.67, 754352.9375846)]
+		public void ConvertKnownPebibitsToGigabits(double input, double expectation)
+		{
+			var result = DataStorage.Pebibits.ToGigabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsToGibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibits.ToGibibits(value);
+				var convertBack = DataStorage.Gibibits.ToPebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.5555, 582483.968)]
+		[TestCase(0.508, 532676.608)]
+		[TestCase(0.789, 827326.464)]
+		public void ConvertKnownPebibitsToGibibits(double input, double expectation)
+		{
+			var result = DataStorage.Pebibits.ToGibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsToTerabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibits.ToTerabits(value);
+				var convertBack = DataStorage.Terabits.ToPebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7, 7543.529375846)]
+		[TestCase(12.0, 13510.79888211)]
+		[TestCase(71.3, 80276.66335788)]
+		public void ConvertKnownPebibitsToTerabits(double input, double expectation)
+		{
+			var result = DataStorage.Pebibits.ToTerabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsToTebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibits.ToTebibits(value);
+				var convertBack = DataStorage.Tebibits.ToPebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5.08, 5201.92)]
+		[TestCase(7.89, 8079.36)]
+		[TestCase(71.3, 73011.2)]
+		public void ConvertKnownPebibitsToTebibits(double input, double expectation)
+		{
+			var result = DataStorage.Pebibits.ToTebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsToPetabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibits.ToPetabits(value);
+				var convertBack = DataStorage.Petabits.ToPebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4.5, 5.066549580792)]
+		[TestCase(55.55, 62.54373982511)]
+		[TestCase(98.76, 111.1938747998)]
+		public void ConvertKnownPebibitsToPetabits(double input, double expectation)
+		{
+			var result = DataStorage.Pebibits.ToPetabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsToBytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibits.ToBytes(value);
+				var convertBack = DataStorage.Bytes.ToPebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.5e-9, 211106.232533)]
+		[TestCase(2.5e-9, 351843.7208883)]
+		[TestCase(9.09e-10, 127930.376915)]
+		public void ConvertKnownPebibitsToBytes(double input, double expectation)
+		{
+			var result = DataStorage.Pebibits.ToBytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsToKilobytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibits.ToKilobytes(value);
+				var convertBack = DataStorage.Kilobytes.ToPebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.000001234, 173670.0606305)]
+		[TestCase(0.0000042195, 593841.8321153)]
+		[TestCase(7.13e-7, 100345.8291973)]
+		public void ConvertKnownPebibitsToKilobytes(double input, double expectation)
+		{
+			var result = DataStorage.Pebibits.ToKilobytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsToKibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibits.ToKibibytes(value);
+				var convertBack = DataStorage.Kibibytes.ToPebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00000333, 457671.7150618)]
+		[TestCase(0.0000012, 164926.7441664)]
+		[TestCase(0.0000064, 879609.3022208)]
+		public void ConvertKnownPebibitsToKibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Pebibits.ToKibibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsToMegabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibits.ToMegabytes(value);
+				var convertBack = DataStorage.Megabytes.ToPebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.007, 985162.4184873)]
+		[TestCase(0.0017, 239253.7302041)]
+		[TestCase(0.0025, 351843.7208883)]
+		public void ConvertKnownPebibitsToMegabytes(double input, double expectation)
+		{
+			var result = DataStorage.Pebibits.ToMegabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsToMebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibits.ToMebibytes(value);
+				var convertBack = DataStorage.Mebibytes.ToPebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00081, 108716.35968)]
+		[TestCase(0.0045, 603979.776)]
+		[TestCase(0.0064, 858993.4592)]
+		public void ConvertKnownPebibitsToMebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Pebibits.ToMebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsToGigabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibits.ToGigabytes(value);
+				var convertBack = DataStorage.Gigabytes.ToPebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.4, 900719.9254741)]
+		[TestCase(2.5, 351843.7208883)]
+		[TestCase(4.5, 633318.697599)]
+		public void ConvertKnownPebibitsToGigabytes(double input, double expectation)
+		{
+			var result = DataStorage.Pebibits.ToGigabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsToGibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibits.ToGibibytes(value);
+				var convertBack = DataStorage.Gibibytes.ToPebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.5, 196608.0)]
+		[TestCase(3.66, 479723.52)]
+		[TestCase(0.7, 91750.4)]
+		public void ConvertKnownPebibitsToGibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Pebibits.ToGibibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsToTerabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibits.ToTerabytes(value);
+				var convertBack = DataStorage.Terabytes.ToPebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(42.195, 5938.418321153)]
+		[TestCase(0.7, 98.51624184873)]
+		[TestCase(17.0, 2392.537302041)]
+		public void ConvertKnownPebibitsToTerabytes(double input, double expectation)
+		{
+			var result = DataStorage.Pebibits.ToTerabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsToTebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibits.ToTebibytes(value);
+				var convertBack = DataStorage.Tebibytes.ToPebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7, 857.6)]
+		[TestCase(812.5, 104000.0)]
+		[TestCase(333.0, 42624.0)]
+		public void ConvertKnownPebibitsToTebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Pebibits.ToTebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsToPetabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibits.ToPetabytes(value);
+				var convertBack = DataStorage.Petabytes.ToPebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(17.0, 2.392537302041)]
+		[TestCase(25.0, 3.518437208883)]
+		[TestCase(150.0, 21.1106232533)]
+		public void ConvertKnownPebibitsToPetabytes(double input, double expectation)
+		{
+			var result = DataStorage.Pebibits.ToPetabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsToPebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibits.ToPebibytes(value);
+				var convertBack = DataStorage.Pebibytes.ToPebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(50.8, 6.35)]
+		[TestCase(33.0, 4.125)]
+		[TestCase(45.0, 5.625)]
+		public void ConvertKnownPebibitsToPebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Pebibits.ToPebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class PebibytesTests
+	{
+		[Property]
+		public void FromPebibytesToBitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibytes.ToBits(value);
+				var convertBack = DataStorage.Bits.ToPebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(9.876e-11, 889550.9983982)]
+		[TestCase(1.999e-11, 180053.9131023)]
+		[TestCase(5.08e-11, 457565.7221408)]
+		public void ConvertKnownPebibytesToBits(double input, double expectation)
+		{
+			var result = DataStorage.Pebibytes.ToBits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesToKilobitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibytes.ToKilobits(value);
+				var convertBack = DataStorage.Kilobits.ToPebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(9.09e-8, 818754.412256)]
+		[TestCase(9.876e-8, 889550.9983982)]
+		[TestCase(4.2195e-8, 380058.7725538)]
+		public void ConvertKnownPebibytesToKilobits(double input, double expectation)
+		{
+			var result = DataStorage.Pebibytes.ToKilobits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesToKibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibytes.ToKibibits(value);
+				var convertBack = DataStorage.Kibibits.ToPebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.13e-8, 627161.4324834)]
+		[TestCase(2.5e-8, 219902.3255552)]
+		[TestCase(3.66e-8, 321937.0046128)]
+		public void ConvertKnownPebibytesToKibibits(double input, double expectation)
+		{
+			var result = DataStorage.Pebibytes.ToKibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesToMegabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibytes.ToMegabits(value);
+				var convertBack = DataStorage.Megabits.ToPebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00005555, 500349.9186009)]
+		[TestCase(0.0000713, 642213.306863)]
+		[TestCase(0.0000909, 818754.412256)]
+		public void ConvertKnownPebibytesToMegabits(double input, double expectation)
+		{
+			var result = DataStorage.Pebibytes.ToMegabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesToMebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibytes.ToMebibits(value);
+				var convertBack = DataStorage.Mebibits.ToPebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0000789, 677745.8393088)]
+		[TestCase(0.0000713, 612462.3364096)]
+		[TestCase(0.000025, 214748.3648)]
+		public void ConvertKnownPebibytesToMebibits(double input, double expectation)
+		{
+			var result = DataStorage.Pebibytes.ToMebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesToGigabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibytes.ToGigabits(value);
+				var convertBack = DataStorage.Gigabits.ToPebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0713, 642213.306863)]
+		[TestCase(0.042195, 380058.7725538)]
+		[TestCase(0.08125, 731834.9394477)]
+		public void ConvertKnownPebibytesToGigabits(double input, double expectation)
+		{
+			var result = DataStorage.Pebibytes.ToGigabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesToGibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibytes.ToGibibits(value);
+				var convertBack = DataStorage.Gibibits.ToPebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.012, 100663.296)]
+		[TestCase(0.017, 142606.336)]
+		[TestCase(0.033, 276824.064)]
+		public void ConvertKnownPebibytesToGibibits(double input, double expectation)
+		{
+			var result = DataStorage.Pebibytes.ToGibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesToTerabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibytes.ToTerabits(value);
+				var convertBack = DataStorage.Terabits.ToPebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.3, 29723.75754065)]
+		[TestCase(0.7, 6305.039478319)]
+		[TestCase(8.1, 72958.3139634)]
+		public void ConvertKnownPebibytesToTerabits(double input, double expectation)
+		{
+			var result = DataStorage.Pebibytes.ToTerabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesToTebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibytes.ToTebibits(value);
+				var convertBack = DataStorage.Tebibits.ToPebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7, 54886.4)]
+		[TestCase(33.3, 272793.6)]
+		[TestCase(5.08, 41615.36)]
+		public void ConvertKnownPebibytesToTebibits(double input, double expectation)
+		{
+			var result = DataStorage.Pebibytes.ToTebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesToPetabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibytes.ToPetabits(value);
+				var convertBack = DataStorage.Petabits.ToPebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(333.0, 2999.397351829)]
+		[TestCase(98.76, 889.5509983982)]
+		[TestCase(17.0, 153.1223873306)]
+		public void ConvertKnownPebibytesToPetabits(double input, double expectation)
+		{
+			var result = DataStorage.Pebibytes.ToPetabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesToPebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibytes.ToPebibits(value);
+				var convertBack = DataStorage.Pebibits.ToPebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(98.76, 790.08)]
+		[TestCase(55.55, 444.4)]
+		[TestCase(90.9, 727.2)]
+		public void ConvertKnownPebibytesToPebibits(double input, double expectation)
+		{
+			var result = DataStorage.Pebibytes.ToPebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesToBytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibytes.ToBytes(value);
+				var convertBack = DataStorage.Bytes.ToPebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4.2195e-10, 475073.4656922)]
+		[TestCase(8.125e-10, 914793.6743096)]
+		[TestCase(3.3e-10, 371546.9692581)]
+		public void ConvertKnownPebibytesToBytes(double input, double expectation)
+		{
+			var result = DataStorage.Pebibytes.ToBytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesToKilobytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibytes.ToKilobytes(value);
+				var convertBack = DataStorage.Kilobytes.ToPebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5e-7, 281474.9767107)]
+		[TestCase(1.2e-7, 135107.9888211)]
+		[TestCase(6.7e-7, 754352.9375846)]
+		public void ConvertKnownPebibytesToKilobytes(double input, double expectation)
+		{
+			var result = DataStorage.Pebibytes.ToKilobytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesToKibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibytes.ToKibibytes(value);
+				var convertBack = DataStorage.Kibibytes.ToPebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5e-7, 274877.906944)]
+		[TestCase(9.876e-8, 108587.7683592)]
+		[TestCase(5.555e-7, 610778.7092296)]
+		public void ConvertKnownPebibytesToKibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Pebibytes.ToKibibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesToMegabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibytes.ToMegabytes(value);
+				var convertBack = DataStorage.Megabytes.ToPebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.000713, 802766.6335788)]
+		[TestCase(0.000366, 412079.3659044)]
+		[TestCase(0.000508, 571957.1526761)]
+		public void ConvertKnownPebibytesToMegabytes(double input, double expectation)
+		{
+			var result = DataStorage.Pebibytes.ToMegabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesToMebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibytes.ToMebibytes(value);
+				var convertBack = DataStorage.Mebibytes.ToPebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00025, 268435.456)]
+		[TestCase(0.00011, 118111.60064)]
+		[TestCase(0.00012, 128849.01888)]
+		public void ConvertKnownPebibytesToMebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Pebibytes.ToMebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesToGigabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibytes.ToGigabytes(value);
+				var convertBack = DataStorage.Gigabytes.ToPebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.17, 191402.9841632)]
+		[TestCase(0.1234, 138936.0485044)]
+		[TestCase(0.508, 571957.1526761)]
+		public void ConvertKnownPebibytesToGigabytes(double input, double expectation)
+		{
+			var result = DataStorage.Pebibytes.ToGigabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesToGibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibytes.ToGibibytes(value);
+				var convertBack = DataStorage.Gibibytes.ToPebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.64, 671088.64)]
+		[TestCase(0.17, 178257.92)]
+		[TestCase(0.25, 262144.0)]
+		public void ConvertKnownPebibytesToGibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Pebibytes.ToGibibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesToTerabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibytes.ToTerabytes(value);
+				var convertBack = DataStorage.Terabytes.ToPebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(12.0, 13510.79888211)]
+		[TestCase(64.0, 72057.59403793)]
+		[TestCase(6.7, 7543.529375846)]
+		public void ConvertKnownPebibytesToTerabytes(double input, double expectation)
+		{
+			var result = DataStorage.Pebibytes.ToTerabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesToTebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibytes.ToTebibytes(value);
+				var convertBack = DataStorage.Tebibytes.ToPebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.89, 8079.36)]
+		[TestCase(0.7, 716.8)]
+		[TestCase(333.0, 340992.0)]
+		public void ConvertKnownPebibytesToTebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Pebibytes.ToTebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesToPetabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Pebibytes.ToPetabytes(value);
+				var convertBack = DataStorage.Petabytes.ToPebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(333.0, 374.9246689786)]
+		[TestCase(4.5, 5.066549580792)]
+		[TestCase(17.0, 19.14029841632)]
+		public void ConvertKnownPebibytesToPetabytes(double input, double expectation)
+		{
+			var result = DataStorage.Pebibytes.ToPetabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class PetabitsTests
+	{
+		[Property]
+		public void FromPetabitsToBitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabits.ToBits(value);
+				var convertBack = DataStorage.Bits.ToPetabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5.08e-10, 508000.0)]
+		[TestCase(4.2195e-10, 421950.0)]
+		[TestCase(1.5e-10, 150000.0)]
+		public void ConvertKnownPetabitsToBits(double input, double expectation)
+		{
+			var result = DataStorage.Petabits.ToBits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabitsToKilobitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabits.ToKilobits(value);
+				var convertBack = DataStorage.Kilobits.ToPetabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.1e-7, 110000.0)]
+		[TestCase(8.1e-7, 810000.0)]
+		[TestCase(5.555e-7, 555500.0)]
+		public void ConvertKnownPetabitsToKilobits(double input, double expectation)
+		{
+			var result = DataStorage.Petabits.ToKilobits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabitsToKibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabits.ToKibibits(value);
+				var convertBack = DataStorage.Kibibits.ToPetabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.33e-7, 325195.3125)]
+		[TestCase(9.876e-7, 964453.125)]
+		[TestCase(3.3e-7, 322265.625)]
+		public void ConvertKnownPetabitsToKibibits(double input, double expectation)
+		{
+			var result = DataStorage.Petabits.ToKibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabitsToMegabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabits.ToMegabits(value);
+				var convertBack = DataStorage.Megabits.ToPetabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00025, 250000.0)]
+		[TestCase(0.00081, 810000.0)]
+		[TestCase(0.00017, 170000.0)]
+		public void ConvertKnownPetabitsToMegabits(double input, double expectation)
+		{
+			var result = DataStorage.Petabits.ToMegabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabitsToMebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabits.ToMebibits(value);
+				var convertBack = DataStorage.Mebibits.ToPetabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0001234, 117683.4106445)]
+		[TestCase(0.00025, 238418.5791016)]
+		[TestCase(0.000333, 317573.5473633)]
+		public void ConvertKnownPetabitsToMebibits(double input, double expectation)
+		{
+			var result = DataStorage.Petabits.ToMebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabitsToGigabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabits.ToGigabits(value);
+				var convertBack = DataStorage.Gigabits.ToPetabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.909, 909000.0)]
+		[TestCase(0.33, 330000.0)]
+		[TestCase(0.1999, 199900.0)]
+		public void ConvertKnownPetabitsToGigabits(double input, double expectation)
+		{
+			var result = DataStorage.Petabits.ToGigabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabitsToGibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabits.ToGibibits(value);
+				var convertBack = DataStorage.Gibibits.ToPetabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.1234, 114925.2057076)]
+		[TestCase(0.333, 310130.417347)]
+		[TestCase(0.42195, 392971.560359)]
+		public void ConvertKnownPetabitsToGibibits(double input, double expectation)
+		{
+			var result = DataStorage.Petabits.ToGibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabitsToTerabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabits.ToTerabits(value);
+				var convertBack = DataStorage.Terabits.ToPetabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.7, 700.0)]
+		[TestCase(71.3, 71300.0)]
+		[TestCase(55.55, 55550.0)]
+		public void ConvertKnownPetabitsToTerabits(double input, double expectation)
+		{
+			var result = DataStorage.Petabits.ToTerabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabitsToTebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabits.ToTebibits(value);
+				var convertBack = DataStorage.Tebibits.ToPetabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(71.3, 64846.97223641)]
+		[TestCase(90.9, 82673.06839116)]
+		[TestCase(12.0, 10913.93642128)]
+		public void ConvertKnownPetabitsToTebibits(double input, double expectation)
+		{
+			var result = DataStorage.Petabits.ToTebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabitsToPebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabits.ToPebibits(value);
+				var convertBack = DataStorage.Pebibits.ToPetabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(333.0, 295.7634137601)]
+		[TestCase(4.5, 3.996802888651)]
+		[TestCase(98.76, 87.71650072958)]
+		public void ConvertKnownPetabitsToPebibits(double input, double expectation)
+		{
+			var result = DataStorage.Petabits.ToPebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabitsToBytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabits.ToBytes(value);
+				var convertBack = DataStorage.Bytes.ToPetabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.33e-9, 416250.0)]
+		[TestCase(1.7e-9, 212500.0)]
+		[TestCase(3.3e-9, 412500.0)]
+		public void ConvertKnownPetabitsToBytes(double input, double expectation)
+		{
+			var result = DataStorage.Petabits.ToBytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabitsToKilobytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabits.ToKilobytes(value);
+				var convertBack = DataStorage.Kilobytes.ToPetabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00000366, 457500.0)]
+		[TestCase(0.0000015, 187500.0)]
+		[TestCase(0.0000067, 837500.0)]
+		public void ConvertKnownPetabitsToKilobytes(double input, double expectation)
+		{
+			var result = DataStorage.Petabits.ToKilobytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabitsToKibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabits.ToKibibytes(value);
+				var convertBack = DataStorage.Kibibytes.ToPetabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0000081, 988769.53125)]
+		[TestCase(0.0000017, 207519.53125)]
+		[TestCase(9.09e-7, 110961.9140625)]
+		public void ConvertKnownPetabitsToKibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Petabits.ToKibibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabitsToMegabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabits.ToMegabytes(value);
+				var convertBack = DataStorage.Megabytes.ToPetabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0025, 312500.0)]
+		[TestCase(0.007, 875000.0)]
+		[TestCase(0.0042195, 527437.5)]
+		public void ConvertKnownPetabitsToMegabytes(double input, double expectation)
+		{
+			var result = DataStorage.Petabits.ToMegabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabitsToMebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabits.ToMebibytes(value);
+				var convertBack = DataStorage.Mebibytes.ToPetabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.001234, 147104.2633057)]
+		[TestCase(0.0009876, 117731.0943604)]
+		[TestCase(0.0081, 965595.2453613)]
+		public void ConvertKnownPetabitsToMebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Petabits.ToMebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabitsToGigabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabits.ToGigabytes(value);
+				var convertBack = DataStorage.Gigabytes.ToPetabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.81, 101250.0)]
+		[TestCase(1.2, 150000.0)]
+		[TestCase(4.5, 562500.0)]
+		public void ConvertKnownPetabitsToGigabytes(double input, double expectation)
+		{
+			var result = DataStorage.Petabits.ToGigabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabitsToGibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabits.ToGibibytes(value);
+				var convertBack = DataStorage.Gibibytes.ToPetabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5.08, 591389.8348808)]
+		[TestCase(2.5, 291038.3045673)]
+		[TestCase(1.999, 232714.228332)]
+		public void ConvertKnownPetabitsToGibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Petabits.ToGibibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabitsToTerabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabits.ToTerabytes(value);
+				var convertBack = DataStorage.Terabytes.ToPetabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(19.99, 2498.75)]
+		[TestCase(150.0, 18750.0)]
+		[TestCase(17.0, 2125.0)]
+		public void ConvertKnownPetabitsToTerabytes(double input, double expectation)
+		{
+			var result = DataStorage.Petabits.ToTerabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabitsToTebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabits.ToTebibytes(value);
+				var convertBack = DataStorage.Tebibytes.ToPetabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.7, 79.58078640513)]
+		[TestCase(7.89, 896.9891496236)]
+		[TestCase(1.1, 125.0555214938)]
+		public void ConvertKnownPetabitsToTebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Petabits.ToTebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabitsToPetabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabits.ToPetabytes(value);
+				var convertBack = DataStorage.Petabytes.ToPetabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(19.99, 2.49875)]
+		[TestCase(333.0, 41.625)]
+		[TestCase(71.3, 8.9125)]
+		public void ConvertKnownPetabitsToPetabytes(double input, double expectation)
+		{
+			var result = DataStorage.Petabits.ToPetabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabitsToPebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabits.ToPebibytes(value);
+				var convertBack = DataStorage.Pebibytes.ToPetabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(90.9, 10.09192729384)]
+		[TestCase(70.0, 7.771561172376)]
+		[TestCase(17.0, 1.887379141863)]
+		public void ConvertKnownPetabitsToPebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Petabits.ToPebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class PetabytesTests
+	{
+		[Property]
+		public void FromPetabytesToBitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabytes.ToBits(value);
+				var convertBack = DataStorage.Bits.ToPetabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.1e-10, 880000.0)]
+		[TestCase(8.125e-11, 650000.0)]
+		[TestCase(3.33e-11, 266400.0)]
+		public void ConvertKnownPetabytesToBits(double input, double expectation)
+		{
+			var result = DataStorage.Petabytes.ToBits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabytesToKilobitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabytes.ToKilobits(value);
+				var convertBack = DataStorage.Kilobits.ToPetabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(9.876e-8, 790080.0)]
+		[TestCase(7.0e-8, 560000.0)]
+		[TestCase(8.125e-8, 650000.0)]
+		public void ConvertKnownPetabytesToKilobits(double input, double expectation)
+		{
+			var result = DataStorage.Petabytes.ToKilobits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabytesToKibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabytes.ToKibibits(value);
+				var convertBack = DataStorage.Kibibits.ToPetabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.66e-8, 285937.5)]
+		[TestCase(6.4e-8, 500000.0)]
+		[TestCase(2.5e-8, 195312.5)]
+		public void ConvertKnownPetabytesToKibibits(double input, double expectation)
+		{
+			var result = DataStorage.Petabytes.ToKibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabytesToMegabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabytes.ToMegabits(value);
+				var convertBack = DataStorage.Megabits.ToPetabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00011, 880000.0)]
+		[TestCase(0.0000333, 266400.0)]
+		[TestCase(0.000025, 200000.0)]
+		public void ConvertKnownPetabytesToMegabits(double input, double expectation)
+		{
+			var result = DataStorage.Petabytes.ToMegabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabytesToMebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabytes.ToMebibits(value);
+				var convertBack = DataStorage.Mebibits.ToPetabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00005555, 423812.8662109)]
+		[TestCase(0.000017, 129699.7070313)]
+		[TestCase(0.0000713, 543975.8300781)]
+		public void ConvertKnownPetabytesToMebibits(double input, double expectation)
+		{
+			var result = DataStorage.Petabytes.ToMebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabytesToGigabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabytes.ToGigabits(value);
+				var convertBack = DataStorage.Gigabits.ToPetabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.12, 960000.0)]
+		[TestCase(0.081, 648000.0)]
+		[TestCase(0.042195, 337560.0)]
+		public void ConvertKnownPetabytesToGigabits(double input, double expectation)
+		{
+			var result = DataStorage.Petabytes.ToGigabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabytesToGibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabytes.ToGibibits(value);
+				var convertBack = DataStorage.Gibibits.ToPetabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.081, 603497.0283508)]
+		[TestCase(0.045, 335276.1268616)]
+		[TestCase(0.017, 126659.8701477)]
+		public void ConvertKnownPetabytesToGibibits(double input, double expectation)
+		{
+			var result = DataStorage.Petabytes.ToGibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabytesToTerabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabytes.ToTerabits(value);
+				var convertBack = DataStorage.Terabits.ToPetabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(8.1, 64800.0)]
+		[TestCase(5.08, 40640.0)]
+		[TestCase(7.89, 63120.0)]
+		public void ConvertKnownPetabytesToTerabits(double input, double expectation)
+		{
+			var result = DataStorage.Petabytes.ToTerabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabytesToTebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabytes.ToTebibits(value);
+				var convertBack = DataStorage.Tebibits.ToPetabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(12.0, 87311.4913702)]
+		[TestCase(0.7, 5093.170329928)]
+		[TestCase(55.55, 404179.4454679)]
+		public void ConvertKnownPetabytesToTebibits(double input, double expectation)
+		{
+			var result = DataStorage.Petabytes.ToTebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabytesToPetabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabytes.ToPetabits(value);
+				var convertBack = DataStorage.Petabits.ToPetabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.7, 5.6)]
+		[TestCase(333.0, 2664.0)]
+		[TestCase(98.76, 790.08)]
+		public void ConvertKnownPetabytesToPetabits(double input, double expectation)
+		{
+			var result = DataStorage.Petabytes.ToPetabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabytesToPebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabytes.ToPebibits(value);
+				var convertBack = DataStorage.Pebibits.ToPetabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(98.76, 701.7320058367)]
+		[TestCase(812.5, 5773.159728051)]
+		[TestCase(17.0, 120.7922650792)]
+		public void ConvertKnownPetabytesToPebibits(double input, double expectation)
+		{
+			var result = DataStorage.Petabytes.ToPebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabytesToBytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabytes.ToBytes(value);
+				var convertBack = DataStorage.Bytes.ToPetabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.999e-10, 199900.0)]
+		[TestCase(7.0e-10, 700000.0)]
+		[TestCase(3.3e-10, 330000.0)]
+		public void ConvertKnownPetabytesToBytes(double input, double expectation)
+		{
+			var result = DataStorage.Petabytes.ToBytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabytesToKilobytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabytes.ToKilobytes(value);
+				var convertBack = DataStorage.Kilobytes.ToPetabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(8.125e-7, 812500.0)]
+		[TestCase(6.4e-7, 640000.0)]
+		[TestCase(3.33e-7, 333000.0)]
+		public void ConvertKnownPetabytesToKilobytes(double input, double expectation)
+		{
+			var result = DataStorage.Petabytes.ToKilobytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabytesToKibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabytes.ToKibibytes(value);
+				var convertBack = DataStorage.Kibibytes.ToPetabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.89e-7, 770507.8125)]
+		[TestCase(1.999e-7, 195214.84375)]
+		[TestCase(8.125e-7, 793457.03125)]
+		public void ConvertKnownPetabytesToKibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Petabytes.ToKibibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabytesToMegabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabytes.ToMegabytes(value);
+				var convertBack = DataStorage.Megabytes.ToPetabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0001999, 199900.0)]
+		[TestCase(0.000333, 333000.0)]
+		[TestCase(0.0008125, 812500.0)]
+		public void ConvertKnownPetabytesToMegabytes(double input, double expectation)
+		{
+			var result = DataStorage.Petabytes.ToMegabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabytesToMebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabytes.ToMebibytes(value);
+				var convertBack = DataStorage.Mebibytes.ToPetabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00045, 429153.4423828)]
+		[TestCase(0.000366, 349044.7998047)]
+		[TestCase(0.00033, 314712.5244141)]
+		public void ConvertKnownPetabytesToMebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Petabytes.ToMebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabytesToGigabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabytes.ToGigabytes(value);
+				var convertBack = DataStorage.Gigabytes.ToPetabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.11, 110000.0)]
+		[TestCase(0.789, 789000.0)]
+		[TestCase(0.366, 366000.0)]
+		public void ConvertKnownPetabytesToGigabytes(double input, double expectation)
+		{
+			var result = DataStorage.Petabytes.ToGigabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabytesToGibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabytes.ToGibibytes(value);
+				var convertBack = DataStorage.Gibibytes.ToPetabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.366, 340864.0623093)]
+		[TestCase(0.8125, 756699.5918751)]
+		[TestCase(0.909, 846572.2203255)]
+		public void ConvertKnownPetabytesToGibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Petabytes.ToGibibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabytesToTerabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabytes.ToTerabytes(value);
+				var convertBack = DataStorage.Terabytes.ToPetabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5, 2500.0)]
+		[TestCase(8.1, 8100.0)]
+		[TestCase(90.9, 90900.0)]
+		public void ConvertKnownPetabytesToTerabytes(double input, double expectation)
+		{
+			var result = DataStorage.Petabytes.ToTerabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabytesToTebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabytes.ToTebibytes(value);
+				var convertBack = DataStorage.Tebibytes.ToPetabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(98.76, 89821.69674709)]
+		[TestCase(4.5, 4092.726157978)]
+		[TestCase(1.1, 1000.44417195)]
+		public void ConvertKnownPetabytesToTebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Petabytes.ToTebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetabytesToPebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Petabytes.ToPebibytes(value);
+				var convertBack = DataStorage.Pebibytes.ToPetabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(333.0, 295.7634137601)]
+		[TestCase(5.08, 4.511946372077)]
+		[TestCase(55.55, 49.33831121434)]
+		public void ConvertKnownPetabytesToPebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Petabytes.ToPebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class TebibitsTests
+	{
+		[Property]
+		public void FromTebibitsToBitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibits.ToBits(value);
+				var convertBack = DataStorage.Bits.ToTebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0917687439132351, 100900800999.0)]
+		[TestCase(0.00001, 10995116.28)]
+		[TestCase(0.455293685081415, 500600700800.0)]
+		public void ConvertKnownTebibitsToBits(double input, double expectation)
+		{
+			var result = DataStorage.Tebibits.ToBits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsToKilobitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibits.ToKilobits(value);
+				var convertBack = DataStorage.Kilobits.ToTebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0006, 659706.977)]
+		[TestCase(0.000333, 366137.3720494)]
+		[TestCase(0.0001999, 219792.3743924)]
+		public void ConvertKnownTebibitsToKilobits(double input, double expectation)
+		{
+			var result = DataStorage.Tebibits.ToKilobits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsToKibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibits.ToKibibits(value);
+				var convertBack = DataStorage.Kibibits.ToTebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00123, 1320702.444)]
+		[TestCase(0.0006, 644245.094)]
+		[TestCase(0.00012, 128849.01888)]
+		public void ConvertKnownTebibitsToKibibits(double input, double expectation)
+		{
+			var result = DataStorage.Tebibits.ToKibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsToMegabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibits.ToMegabits(value);
+				var convertBack = DataStorage.Megabits.ToTebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.07, 76965.81)]
+		[TestCase(0.0023, 2528.87674)]
+		[TestCase(0.1234, 135679.7348676)]
+		public void ConvertKnownTebibitsToMegabits(double input, double expectation)
+		{
+			var result = DataStorage.Tebibits.ToMegabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsToMebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibits.ToMebibits(value);
+				var convertBack = DataStorage.Mebibits.ToTebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.09, 94371.84)]
+		[TestCase(0.333, 349175.808)]
+		[TestCase(0.909, 953155.584)]
+		public void ConvertKnownTebibitsToMebibits(double input, double expectation)
+		{
+			var result = DataStorage.Tebibits.ToMebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsToGigabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibits.ToGigabits(value);
+				var convertBack = DataStorage.Gigabits.ToTebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.3, 329.853)]
+		[TestCase(0.01, 10.99512)]
+		[TestCase(2.3, 2528.88)]
+		public void ConvertKnownTebibitsToGigabits(double input, double expectation)
+		{
+			var result = DataStorage.Tebibits.ToGigabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsToGibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibits.ToGibibits(value);
+				var convertBack = DataStorage.Gibibits.ToTebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5.6, 5734.4)]
+		[TestCase(0.8, 819.2)]
+		[TestCase(12.4, 12697.6)]
+		public void ConvertKnownTebibitsToGibibits(double input, double expectation)
+		{
+			var result = DataStorage.Tebibits.ToGibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsToTerabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibits.ToTerabits(value);
+				var convertBack = DataStorage.Terabits.ToTebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(23.0, 25.2888)]
+		[TestCase(1.9, 2.08907)]
+		[TestCase(2090.8, 2298.85891)]
+		public void ConvertKnownTebibitsToTerabits(double input, double expectation)
+		{
+			var result = DataStorage.Tebibits.ToTerabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsToPetabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibits.ToPetabits(value);
+				var convertBack = DataStorage.Petabits.ToTebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6700.0, 7.366728)]
+		[TestCase(1234.5, 1.3573471)]
+		[TestCase(900.900, 0.99055003)]
+		public void ConvertKnownTebibitsToPetabits(double input, double expectation)
+		{
+			var result = DataStorage.Tebibits.ToPetabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsToPebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibits.ToPebibits(value);
+				var convertBack = DataStorage.Pebibits.ToTebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(100.0, 0.0976563)]
+		[TestCase(2048.0, 2.0)]
+		[TestCase(199.3, 0.19462891)]
+		public void ConvertKnownTebibitsToPebibits(double input, double expectation)
+		{
+			var result = DataStorage.Tebibits.ToPebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsToBytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibits.ToBytes(value);
+				var convertBack = DataStorage.Bytes.ToTebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0000011, 151182.8488192)]
+		[TestCase(9.09e-7, 124932.008706)]
+		[TestCase(0.0000025, 343597.38368)]
+		public void ConvertKnownTebibitsToBytes(double input, double expectation)
+		{
+			var result = DataStorage.Tebibits.ToBytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsToKilobytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibits.ToKilobytes(value);
+				var convertBack = DataStorage.Kilobytes.ToTebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.001, 137438.95)]
+		[TestCase(0.0078, 1072023.84)]
+		[TestCase(0.00988, 1357896.86)]
+		public void ConvertKnownTebibitsToKilobytes(double input, double expectation)
+		{
+			var result = DataStorage.Tebibits.ToKilobytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsToKibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibits.ToKibibytes(value);
+				var convertBack = DataStorage.Kibibytes.ToTebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.001234, 165624.676352)]
+		[TestCase(0.00366, 491236.88448)]
+		[TestCase(0.0011, 147639.5008)]
+		public void ConvertKnownTebibitsToKibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Tebibits.ToKibibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsToMegabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibits.ToMegabytes(value);
+				var convertBack = DataStorage.Megabytes.ToTebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.234, 169599.6685844)]
+		[TestCase(0.81, 111325.5523123)]
+		[TestCase(6.7, 920840.9882624)]
+		public void ConvertKnownTebibitsToMegabytes(double input, double expectation)
+		{
+			var result = DataStorage.Tebibits.ToMegabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsToMebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibits.ToMebibytes(value);
+				var convertBack = DataStorage.Mebibytes.ToTebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.08, 10485.76)]
+		[TestCase(0.0002, 26.2144)]
+		[TestCase(2.5, 327680.0)]
+		public void ConvertKnownTebibitsToMebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Tebibits.ToMebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsToGigabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibits.ToGigabytes(value);
+				var convertBack = DataStorage.Gigabytes.ToTebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0002, 0.0274877907)]
+		[TestCase(3.4, 467.292)]
+		[TestCase(1.9, 261.134)]
+		public void ConvertKnownTebibitsToGigabytes(double input, double expectation)
+		{
+			var result = DataStorage.Tebibits.ToGigabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsToGibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibits.ToGibibytes(value);
+				var convertBack = DataStorage.Gibibytes.ToTebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(12.0, 1536.0)]
+		[TestCase(900.1, 115212.8)]
+		[TestCase(78.3, 10022.4)]
+		public void ConvertKnownTebibitsToGibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Tebibits.ToGibibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsToTerabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibits.ToTerabytes(value);
+				var convertBack = DataStorage.Terabytes.ToTebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(78.3, 10.76147)]
+		[TestCase(7.1, 0.975817)]
+		[TestCase(12.9, 1.772962)]
+		public void ConvertKnownTebibitsToTerabytes(double input, double expectation)
+		{
+			var result = DataStorage.Tebibits.ToTerabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsToTebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibits.ToTebibytes(value);
+				var convertBack = DataStorage.Tebibytes.ToTebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(233.0, 29.125)]
+		[TestCase(9.1, 1.1375)]
+		[TestCase(17.92, 2.24)]
+		public void ConvertKnownTebibitsToTebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Tebibits.ToTebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsToPetabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibits.ToPetabytes(value);
+				var convertBack = DataStorage.Petabytes.ToTebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(178.0, 0.0244641)]
+		[TestCase(100.8, 0.013853847)]
+		[TestCase(90000.7, 12.36960202)]
+		public void ConvertKnownTebibitsToPetabytes(double input, double expectation)
+		{
+			var result = DataStorage.Tebibits.ToPetabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsToPebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibits.ToPebibytes(value);
+				var convertBack = DataStorage.Pebibytes.ToTebibits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(900.1, 0.10987549)]
+		[TestCase(56000.0, 6.8359375)]
+		[TestCase(1234.56, 0.150703125)]
+		public void ConvertKnownTebibitsToPebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Tebibits.ToPebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class TebibytesTests
+	{
+		[Property]
+		public void FromTebibytesToBitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibytes.ToBits(value);
+				var convertBack = DataStorage.Bits.ToTebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.89e-8, 694011.7394522)]
+		[TestCase(7.0e-8, 615726.5115546)]
+		[TestCase(5.08e-8, 446841.5255282)]
+		public void ConvertKnownTebibytesToBits(double input, double expectation)
+		{
+			var result = DataStorage.Tebibytes.ToBits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesToKilobitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibytes.ToKilobits(value);
+				var convertBack = DataStorage.Kilobits.ToTebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00001234, 108543.787894)]
+		[TestCase(0.000012, 105553.1162665)]
+		[TestCase(0.0000713, 627161.4324834)]
+		public void ConvertKnownTebibytesToKilobits(double input, double expectation)
+		{
+			var result = DataStorage.Tebibytes.ToKilobits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesToKibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibytes.ToKibibits(value);
+				var convertBack = DataStorage.Kibibits.ToTebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.000012, 103079.215104)]
+		[TestCase(0.00001234, 105999.7928653)]
+		[TestCase(0.0000333, 286044.8219136)]
+		public void ConvertKnownTebibytesToKibibits(double input, double expectation)
+		{
+			var result = DataStorage.Tebibytes.ToKibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesToMegabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibytes.ToMegabits(value);
+				var convertBack = DataStorage.Megabits.ToTebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.045, 395824.1859994)]
+		[TestCase(0.07, 615726.5115546)]
+		[TestCase(0.081, 712483.5347988)]
+		public void ConvertKnownTebibytesToMegabits(double input, double expectation)
+		{
+			var result = DataStorage.Tebibytes.ToMegabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesToMebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibytes.ToMebibits(value);
+				var convertBack = DataStorage.Mebibits.ToTebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0909, 762524.4672)]
+		[TestCase(0.01234, 103515.42272)]
+		[TestCase(0.0789, 661861.1712)]
+		public void ConvertKnownTebibytesToMebibits(double input, double expectation)
+		{
+			var result = DataStorage.Tebibytes.ToMebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesToGigabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibytes.ToGigabits(value);
+				var convertBack = DataStorage.Gigabits.ToTebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4.5, 39582.41859994)]
+		[TestCase(71.3, 627161.4324834)]
+		[TestCase(55.55, 488622.9673837)]
+		public void ConvertKnownTebibytesToGigabits(double input, double expectation)
+		{
+			var result = DataStorage.Tebibytes.ToGigabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesToGibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibytes.ToGibibits(value);
+				var convertBack = DataStorage.Gibibits.ToTebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(55.55, 455065.6)]
+		[TestCase(81.25, 665600.0)]
+		[TestCase(0.7, 5734.4)]
+		public void ConvertKnownTebibytesToGibibits(double input, double expectation)
+		{
+			var result = DataStorage.Tebibytes.ToGibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesToTerabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibytes.ToTerabits(value);
+				var convertBack = DataStorage.Terabits.ToTebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.7, 6.157265115546)]
+		[TestCase(98.76, 868.7021468733)]
+		[TestCase(12.0, 105.5531162665)]
+		public void ConvertKnownTebibytesToTerabits(double input, double expectation)
+		{
+			var result = DataStorage.Tebibytes.ToTerabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesToTebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibytes.ToTebibits(value);
+				var convertBack = DataStorage.Tebibits.ToTebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(333.0, 2664.0)]
+		[TestCase(5.08, 40.64)]
+		[TestCase(6.7, 53.6)]
+		public void ConvertKnownTebibytesToTebibits(double input, double expectation)
+		{
+			var result = DataStorage.Tebibytes.ToTebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesToPetabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibytes.ToPetabits(value);
+				var convertBack = DataStorage.Petabits.ToTebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(987.6, 8.687021468733)]
+		[TestCase(713.0, 6.271614324834)]
+		[TestCase(199.9, 1.758338995139)]
+		public void ConvertKnownTebibytesToPetabits(double input, double expectation)
+		{
+			var result = DataStorage.Tebibytes.ToPetabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesToPebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibytes.ToPebibits(value);
+				var convertBack = DataStorage.Pebibits.ToTebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(670.0, 5.234375)]
+		[TestCase(1234.0, 9.640625)]
+		[TestCase(250.0, 1.953125)]
+		public void ConvertKnownTebibytesToPebibits(double input, double expectation)
+		{
+			var result = DataStorage.Tebibytes.ToPebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesToBytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibytes.ToBytes(value);
+				var convertBack = DataStorage.Bytes.ToTebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5e-7, 274877.906944)]
+		[TestCase(7.0e-7, 769658.1394432)]
+		[TestCase(9.09e-7, 999456.0696484)]
+		public void ConvertKnownTebibytesToBytes(double input, double expectation)
+		{
+			var result = DataStorage.Tebibytes.ToBytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesToKilobytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibytes.ToKilobytes(value);
+				var convertBack = DataStorage.Kilobytes.ToTebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.000909, 999456.0696484)]
+		[TestCase(0.00015, 164926.7441664)]
+		[TestCase(0.000713, 783951.7906043)]
+		public void ConvertKnownTebibytesToKilobytes(double input, double expectation)
+		{
+			var result = DataStorage.Tebibytes.ToKilobytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesToKibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibytes.ToKibibytes(value);
+				var convertBack = DataStorage.Kibibytes.ToTebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00012, 128849.01888)]
+		[TestCase(0.0001234, 132499.7410816)]
+		[TestCase(0.00067, 719407.02208)]
+		public void ConvertKnownTebibytesToKibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Tebibytes.ToKibibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesToMegabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibytes.ToMegabytes(value);
+				var convertBack = DataStorage.Megabytes.ToTebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.366, 402421.255766)]
+		[TestCase(0.67, 736672.7906099)]
+		[TestCase(0.25, 274877.906944)]
+		public void ConvertKnownTebibytesToMegabytes(double input, double expectation)
+		{
+			var result = DataStorage.Tebibytes.ToMegabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesToMebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibytes.ToMebibytes(value);
+				var convertBack = DataStorage.Mebibytes.ToTebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.7, 734003.2)]
+		[TestCase(0.25, 262144.0)]
+		[TestCase(0.909, 953155.584)]
+		public void ConvertKnownTebibytesToMebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Tebibytes.ToMebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesToGigabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibytes.ToGigabytes(value);
+				var convertBack = DataStorage.Gigabytes.ToTebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(55.55, 61077.87092296)]
+		[TestCase(812.5, 893353.197568)]
+		[TestCase(333.0, 366137.3720494)]
+		public void ConvertKnownTebibytesToGigabytes(double input, double expectation)
+		{
+			var result = DataStorage.Tebibytes.ToGigabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesToGibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibytes.ToGibibytes(value);
+				var convertBack = DataStorage.Gibibytes.ToTebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(71.3, 73011.2)]
+		[TestCase(7.89, 8079.36)]
+		[TestCase(123.4, 126361.6)]
+		public void ConvertKnownTebibytesToGibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Tebibytes.ToGibibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesToTerabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibytes.ToTerabytes(value);
+				var convertBack = DataStorage.Terabytes.ToTebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(42.195, 46.39389313401)]
+		[TestCase(6.7, 7.366727906099)]
+		[TestCase(17.0, 18.69169767219)]
+		public void ConvertKnownTebibytesToTerabytes(double input, double expectation)
+		{
+			var result = DataStorage.Tebibytes.ToTerabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesToPetabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibytes.ToPetabytes(value);
+				var convertBack = DataStorage.Petabytes.ToTebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6700.0, 7.366727906099)]
+		[TestCase(3660.0, 4.02421255766)]
+		[TestCase(7890.0, 8.675146743153)]
+		public void ConvertKnownTebibytesToPetabytes(double input, double expectation)
+		{
+			var result = DataStorage.Tebibytes.ToPetabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesToPebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Tebibytes.ToPebibytes(value);
+				var convertBack = DataStorage.Pebibytes.ToTebibytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(9090.0, 8.876953125)]
+		[TestCase(7130.0, 6.962890625)]
+		[TestCase(1100.0, 1.07421875)]
+		public void ConvertKnownTebibytesToPebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Tebibytes.ToPebibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -1880,6 +8514,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromTerabitsToKibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Terabits.ToKibibits(value);
+				var convertBack = DataStorage.Kibibits.ToTerabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0009, 878906.25)]
+		[TestCase(6.1e-6, 5957.031)]
+		[TestCase(12.0e-9, 11.71875)]
+		public void ConvertKnownTerabitsToKibibits(double input, double expectation)
+		{
+			var result = DataStorage.Terabits.ToKibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromTerabitsToMegabitsAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -1896,6 +8550,26 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownTerabitsToMegabits(double input, double expectation)
 		{
 			var result = DataStorage.Terabits.ToMegabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTerabitsToMebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Terabits.ToMebibits(value);
+				var convertBack = DataStorage.Mebibits.ToTerabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4.6e-3, 4386.9)]
+		[TestCase(0.00123, 1173.0194092)]
+		[TestCase(0.1234, 117683.4106445)]
+		public void ConvertKnownTerabitsToMebibits(double input, double expectation)
+		{
+			var result = DataStorage.Terabits.ToMebibits(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -1920,6 +8594,106 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromTerabitsToGibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Terabits.ToGibibits(value);
+				var convertBack = DataStorage.Gibibits.ToTerabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(812.5, 756699.5918751)]
+		[TestCase(333.0, 310130.417347)]
+		[TestCase(123.4, 114925.2057076)]
+		public void ConvertKnownTerabitsToGibibits(double input, double expectation)
+		{
+			var result = DataStorage.Terabits.ToGibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTerabitsToTebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Terabits.ToTebibits(value);
+				var convertBack = DataStorage.Tebibits.ToTerabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(8.1, 7.366907084361)]
+		[TestCase(36.6, 33.28750608489)]
+		[TestCase(150.0, 136.4242052659)]
+		public void ConvertKnownTerabitsToTebibits(double input, double expectation)
+		{
+			var result = DataStorage.Terabits.ToTebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTerabitsToPetabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Terabits.ToPetabits(value);
+				var convertBack = DataStorage.Petabits.ToTerabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5080.0, 5.08)]
+		[TestCase(7130.0, 7.13)]
+		[TestCase(3660.0, 3.66)]
+		public void ConvertKnownTerabitsToPetabits(double input, double expectation)
+		{
+			var result = DataStorage.Terabits.ToPetabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTerabitsToPebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Terabits.ToPebibits(value);
+				var convertBack = DataStorage.Pebibits.ToTerabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7130.0, 6.332712132462)]
+		[TestCase(3660.0, 3.250733016102)]
+		[TestCase(1200.0, 1.06581410364)]
+		public void ConvertKnownTerabitsToPebibits(double input, double expectation)
+		{
+			var result = DataStorage.Terabits.ToPebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTerabitsToBytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Terabits.ToBytes(value);
+				var convertBack = DataStorage.Bytes.ToTerabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.000005555, 694375.0)]
+		[TestCase(0.00000333, 416250.0)]
+		[TestCase(0.0000045, 562500.0)]
+		public void ConvertKnownTerabitsToBytes(double input, double expectation)
+		{
+			var result = DataStorage.Terabits.ToBytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromTerabitsToKilobytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -1936,6 +8710,26 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownTerabitsToKilobytes(double input, double expectation)
 		{
 			var result = DataStorage.Terabits.ToKilobytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTerabitsToKibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Terabits.ToKibibytes(value);
+				var convertBack = DataStorage.Kibibytes.ToTerabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.001234, 150634.765625)]
+		[TestCase(0.0042195, 515075.6835938)]
+		[TestCase(0.0017, 207519.53125)]
+		public void ConvertKnownTerabitsToKibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Terabits.ToKibibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -1960,6 +8754,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromTerabitsToMebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Terabits.ToMebibytes(value);
+				var convertBack = DataStorage.Mebibytes.ToTerabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.9876, 117731.0943604)]
+		[TestCase(3.33, 396966.9342041)]
+		[TestCase(1.999, 238299.369812)]
+		public void ConvertKnownTerabitsToMebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Terabits.ToMebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromTerabitsToGigabytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -1976,6 +8790,26 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownTerabitsToGigabytes(double input, double expectation)
 		{
 			var result = DataStorage.Terabits.ToGigabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTerabitsToGibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Terabits.ToGibibytes(value);
+				var convertBack = DataStorage.Gibibytes.ToTerabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7, 779.9826562405)]
+		[TestCase(19.99, 2327.14228332)]
+		[TestCase(90.9, 10582.15275407)]
+		public void ConvertKnownTerabitsToGibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Terabits.ToGibibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -2000,42 +8834,62 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
-		public void FromTerabitsToKibibitsAndBack()
+		public void FromTerabitsToTebibytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
 			{
-				var convertTo = DataStorage.Terabits.ToKibibits(value);
-				var convertBack = DataStorage.Kibibits.ToTerabits(convertTo);
+				var convertTo = DataStorage.Terabits.ToTebibytes(value);
+				var convertBack = DataStorage.Tebibytes.ToTerabits(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(0.0009, 878906.25)]
-		[TestCase(6.1e-6, 5957.031)]
-		[TestCase(12e-9, 11.71875)]
-		public void ConvertKnownTerabitsToKibibits(double input, double expectation)
+		[TestCase(50.8, 5.775291356258)]
+		[TestCase(42.195, 4.797016117664)]
+		[TestCase(36.6, 4.160938260611)]
+		public void ConvertKnownTerabitsToTebibytes(double input, double expectation)
 		{
-			var result = DataStorage.Terabits.ToKibibits(input);
+			var result = DataStorage.Terabits.ToTebibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 		[Property]
-		public void FromTerabitsToMebibitsAndBack()
+		public void FromTerabitsToPetabytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
 			{
-				var convertTo = DataStorage.Terabits.ToMebibits(value);
-				var convertBack = DataStorage.Mebibits.ToTerabits(convertTo);
+				var convertTo = DataStorage.Terabits.ToPetabytes(value);
+				var convertBack = DataStorage.Petabytes.ToTerabits(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(0.9, 858306.59999)]
-		[TestCase(4.6e-3, 4386.9)]
-		[TestCase(0.00123, 1173.0194092)]
-		public void ConvertKnownTerabitsToMebibits(double input, double expectation)
+		[TestCase(78900.0, 9.8625)]
+		[TestCase(9876.0, 1.2345)]
+		[TestCase(25000.0, 3.125)]
+		public void ConvertKnownTerabitsToPetabytes(double input, double expectation)
 		{
-			var result = DataStorage.Terabits.ToMebibits(input);
+			var result = DataStorage.Terabits.ToPetabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTerabitsToPebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Terabits.ToPebibytes(value);
+				var convertBack = DataStorage.Pebibytes.ToTerabits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(12340.0, 1.370015212387)]
+		[TestCase(64000.0, 7.105427357601)]
+		[TestCase(81250.0, 9.020562075079)]
+		public void ConvertKnownTerabitsToPebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Terabits.ToPebibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -2083,6 +8937,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromTerabytesToKibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Terabytes.ToKibibits(value);
+				var convertBack = DataStorage.Kibibits.ToTerabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0009, 7031250.0)]
+		[TestCase(1.23e-5, 96093.75)]
+		[TestCase(0.0001, 781250.0)]
+		public void ConvertKnownTerabytesToKibibits(double input, double expectation)
+		{
+			var result = DataStorage.Terabytes.ToKibibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromTerabytesToMegabitsAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -2103,6 +8977,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromTerabytesToMebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Terabytes.ToMebibits(value);
+				var convertBack = DataStorage.Mebibits.ToTerabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.008, 61035.156)]
+		[TestCase(2.0, 15258789.0625)]
+		[TestCase(0.067, 511169.4335938)]
+		public void ConvertKnownTerabytesToMebibits(double input, double expectation)
+		{
+			var result = DataStorage.Terabytes.ToMebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromTerabytesToGigabitsAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -2114,11 +9008,31 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[TestCase(0.008, 64.0)]
-		[TestCase(3e-7, 0.0024)]
+		[TestCase(3.0e-7, 0.0024)]
 		[TestCase(0.00023, 1.84)]
 		public void ConvertKnownTerabytesToGigabits(double input, double expectation)
 		{
 			var result = DataStorage.Terabytes.ToGigabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTerabytesToGibibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Terabytes.ToGibibits(value);
+				var convertBack = DataStorage.Gibibits.ToTerabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.3, 24586.91596985)]
+		[TestCase(12.0, 89406.96716309)]
+		[TestCase(2.5, 18626.45149231)]
+		public void ConvertKnownTerabytesToGibibits(double input, double expectation)
+		{
+			var result = DataStorage.Terabytes.ToGibibits(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -2143,6 +9057,86 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromTerabytesToTebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Terabytes.ToTebibits(value);
+				var convertBack = DataStorage.Tebibits.ToTerabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4.5, 32.74180926383)]
+		[TestCase(3.3, 24.01066012681)]
+		[TestCase(0.7, 5.093170329928)]
+		public void ConvertKnownTerabytesToTebibits(double input, double expectation)
+		{
+			var result = DataStorage.Terabytes.ToTebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTerabytesToPetabitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Terabytes.ToPetabits(value);
+				var convertBack = DataStorage.Petabits.ToTerabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1200.0, 9.6)]
+		[TestCase(812.5, 6.5)]
+		[TestCase(987.6, 7.9008)]
+		public void ConvertKnownTerabytesToPetabits(double input, double expectation)
+		{
+			var result = DataStorage.Terabytes.ToPetabits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTerabytesToPebibitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Terabytes.ToPebibits(value);
+				var convertBack = DataStorage.Pebibits.ToTerabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(640.0, 4.547473508865)]
+		[TestCase(1234.0, 8.76809735928)]
+		[TestCase(199.9, 1.420374928784)]
+		public void ConvertKnownTerabytesToPebibits(double input, double expectation)
+		{
+			var result = DataStorage.Terabytes.ToPebibits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTerabytesToBytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Terabytes.ToBytes(value);
+				var convertBack = DataStorage.Bytes.ToTerabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.13e-7, 713000.0)]
+		[TestCase(4.5e-7, 450000.0)]
+		[TestCase(2.5e-7, 250000.0)]
+		public void ConvertKnownTerabytesToBytes(double input, double expectation)
+		{
+			var result = DataStorage.Terabytes.ToBytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromTerabytesToKilobytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -2163,6 +9157,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromTerabytesToKibibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Terabytes.ToKibibytes(value);
+				var convertBack = DataStorage.Kibibytes.ToTerabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0001999, 195214.84375)]
+		[TestCase(0.0001234, 120507.8125)]
+		[TestCase(0.000789, 770507.8125)]
+		public void ConvertKnownTerabytesToKibibytes(double input, double expectation)
+		{
+			var result = DataStorage.Terabytes.ToKibibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromTerabytesToMegabytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -2175,10 +9189,30 @@ namespace PutridParrot.Units.Tests
 
 		[TestCase(0.009, 9000.0)]
 		[TestCase(0.234, 234000.0)]
-		[TestCase(2.0, 2e+6)]
+		[TestCase(2.0, 2.0e+6)]
 		public void ConvertKnownTerabytesToMegabytes(double input, double expectation)
 		{
 			var result = DataStorage.Terabytes.ToMegabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTerabytesToMebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Terabytes.ToMebibytes(value);
+				var convertBack = DataStorage.Mebibytes.ToTerabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.25, 238418.5791016)]
+		[TestCase(0.11, 104904.1748047)]
+		[TestCase(0.909, 866889.9536133)]
+		public void ConvertKnownTerabytesToMebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Terabytes.ToMebibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -2203,42 +9237,82 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
-		public void FromTerabytesToKibibitsAndBack()
+		public void FromTerabytesToGibibytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
 			{
-				var convertTo = DataStorage.Terabytes.ToKibibits(value);
-				var convertBack = DataStorage.Kibibits.ToTerabytes(convertTo);
+				var convertTo = DataStorage.Terabytes.ToGibibytes(value);
+				var convertBack = DataStorage.Gibibytes.ToTerabytes(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(0.0009, 7031250.0)]
-		[TestCase(1.23e-5, 96093.75)]
-		[TestCase(0.0001, 781250.0)]
-		public void ConvertKnownTerabytesToKibibits(double input, double expectation)
+		[TestCase(123.4, 114925.2057076)]
+		[TestCase(98.76, 91977.41746902)]
+		[TestCase(8.1, 7543.712854385)]
+		public void ConvertKnownTerabytesToGibibytes(double input, double expectation)
 		{
-			var result = DataStorage.Terabytes.ToKibibits(input);
+			var result = DataStorage.Terabytes.ToGibibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 		[Property]
-		public void FromTerabytesToMebibitsAndBack()
+		public void FromTerabytesToTebibytesAndBack()
 		{
 			Prop.ForAll<int>(value =>
 			{
-				var convertTo = DataStorage.Terabytes.ToMebibits(value);
-				var convertBack = DataStorage.Mebibits.ToTerabytes(convertTo);
+				var convertTo = DataStorage.Terabytes.ToTebibytes(value);
+				var convertBack = DataStorage.Tebibytes.ToTerabytes(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(0.01, 76293.95)]
-		[TestCase(0.008, 61035.156)]
-		[TestCase(2.0, 15258789.0625)]
-		public void ConvertKnownTerabytesToMebibits(double input, double expectation)
+		[TestCase(12.0, 10.91393642128)]
+		[TestCase(5.08, 4.620233085006)]
+		[TestCase(7.0, 6.36646291241)]
+		public void ConvertKnownTerabytesToTebibytes(double input, double expectation)
 		{
-			var result = DataStorage.Terabytes.ToMebibits(input);
+			var result = DataStorage.Terabytes.ToTebibytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTerabytesToPetabytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Terabytes.ToPetabytes(value);
+				var convertBack = DataStorage.Petabytes.ToTerabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(9090.0, 9.09)]
+		[TestCase(2500.0, 2.5)]
+		[TestCase(3660.0, 3.66)]
+		public void ConvertKnownTerabytesToPetabytes(double input, double expectation)
+		{
+			var result = DataStorage.Terabytes.ToPetabytes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTerabytesToPebibytesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataStorage.Terabytes.ToPebibytes(value);
+				var convertBack = DataStorage.Pebibytes.ToTerabytes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4500.0, 3.996802888651)]
+		[TestCase(7130.0, 6.332712132462)]
+		[TestCase(5555.0, 4.933831121434)]
+		public void ConvertKnownTerabytesToPebibytes(double input, double expectation)
+		{
+			var result = DataStorage.Terabytes.ToPebibytes(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 

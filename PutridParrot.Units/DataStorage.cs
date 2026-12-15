@@ -23,23 +23,65 @@ namespace PutridParrot.Units
 			/// <returns>The value in Kilobits</returns>
 			public static double ToKilobits(double value) => value / 1000.0;
 			/// <summary>
+			/// Converts the supplied Bits value to Kibibits
+			/// </summary>
+			/// <param name="value">The Bits input value</param>
+			/// <returns>The value in Kibibits</returns>
+			public static double ToKibibits(double value) => value / 1024.0;
+			/// <summary>
 			/// Converts the supplied Bits value to Megabits
 			/// </summary>
 			/// <param name="value">The Bits input value</param>
 			/// <returns>The value in Megabits</returns>
-			public static double ToMegabits(double value) => value / 1e+6;
+			public static double ToMegabits(double value) => value / 1.0e+6;
+			/// <summary>
+			/// Converts the supplied Bits value to Mebibits
+			/// </summary>
+			/// <param name="value">The Bits input value</param>
+			/// <returns>The value in Mebibits</returns>
+			public static double ToMebibits(double value) => value / 1048576.0;
 			/// <summary>
 			/// Converts the supplied Bits value to Gigabits
 			/// </summary>
 			/// <param name="value">The Bits input value</param>
 			/// <returns>The value in Gigabits</returns>
-			public static double ToGigabits(double value) => value / 1e+9;
+			public static double ToGigabits(double value) => value / 1.0e+9;
+			/// <summary>
+			/// Converts the supplied Bits value to Gibibits
+			/// </summary>
+			/// <param name="value">The Bits input value</param>
+			/// <returns>The value in Gibibits</returns>
+			public static double ToGibibits(double value) => value / 1073741824.0;
 			/// <summary>
 			/// Converts the supplied Bits value to Terabits
 			/// </summary>
 			/// <param name="value">The Bits input value</param>
 			/// <returns>The value in Terabits</returns>
-			public static double ToTerabits(double value) => value / 1e+12;
+			public static double ToTerabits(double value) => value / 1.0e+12;
+			/// <summary>
+			/// Converts the supplied Bits value to Tebibits
+			/// </summary>
+			/// <param name="value">The Bits input value</param>
+			/// <returns>The value in Tebibits</returns>
+			public static double ToTebibits(double value) => value / 1099511627776.0;
+			/// <summary>
+			/// Converts the supplied Bits value to Petabits
+			/// </summary>
+			/// <param name="value">The Bits input value</param>
+			/// <returns>The value in Petabits</returns>
+			public static double ToPetabits(double value) => value / 1.0e+15;
+			/// <summary>
+			/// Converts the supplied Bits value to Pebibits
+			/// </summary>
+			/// <param name="value">The Bits input value</param>
+			/// <returns>The value in Pebibits</returns>
+			public static double ToPebibits(double value) => value / 1125899906842624.0;
+			/// <summary>
+			/// Converts the supplied Bits value to Bytes
+			/// </summary>
+			/// <param name="value">The Bits input value</param>
+			/// <returns>The value in Bytes</returns>
+			public static double ToBytes(double value) => value / 8.0;
 			/// <summary>
 			/// Converts the supplied Bits value to Kilobytes
 			/// </summary>
@@ -47,35 +89,455 @@ namespace PutridParrot.Units
 			/// <returns>The value in Kilobytes</returns>
 			public static double ToKilobytes(double value) => value / 8000.0;
 			/// <summary>
+			/// Converts the supplied Bits value to Kibibytes
+			/// </summary>
+			/// <param name="value">The Bits input value</param>
+			/// <returns>The value in Kibibytes</returns>
+			public static double ToKibibytes(double value) => value / 8192.0;
+			/// <summary>
 			/// Converts the supplied Bits value to Megabytes
 			/// </summary>
 			/// <param name="value">The Bits input value</param>
 			/// <returns>The value in Megabytes</returns>
-			public static double ToMegabytes(double value) => value / 8e+6;
+			public static double ToMegabytes(double value) => value / 8.0e+6;
+			/// <summary>
+			/// Converts the supplied Bits value to Mebibytes
+			/// </summary>
+			/// <param name="value">The Bits input value</param>
+			/// <returns>The value in Mebibytes</returns>
+			public static double ToMebibytes(double value) => value / 8388608.0;
 			/// <summary>
 			/// Converts the supplied Bits value to Gigabytes
 			/// </summary>
 			/// <param name="value">The Bits input value</param>
 			/// <returns>The value in Gigabytes</returns>
-			public static double ToGigabytes(double value) => value / 8e+9;
+			public static double ToGigabytes(double value) => value / 8.0e+9;
+			/// <summary>
+			/// Converts the supplied Bits value to Gibibytes
+			/// </summary>
+			/// <param name="value">The Bits input value</param>
+			/// <returns>The value in Gibibytes</returns>
+			public static double ToGibibytes(double value) => value / 8589934592.0;
 			/// <summary>
 			/// Converts the supplied Bits value to Terabytes
 			/// </summary>
 			/// <param name="value">The Bits input value</param>
 			/// <returns>The value in Terabytes</returns>
-			public static double ToTerabytes(double value) => value / 8e+12;
+			public static double ToTerabytes(double value) => value / 8.0e+12;
 			/// <summary>
-			/// Converts the supplied Bits value to Kibibits
+			/// Converts the supplied Bits value to Tebibytes
 			/// </summary>
 			/// <param name="value">The Bits input value</param>
+			/// <returns>The value in Tebibytes</returns>
+			public static double ToTebibytes(double value) => value / 8796093022208.0;
+			/// <summary>
+			/// Converts the supplied Bits value to Petabytes
+			/// </summary>
+			/// <param name="value">The Bits input value</param>
+			/// <returns>The value in Petabytes</returns>
+			public static double ToPetabytes(double value) => value / 8.0e+15;
+			/// <summary>
+			/// Converts the supplied Bits value to Pebibytes
+			/// </summary>
+			/// <param name="value">The Bits input value</param>
+			/// <returns>The value in Pebibytes</returns>
+			public static double ToPebibytes(double value) => value / 9007199254740992.0;
+		}
+		/// <summary>
+		/// Bytes conversion functions
+		/// </summary>
+		public static class Bytes
+		{
+			/// <summary>
+			/// Converts the supplied Bytes value to Bits
+			/// </summary>
+			/// <param name="value">The Bytes input value</param>
+			/// <returns>The value in Bits</returns>
+			public static double ToBits(double value) => value * 8.0;
+			/// <summary>
+			/// Converts the supplied Bytes value to Kilobits
+			/// </summary>
+			/// <param name="value">The Bytes input value</param>
+			/// <returns>The value in Kilobits</returns>
+			public static double ToKilobits(double value) => value / 125.0;
+			/// <summary>
+			/// Converts the supplied Bytes value to Kibibits
+			/// </summary>
+			/// <param name="value">The Bytes input value</param>
 			/// <returns>The value in Kibibits</returns>
-			public static double ToKibibits(double value) => value / 1024.0;
+			public static double ToKibibits(double value) => value / 128.0;
 			/// <summary>
-			/// Converts the supplied Bits value to Mebibits
+			/// Converts the supplied Bytes value to Megabits
 			/// </summary>
-			/// <param name="value">The Bits input value</param>
+			/// <param name="value">The Bytes input value</param>
+			/// <returns>The value in Megabits</returns>
+			public static double ToMegabits(double value) => value / 125000.0;
+			/// <summary>
+			/// Converts the supplied Bytes value to Mebibits
+			/// </summary>
+			/// <param name="value">The Bytes input value</param>
 			/// <returns>The value in Mebibits</returns>
-			public static double ToMebibits(double value) => value / 1048576.0;
+			public static double ToMebibits(double value) => value / 131072.0;
+			/// <summary>
+			/// Converts the supplied Bytes value to Gigabits
+			/// </summary>
+			/// <param name="value">The Bytes input value</param>
+			/// <returns>The value in Gigabits</returns>
+			public static double ToGigabits(double value) => value / 1.25e+8;
+			/// <summary>
+			/// Converts the supplied Bytes value to Gibibits
+			/// </summary>
+			/// <param name="value">The Bytes input value</param>
+			/// <returns>The value in Gibibits</returns>
+			public static double ToGibibits(double value) => value / 134217728.0;
+			/// <summary>
+			/// Converts the supplied Bytes value to Terabits
+			/// </summary>
+			/// <param name="value">The Bytes input value</param>
+			/// <returns>The value in Terabits</returns>
+			public static double ToTerabits(double value) => value / 1.25e+11;
+			/// <summary>
+			/// Converts the supplied Bytes value to Tebibits
+			/// </summary>
+			/// <param name="value">The Bytes input value</param>
+			/// <returns>The value in Tebibits</returns>
+			public static double ToTebibits(double value) => value / 137438953472.0;
+			/// <summary>
+			/// Converts the supplied Bytes value to Petabits
+			/// </summary>
+			/// <param name="value">The Bytes input value</param>
+			/// <returns>The value in Petabits</returns>
+			public static double ToPetabits(double value) => value / 1.25e+14;
+			/// <summary>
+			/// Converts the supplied Bytes value to Pebibits
+			/// </summary>
+			/// <param name="value">The Bytes input value</param>
+			/// <returns>The value in Pebibits</returns>
+			public static double ToPebibits(double value) => value / 140737488355328.0;
+			/// <summary>
+			/// Converts the supplied Bytes value to Kilobytes
+			/// </summary>
+			/// <param name="value">The Bytes input value</param>
+			/// <returns>The value in Kilobytes</returns>
+			public static double ToKilobytes(double value) => value / 1000.0;
+			/// <summary>
+			/// Converts the supplied Bytes value to Kibibytes
+			/// </summary>
+			/// <param name="value">The Bytes input value</param>
+			/// <returns>The value in Kibibytes</returns>
+			public static double ToKibibytes(double value) => value / 1024.0;
+			/// <summary>
+			/// Converts the supplied Bytes value to Megabytes
+			/// </summary>
+			/// <param name="value">The Bytes input value</param>
+			/// <returns>The value in Megabytes</returns>
+			public static double ToMegabytes(double value) => value / 1.0e+6;
+			/// <summary>
+			/// Converts the supplied Bytes value to Mebibytes
+			/// </summary>
+			/// <param name="value">The Bytes input value</param>
+			/// <returns>The value in Mebibytes</returns>
+			public static double ToMebibytes(double value) => value / 1048576.0;
+			/// <summary>
+			/// Converts the supplied Bytes value to Gigabytes
+			/// </summary>
+			/// <param name="value">The Bytes input value</param>
+			/// <returns>The value in Gigabytes</returns>
+			public static double ToGigabytes(double value) => value / 1.0e+9;
+			/// <summary>
+			/// Converts the supplied Bytes value to Gibibytes
+			/// </summary>
+			/// <param name="value">The Bytes input value</param>
+			/// <returns>The value in Gibibytes</returns>
+			public static double ToGibibytes(double value) => value / 1073741824.0;
+			/// <summary>
+			/// Converts the supplied Bytes value to Terabytes
+			/// </summary>
+			/// <param name="value">The Bytes input value</param>
+			/// <returns>The value in Terabytes</returns>
+			public static double ToTerabytes(double value) => value / 1.0e+12;
+			/// <summary>
+			/// Converts the supplied Bytes value to Tebibytes
+			/// </summary>
+			/// <param name="value">The Bytes input value</param>
+			/// <returns>The value in Tebibytes</returns>
+			public static double ToTebibytes(double value) => value / 1099511627776.0;
+			/// <summary>
+			/// Converts the supplied Bytes value to Petabytes
+			/// </summary>
+			/// <param name="value">The Bytes input value</param>
+			/// <returns>The value in Petabytes</returns>
+			public static double ToPetabytes(double value) => value / 1.0e+15;
+			/// <summary>
+			/// Converts the supplied Bytes value to Pebibytes
+			/// </summary>
+			/// <param name="value">The Bytes input value</param>
+			/// <returns>The value in Pebibytes</returns>
+			public static double ToPebibytes(double value) => value / 1125899906842624.0;
+		}
+		/// <summary>
+		/// Gibibits conversion functions
+		/// </summary>
+		public static class Gibibits
+		{
+			/// <summary>
+			/// Converts the supplied Gibibits value to Bits
+			/// </summary>
+			/// <param name="value">The Gibibits input value</param>
+			/// <returns>The value in Bits</returns>
+			public static double ToBits(double value) => value * 1073741824.0;
+			/// <summary>
+			/// Converts the supplied Gibibits value to Kilobits
+			/// </summary>
+			/// <param name="value">The Gibibits input value</param>
+			/// <returns>The value in Kilobits</returns>
+			public static double ToKilobits(double value) => value * 1073741.824;
+			/// <summary>
+			/// Converts the supplied Gibibits value to Kibibits
+			/// </summary>
+			/// <param name="value">The Gibibits input value</param>
+			/// <returns>The value in Kibibits</returns>
+			public static double ToKibibits(double value) => value * 1048576.0;
+			/// <summary>
+			/// Converts the supplied Gibibits value to Megabits
+			/// </summary>
+			/// <param name="value">The Gibibits input value</param>
+			/// <returns>The value in Megabits</returns>
+			public static double ToMegabits(double value) => value * 1073.741824;
+			/// <summary>
+			/// Converts the supplied Gibibits value to Mebibits
+			/// </summary>
+			/// <param name="value">The Gibibits input value</param>
+			/// <returns>The value in Mebibits</returns>
+			public static double ToMebibits(double value) => value * 1024.0;
+			/// <summary>
+			/// Converts the supplied Gibibits value to Gigabits
+			/// </summary>
+			/// <param name="value">The Gibibits input value</param>
+			/// <returns>The value in Gigabits</returns>
+			public static double ToGigabits(double value) => value * 1.073741824;
+			/// <summary>
+			/// Converts the supplied Gibibits value to Terabits
+			/// </summary>
+			/// <param name="value">The Gibibits input value</param>
+			/// <returns>The value in Terabits</returns>
+			public static double ToTerabits(double value) => value * 0.001073741824;
+			/// <summary>
+			/// Converts the supplied Gibibits value to Tebibits
+			/// </summary>
+			/// <param name="value">The Gibibits input value</param>
+			/// <returns>The value in Tebibits</returns>
+			public static double ToTebibits(double value) => value / 1024.0;
+			/// <summary>
+			/// Converts the supplied Gibibits value to Petabits
+			/// </summary>
+			/// <param name="value">The Gibibits input value</param>
+			/// <returns>The value in Petabits</returns>
+			public static double ToPetabits(double value) => value * 0.000001073741824;
+			/// <summary>
+			/// Converts the supplied Gibibits value to Pebibits
+			/// </summary>
+			/// <param name="value">The Gibibits input value</param>
+			/// <returns>The value in Pebibits</returns>
+			public static double ToPebibits(double value) => value / 1048576.0;
+			/// <summary>
+			/// Converts the supplied Gibibits value to Bytes
+			/// </summary>
+			/// <param name="value">The Gibibits input value</param>
+			/// <returns>The value in Bytes</returns>
+			public static double ToBytes(double value) => value * 134217728.0;
+			/// <summary>
+			/// Converts the supplied Gibibits value to Kilobytes
+			/// </summary>
+			/// <param name="value">The Gibibits input value</param>
+			/// <returns>The value in Kilobytes</returns>
+			public static double ToKilobytes(double value) => value * 134217.728;
+			/// <summary>
+			/// Converts the supplied Gibibits value to Kibibytes
+			/// </summary>
+			/// <param name="value">The Gibibits input value</param>
+			/// <returns>The value in Kibibytes</returns>
+			public static double ToKibibytes(double value) => value * 131072.0;
+			/// <summary>
+			/// Converts the supplied Gibibits value to Megabytes
+			/// </summary>
+			/// <param name="value">The Gibibits input value</param>
+			/// <returns>The value in Megabytes</returns>
+			public static double ToMegabytes(double value) => value * 134.217728;
+			/// <summary>
+			/// Converts the supplied Gibibits value to Mebibytes
+			/// </summary>
+			/// <param name="value">The Gibibits input value</param>
+			/// <returns>The value in Mebibytes</returns>
+			public static double ToMebibytes(double value) => value * 128.0;
+			/// <summary>
+			/// Converts the supplied Gibibits value to Gigabytes
+			/// </summary>
+			/// <param name="value">The Gibibits input value</param>
+			/// <returns>The value in Gigabytes</returns>
+			public static double ToGigabytes(double value) => value * 0.134217728;
+			/// <summary>
+			/// Converts the supplied Gibibits value to Gibibytes
+			/// </summary>
+			/// <param name="value">The Gibibits input value</param>
+			/// <returns>The value in Gibibytes</returns>
+			public static double ToGibibytes(double value) => value / 8.0;
+			/// <summary>
+			/// Converts the supplied Gibibits value to Terabytes
+			/// </summary>
+			/// <param name="value">The Gibibits input value</param>
+			/// <returns>The value in Terabytes</returns>
+			public static double ToTerabytes(double value) => value * 0.000134217728;
+			/// <summary>
+			/// Converts the supplied Gibibits value to Tebibytes
+			/// </summary>
+			/// <param name="value">The Gibibits input value</param>
+			/// <returns>The value in Tebibytes</returns>
+			public static double ToTebibytes(double value) => value / 8192.0;
+			/// <summary>
+			/// Converts the supplied Gibibits value to Petabytes
+			/// </summary>
+			/// <param name="value">The Gibibits input value</param>
+			/// <returns>The value in Petabytes</returns>
+			public static double ToPetabytes(double value) => value * 1.34217728e-7;
+			/// <summary>
+			/// Converts the supplied Gibibits value to Pebibytes
+			/// </summary>
+			/// <param name="value">The Gibibits input value</param>
+			/// <returns>The value in Pebibytes</returns>
+			public static double ToPebibytes(double value) => value / 8388608.0;
+		}
+		/// <summary>
+		/// Gibibytes conversion functions
+		/// </summary>
+		public static class Gibibytes
+		{
+			/// <summary>
+			/// Converts the supplied Gibibytes value to Bits
+			/// </summary>
+			/// <param name="value">The Gibibytes input value</param>
+			/// <returns>The value in Bits</returns>
+			public static double ToBits(double value) => value * 8589934592.0;
+			/// <summary>
+			/// Converts the supplied Gibibytes value to Kilobits
+			/// </summary>
+			/// <param name="value">The Gibibytes input value</param>
+			/// <returns>The value in Kilobits</returns>
+			public static double ToKilobits(double value) => value * 8589934.592;
+			/// <summary>
+			/// Converts the supplied Gibibytes value to Kibibits
+			/// </summary>
+			/// <param name="value">The Gibibytes input value</param>
+			/// <returns>The value in Kibibits</returns>
+			public static double ToKibibits(double value) => value * 8388608.0;
+			/// <summary>
+			/// Converts the supplied Gibibytes value to Megabits
+			/// </summary>
+			/// <param name="value">The Gibibytes input value</param>
+			/// <returns>The value in Megabits</returns>
+			public static double ToMegabits(double value) => value * 8589.934592;
+			/// <summary>
+			/// Converts the supplied Gibibytes value to Mebibits
+			/// </summary>
+			/// <param name="value">The Gibibytes input value</param>
+			/// <returns>The value in Mebibits</returns>
+			public static double ToMebibits(double value) => value * 8192.0;
+			/// <summary>
+			/// Converts the supplied Gibibytes value to Gigabits
+			/// </summary>
+			/// <param name="value">The Gibibytes input value</param>
+			/// <returns>The value in Gigabits</returns>
+			public static double ToGigabits(double value) => value * 8.589934592;
+			/// <summary>
+			/// Converts the supplied Gibibytes value to Gibibits
+			/// </summary>
+			/// <param name="value">The Gibibytes input value</param>
+			/// <returns>The value in Gibibits</returns>
+			public static double ToGibibits(double value) => value * 8.0;
+			/// <summary>
+			/// Converts the supplied Gibibytes value to Terabits
+			/// </summary>
+			/// <param name="value">The Gibibytes input value</param>
+			/// <returns>The value in Terabits</returns>
+			public static double ToTerabits(double value) => value * 0.008589934592;
+			/// <summary>
+			/// Converts the supplied Gibibytes value to Tebibits
+			/// </summary>
+			/// <param name="value">The Gibibytes input value</param>
+			/// <returns>The value in Tebibits</returns>
+			public static double ToTebibits(double value) => value / 128.0;
+			/// <summary>
+			/// Converts the supplied Gibibytes value to Petabits
+			/// </summary>
+			/// <param name="value">The Gibibytes input value</param>
+			/// <returns>The value in Petabits</returns>
+			public static double ToPetabits(double value) => value * 0.000008589934592;
+			/// <summary>
+			/// Converts the supplied Gibibytes value to Pebibits
+			/// </summary>
+			/// <param name="value">The Gibibytes input value</param>
+			/// <returns>The value in Pebibits</returns>
+			public static double ToPebibits(double value) => value / 131072.0;
+			/// <summary>
+			/// Converts the supplied Gibibytes value to Bytes
+			/// </summary>
+			/// <param name="value">The Gibibytes input value</param>
+			/// <returns>The value in Bytes</returns>
+			public static double ToBytes(double value) => value * 1073741824.0;
+			/// <summary>
+			/// Converts the supplied Gibibytes value to Kilobytes
+			/// </summary>
+			/// <param name="value">The Gibibytes input value</param>
+			/// <returns>The value in Kilobytes</returns>
+			public static double ToKilobytes(double value) => value * 1073741.824;
+			/// <summary>
+			/// Converts the supplied Gibibytes value to Kibibytes
+			/// </summary>
+			/// <param name="value">The Gibibytes input value</param>
+			/// <returns>The value in Kibibytes</returns>
+			public static double ToKibibytes(double value) => value * 1048576.0;
+			/// <summary>
+			/// Converts the supplied Gibibytes value to Megabytes
+			/// </summary>
+			/// <param name="value">The Gibibytes input value</param>
+			/// <returns>The value in Megabytes</returns>
+			public static double ToMegabytes(double value) => value * 1073.741824;
+			/// <summary>
+			/// Converts the supplied Gibibytes value to Mebibytes
+			/// </summary>
+			/// <param name="value">The Gibibytes input value</param>
+			/// <returns>The value in Mebibytes</returns>
+			public static double ToMebibytes(double value) => value * 1024.0;
+			/// <summary>
+			/// Converts the supplied Gibibytes value to Gigabytes
+			/// </summary>
+			/// <param name="value">The Gibibytes input value</param>
+			/// <returns>The value in Gigabytes</returns>
+			public static double ToGigabytes(double value) => value * 1.073741824;
+			/// <summary>
+			/// Converts the supplied Gibibytes value to Terabytes
+			/// </summary>
+			/// <param name="value">The Gibibytes input value</param>
+			/// <returns>The value in Terabytes</returns>
+			public static double ToTerabytes(double value) => value * 0.001073741824;
+			/// <summary>
+			/// Converts the supplied Gibibytes value to Tebibytes
+			/// </summary>
+			/// <param name="value">The Gibibytes input value</param>
+			/// <returns>The value in Tebibytes</returns>
+			public static double ToTebibytes(double value) => value / 1024.0;
+			/// <summary>
+			/// Converts the supplied Gibibytes value to Petabytes
+			/// </summary>
+			/// <param name="value">The Gibibytes input value</param>
+			/// <returns>The value in Petabytes</returns>
+			public static double ToPetabytes(double value) => value * 0.000001073741824;
+			/// <summary>
+			/// Converts the supplied Gibibytes value to Pebibytes
+			/// </summary>
+			/// <param name="value">The Gibibytes input value</param>
+			/// <returns>The value in Pebibytes</returns>
+			public static double ToPebibytes(double value) => value / 1048576.0;
 		}
 		/// <summary>
 		/// Gigabits conversion functions
@@ -87,49 +549,13 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Gigabits input value</param>
 			/// <returns>The value in Bits</returns>
-			public static double ToBits(double value) => value * 1e+9;
+			public static double ToBits(double value) => value * 1.0e+9;
 			/// <summary>
 			/// Converts the supplied Gigabits value to Kilobits
 			/// </summary>
 			/// <param name="value">The Gigabits input value</param>
 			/// <returns>The value in Kilobits</returns>
-			public static double ToKilobits(double value) => value * 1e+6;
-			/// <summary>
-			/// Converts the supplied Gigabits value to Megabits
-			/// </summary>
-			/// <param name="value">The Gigabits input value</param>
-			/// <returns>The value in Megabits</returns>
-			public static double ToMegabits(double value) => value * 1000.0;
-			/// <summary>
-			/// Converts the supplied Gigabits value to Terabits
-			/// </summary>
-			/// <param name="value">The Gigabits input value</param>
-			/// <returns>The value in Terabits</returns>
-			public static double ToTerabits(double value) => value / 1000.0;
-			/// <summary>
-			/// Converts the supplied Gigabits value to Kilobytes
-			/// </summary>
-			/// <param name="value">The Gigabits input value</param>
-			/// <returns>The value in Kilobytes</returns>
-			public static double ToKilobytes(double value) => value * 125000.0;
-			/// <summary>
-			/// Converts the supplied Gigabits value to Megabytes
-			/// </summary>
-			/// <param name="value">The Gigabits input value</param>
-			/// <returns>The value in Megabytes</returns>
-			public static double ToMegabytes(double value) => value * 125.0;
-			/// <summary>
-			/// Converts the supplied Gigabits value to Gigabytes
-			/// </summary>
-			/// <param name="value">The Gigabits input value</param>
-			/// <returns>The value in Gigabytes</returns>
-			public static double ToGigabytes(double value) => value / 8.0;
-			/// <summary>
-			/// Converts the supplied Gigabits value to Terabytes
-			/// </summary>
-			/// <param name="value">The Gigabits input value</param>
-			/// <returns>The value in Terabytes</returns>
-			public static double ToTerabytes(double value) => value / 8000.0;
+			public static double ToKilobits(double value) => value * 1.0e+6;
 			/// <summary>
 			/// Converts the supplied Gigabits value to Kibibits
 			/// </summary>
@@ -137,11 +563,113 @@ namespace PutridParrot.Units
 			/// <returns>The value in Kibibits</returns>
 			public static double ToKibibits(double value) => value * 976562.5;
 			/// <summary>
+			/// Converts the supplied Gigabits value to Megabits
+			/// </summary>
+			/// <param name="value">The Gigabits input value</param>
+			/// <returns>The value in Megabits</returns>
+			public static double ToMegabits(double value) => value * 1000.0;
+			/// <summary>
 			/// Converts the supplied Gigabits value to Mebibits
 			/// </summary>
 			/// <param name="value">The Gigabits input value</param>
 			/// <returns>The value in Mebibits</returns>
 			public static double ToMebibits(double value) => value * 953.67431640625;
+			/// <summary>
+			/// Converts the supplied Gigabits value to Gibibits
+			/// </summary>
+			/// <param name="value">The Gigabits input value</param>
+			/// <returns>The value in Gibibits</returns>
+			public static double ToGibibits(double value) => value / 1.073741824;
+			/// <summary>
+			/// Converts the supplied Gigabits value to Terabits
+			/// </summary>
+			/// <param name="value">The Gigabits input value</param>
+			/// <returns>The value in Terabits</returns>
+			public static double ToTerabits(double value) => value / 1000.0;
+			/// <summary>
+			/// Converts the supplied Gigabits value to Tebibits
+			/// </summary>
+			/// <param name="value">The Gigabits input value</param>
+			/// <returns>The value in Tebibits</returns>
+			public static double ToTebibits(double value) => value / 1099.511627776;
+			/// <summary>
+			/// Converts the supplied Gigabits value to Petabits
+			/// </summary>
+			/// <param name="value">The Gigabits input value</param>
+			/// <returns>The value in Petabits</returns>
+			public static double ToPetabits(double value) => value / 1.0e+6;
+			/// <summary>
+			/// Converts the supplied Gigabits value to Pebibits
+			/// </summary>
+			/// <param name="value">The Gigabits input value</param>
+			/// <returns>The value in Pebibits</returns>
+			public static double ToPebibits(double value) => value / 1125899.906842624;
+			/// <summary>
+			/// Converts the supplied Gigabits value to Bytes
+			/// </summary>
+			/// <param name="value">The Gigabits input value</param>
+			/// <returns>The value in Bytes</returns>
+			public static double ToBytes(double value) => value * 1.25e+8;
+			/// <summary>
+			/// Converts the supplied Gigabits value to Kilobytes
+			/// </summary>
+			/// <param name="value">The Gigabits input value</param>
+			/// <returns>The value in Kilobytes</returns>
+			public static double ToKilobytes(double value) => value * 125000.0;
+			/// <summary>
+			/// Converts the supplied Gigabits value to Kibibytes
+			/// </summary>
+			/// <param name="value">The Gigabits input value</param>
+			/// <returns>The value in Kibibytes</returns>
+			public static double ToKibibytes(double value) => value / 0.000008192;
+			/// <summary>
+			/// Converts the supplied Gigabits value to Megabytes
+			/// </summary>
+			/// <param name="value">The Gigabits input value</param>
+			/// <returns>The value in Megabytes</returns>
+			public static double ToMegabytes(double value) => value * 125.0;
+			/// <summary>
+			/// Converts the supplied Gigabits value to Mebibytes
+			/// </summary>
+			/// <param name="value">The Gigabits input value</param>
+			/// <returns>The value in Mebibytes</returns>
+			public static double ToMebibytes(double value) => value / 0.008388608;
+			/// <summary>
+			/// Converts the supplied Gigabits value to Gigabytes
+			/// </summary>
+			/// <param name="value">The Gigabits input value</param>
+			/// <returns>The value in Gigabytes</returns>
+			public static double ToGigabytes(double value) => value / 8.0;
+			/// <summary>
+			/// Converts the supplied Gigabits value to Gibibytes
+			/// </summary>
+			/// <param name="value">The Gigabits input value</param>
+			/// <returns>The value in Gibibytes</returns>
+			public static double ToGibibytes(double value) => value / 8.589934592;
+			/// <summary>
+			/// Converts the supplied Gigabits value to Terabytes
+			/// </summary>
+			/// <param name="value">The Gigabits input value</param>
+			/// <returns>The value in Terabytes</returns>
+			public static double ToTerabytes(double value) => value / 8000.0;
+			/// <summary>
+			/// Converts the supplied Gigabits value to Tebibytes
+			/// </summary>
+			/// <param name="value">The Gigabits input value</param>
+			/// <returns>The value in Tebibytes</returns>
+			public static double ToTebibytes(double value) => value / 8796.093022208;
+			/// <summary>
+			/// Converts the supplied Gigabits value to Petabytes
+			/// </summary>
+			/// <param name="value">The Gigabits input value</param>
+			/// <returns>The value in Petabytes</returns>
+			public static double ToPetabytes(double value) => value / 8.0e+6;
+			/// <summary>
+			/// Converts the supplied Gigabits value to Pebibytes
+			/// </summary>
+			/// <param name="value">The Gigabits input value</param>
+			/// <returns>The value in Pebibytes</returns>
+			public static double ToPebibytes(double value) => value / 9007199.254740992;
 		}
 		/// <summary>
 		/// Gigabytes conversion functions
@@ -153,49 +681,13 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Gigabytes input value</param>
 			/// <returns>The value in Bits</returns>
-			public static double ToBits(double value) => value * 8e+9;
+			public static double ToBits(double value) => value * 8.0e+9;
 			/// <summary>
 			/// Converts the supplied Gigabytes value to Kilobits
 			/// </summary>
 			/// <param name="value">The Gigabytes input value</param>
 			/// <returns>The value in Kilobits</returns>
-			public static double ToKilobits(double value) => value * 8e+6;
-			/// <summary>
-			/// Converts the supplied Gigabytes value to Megabits
-			/// </summary>
-			/// <param name="value">The Gigabytes input value</param>
-			/// <returns>The value in Megabits</returns>
-			public static double ToMegabits(double value) => value * 8000.0;
-			/// <summary>
-			/// Converts the supplied Gigabytes value to Gigabits
-			/// </summary>
-			/// <param name="value">The Gigabytes input value</param>
-			/// <returns>The value in Gigabits</returns>
-			public static double ToGigabits(double value) => value * 8.0;
-			/// <summary>
-			/// Converts the supplied Gigabytes value to Terabits
-			/// </summary>
-			/// <param name="value">The Gigabytes input value</param>
-			/// <returns>The value in Terabits</returns>
-			public static double ToTerabits(double value) => value / 125.0;
-			/// <summary>
-			/// Converts the supplied Gigabytes value to Kilobytes
-			/// </summary>
-			/// <param name="value">The Gigabytes input value</param>
-			/// <returns>The value in Kilobytes</returns>
-			public static double ToKilobytes(double value) => value * 1e+6;
-			/// <summary>
-			/// Converts the supplied Gigabytes value to Megabytes
-			/// </summary>
-			/// <param name="value">The Gigabytes input value</param>
-			/// <returns>The value in Megabytes</returns>
-			public static double ToMegabytes(double value) => value * 1000.0;
-			/// <summary>
-			/// Converts the supplied Gigabytes value to Terabytes
-			/// </summary>
-			/// <param name="value">The Gigabytes input value</param>
-			/// <returns>The value in Terabytes</returns>
-			public static double ToTerabytes(double value) => value / 1000.0;
+			public static double ToKilobits(double value) => value * 8.0e+6;
 			/// <summary>
 			/// Converts the supplied Gigabytes value to Kibibits
 			/// </summary>
@@ -203,11 +695,113 @@ namespace PutridParrot.Units
 			/// <returns>The value in Kibibits</returns>
 			public static double ToKibibits(double value) => value * 7812500.0;
 			/// <summary>
+			/// Converts the supplied Gigabytes value to Megabits
+			/// </summary>
+			/// <param name="value">The Gigabytes input value</param>
+			/// <returns>The value in Megabits</returns>
+			public static double ToMegabits(double value) => value * 8000.0;
+			/// <summary>
 			/// Converts the supplied Gigabytes value to Mebibits
 			/// </summary>
 			/// <param name="value">The Gigabytes input value</param>
 			/// <returns>The value in Mebibits</returns>
-			public static double ToMebibits(double value) => value * 7629.39;
+			public static double ToMebibits(double value) => value / 0.000131072;
+			/// <summary>
+			/// Converts the supplied Gigabytes value to Gigabits
+			/// </summary>
+			/// <param name="value">The Gigabytes input value</param>
+			/// <returns>The value in Gigabits</returns>
+			public static double ToGigabits(double value) => value * 8.0;
+			/// <summary>
+			/// Converts the supplied Gigabytes value to Gibibits
+			/// </summary>
+			/// <param name="value">The Gigabytes input value</param>
+			/// <returns>The value in Gibibits</returns>
+			public static double ToGibibits(double value) => value / 0.134217728;
+			/// <summary>
+			/// Converts the supplied Gigabytes value to Terabits
+			/// </summary>
+			/// <param name="value">The Gigabytes input value</param>
+			/// <returns>The value in Terabits</returns>
+			public static double ToTerabits(double value) => value / 125.0;
+			/// <summary>
+			/// Converts the supplied Gigabytes value to Tebibits
+			/// </summary>
+			/// <param name="value">The Gigabytes input value</param>
+			/// <returns>The value in Tebibits</returns>
+			public static double ToTebibits(double value) => value / 137.438953472;
+			/// <summary>
+			/// Converts the supplied Gigabytes value to Petabits
+			/// </summary>
+			/// <param name="value">The Gigabytes input value</param>
+			/// <returns>The value in Petabits</returns>
+			public static double ToPetabits(double value) => value / 125000.0;
+			/// <summary>
+			/// Converts the supplied Gigabytes value to Pebibits
+			/// </summary>
+			/// <param name="value">The Gigabytes input value</param>
+			/// <returns>The value in Pebibits</returns>
+			public static double ToPebibits(double value) => value / 140737.488355328;
+			/// <summary>
+			/// Converts the supplied Gigabytes value to Bytes
+			/// </summary>
+			/// <param name="value">The Gigabytes input value</param>
+			/// <returns>The value in Bytes</returns>
+			public static double ToBytes(double value) => value * 1.0e+9;
+			/// <summary>
+			/// Converts the supplied Gigabytes value to Kilobytes
+			/// </summary>
+			/// <param name="value">The Gigabytes input value</param>
+			/// <returns>The value in Kilobytes</returns>
+			public static double ToKilobytes(double value) => value * 1.0e+6;
+			/// <summary>
+			/// Converts the supplied Gigabytes value to Kibibytes
+			/// </summary>
+			/// <param name="value">The Gigabytes input value</param>
+			/// <returns>The value in Kibibytes</returns>
+			public static double ToKibibytes(double value) => value / 0.000001024;
+			/// <summary>
+			/// Converts the supplied Gigabytes value to Megabytes
+			/// </summary>
+			/// <param name="value">The Gigabytes input value</param>
+			/// <returns>The value in Megabytes</returns>
+			public static double ToMegabytes(double value) => value * 1000.0;
+			/// <summary>
+			/// Converts the supplied Gigabytes value to Mebibytes
+			/// </summary>
+			/// <param name="value">The Gigabytes input value</param>
+			/// <returns>The value in Mebibytes</returns>
+			public static double ToMebibytes(double value) => value / 0.001048576;
+			/// <summary>
+			/// Converts the supplied Gigabytes value to Gibibytes
+			/// </summary>
+			/// <param name="value">The Gigabytes input value</param>
+			/// <returns>The value in Gibibytes</returns>
+			public static double ToGibibytes(double value) => value / 1.073741824;
+			/// <summary>
+			/// Converts the supplied Gigabytes value to Terabytes
+			/// </summary>
+			/// <param name="value">The Gigabytes input value</param>
+			/// <returns>The value in Terabytes</returns>
+			public static double ToTerabytes(double value) => value / 1000.0;
+			/// <summary>
+			/// Converts the supplied Gigabytes value to Tebibytes
+			/// </summary>
+			/// <param name="value">The Gigabytes input value</param>
+			/// <returns>The value in Tebibytes</returns>
+			public static double ToTebibytes(double value) => value / 1099.511627776;
+			/// <summary>
+			/// Converts the supplied Gigabytes value to Petabytes
+			/// </summary>
+			/// <param name="value">The Gigabytes input value</param>
+			/// <returns>The value in Petabytes</returns>
+			public static double ToPetabytes(double value) => value / 1.0e+6;
+			/// <summary>
+			/// Converts the supplied Gigabytes value to Pebibytes
+			/// </summary>
+			/// <param name="value">The Gigabytes input value</param>
+			/// <returns>The value in Pebibytes</returns>
+			public static double ToPebibytes(double value) => value / 1125899.906842624;
 		}
 		/// <summary>
 		/// Kibibits conversion functions
@@ -231,7 +825,13 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Kibibits input value</param>
 			/// <returns>The value in Megabits</returns>
-			public static double ToMegabits(double value) => value / 976.563;
+			public static double ToMegabits(double value) => value * 0.001024;
+			/// <summary>
+			/// Converts the supplied Kibibits value to Mebibits
+			/// </summary>
+			/// <param name="value">The Kibibits input value</param>
+			/// <returns>The value in Mebibits</returns>
+			public static double ToMebibits(double value) => value / 1024.0;
 			/// <summary>
 			/// Converts the supplied Kibibits value to Gigabits
 			/// </summary>
@@ -239,11 +839,41 @@ namespace PutridParrot.Units
 			/// <returns>The value in Gigabits</returns>
 			public static double ToGigabits(double value) => value / 976562.5;
 			/// <summary>
+			/// Converts the supplied Kibibits value to Gibibits
+			/// </summary>
+			/// <param name="value">The Kibibits input value</param>
+			/// <returns>The value in Gibibits</returns>
+			public static double ToGibibits(double value) => value / 1048576.0;
+			/// <summary>
 			/// Converts the supplied Kibibits value to Terabits
 			/// </summary>
 			/// <param name="value">The Kibibits input value</param>
 			/// <returns>The value in Terabits</returns>
 			public static double ToTerabits(double value) => value / 976562500.0;
+			/// <summary>
+			/// Converts the supplied Kibibits value to Tebibits
+			/// </summary>
+			/// <param name="value">The Kibibits input value</param>
+			/// <returns>The value in Tebibits</returns>
+			public static double ToTebibits(double value) => value / 1073741824.0;
+			/// <summary>
+			/// Converts the supplied Kibibits value to Petabits
+			/// </summary>
+			/// <param name="value">The Kibibits input value</param>
+			/// <returns>The value in Petabits</returns>
+			public static double ToPetabits(double value) => value / 976562500000.0;
+			/// <summary>
+			/// Converts the supplied Kibibits value to Pebibits
+			/// </summary>
+			/// <param name="value">The Kibibits input value</param>
+			/// <returns>The value in Pebibits</returns>
+			public static double ToPebibits(double value) => value / 1099511627776.0;
+			/// <summary>
+			/// Converts the supplied Kibibits value to Bytes
+			/// </summary>
+			/// <param name="value">The Kibibits input value</param>
+			/// <returns>The value in Bytes</returns>
+			public static double ToBytes(double value) => value * 128.0;
 			/// <summary>
 			/// Converts the supplied Kibibits value to Kilobytes
 			/// </summary>
@@ -251,11 +881,23 @@ namespace PutridParrot.Units
 			/// <returns>The value in Kilobytes</returns>
 			public static double ToKilobytes(double value) => value / 7.8125;
 			/// <summary>
+			/// Converts the supplied Kibibits value to Kibibytes
+			/// </summary>
+			/// <param name="value">The Kibibits input value</param>
+			/// <returns>The value in Kibibytes</returns>
+			public static double ToKibibytes(double value) => value / 8.0;
+			/// <summary>
 			/// Converts the supplied Kibibits value to Megabytes
 			/// </summary>
 			/// <param name="value">The Kibibits input value</param>
 			/// <returns>The value in Megabytes</returns>
 			public static double ToMegabytes(double value) => value / 7812.5;
+			/// <summary>
+			/// Converts the supplied Kibibits value to Mebibytes
+			/// </summary>
+			/// <param name="value">The Kibibits input value</param>
+			/// <returns>The value in Mebibytes</returns>
+			public static double ToMebibytes(double value) => value / 8192.0;
 			/// <summary>
 			/// Converts the supplied Kibibits value to Gigabytes
 			/// </summary>
@@ -263,17 +905,167 @@ namespace PutridParrot.Units
 			/// <returns>The value in Gigabytes</returns>
 			public static double ToGigabytes(double value) => value / 7812500.0;
 			/// <summary>
+			/// Converts the supplied Kibibits value to Gibibytes
+			/// </summary>
+			/// <param name="value">The Kibibits input value</param>
+			/// <returns>The value in Gibibytes</returns>
+			public static double ToGibibytes(double value) => value / 8388608.0;
+			/// <summary>
 			/// Converts the supplied Kibibits value to Terabytes
 			/// </summary>
 			/// <param name="value">The Kibibits input value</param>
 			/// <returns>The value in Terabytes</returns>
 			public static double ToTerabytes(double value) => value / 7812500000.0;
 			/// <summary>
-			/// Converts the supplied Kibibits value to Mebibits
+			/// Converts the supplied Kibibits value to Tebibytes
 			/// </summary>
 			/// <param name="value">The Kibibits input value</param>
+			/// <returns>The value in Tebibytes</returns>
+			public static double ToTebibytes(double value) => value / 8589934592.0;
+			/// <summary>
+			/// Converts the supplied Kibibits value to Petabytes
+			/// </summary>
+			/// <param name="value">The Kibibits input value</param>
+			/// <returns>The value in Petabytes</returns>
+			public static double ToPetabytes(double value) => value / 7812500000000.0;
+			/// <summary>
+			/// Converts the supplied Kibibits value to Pebibytes
+			/// </summary>
+			/// <param name="value">The Kibibits input value</param>
+			/// <returns>The value in Pebibytes</returns>
+			public static double ToPebibytes(double value) => value / 8796093022208.0;
+		}
+		/// <summary>
+		/// Kibibytes conversion functions
+		/// </summary>
+		public static class Kibibytes
+		{
+			/// <summary>
+			/// Converts the supplied Kibibytes value to Bits
+			/// </summary>
+			/// <param name="value">The Kibibytes input value</param>
+			/// <returns>The value in Bits</returns>
+			public static double ToBits(double value) => value * 8192.0;
+			/// <summary>
+			/// Converts the supplied Kibibytes value to Kilobits
+			/// </summary>
+			/// <param name="value">The Kibibytes input value</param>
+			/// <returns>The value in Kilobits</returns>
+			public static double ToKilobits(double value) => value * 8.192;
+			/// <summary>
+			/// Converts the supplied Kibibytes value to Kibibits
+			/// </summary>
+			/// <param name="value">The Kibibytes input value</param>
+			/// <returns>The value in Kibibits</returns>
+			public static double ToKibibits(double value) => value * 8.0;
+			/// <summary>
+			/// Converts the supplied Kibibytes value to Megabits
+			/// </summary>
+			/// <param name="value">The Kibibytes input value</param>
+			/// <returns>The value in Megabits</returns>
+			public static double ToMegabits(double value) => value * 0.008192;
+			/// <summary>
+			/// Converts the supplied Kibibytes value to Mebibits
+			/// </summary>
+			/// <param name="value">The Kibibytes input value</param>
 			/// <returns>The value in Mebibits</returns>
-			public static double ToMebibits(double value) => value / 1024.0;
+			public static double ToMebibits(double value) => value / 128.0;
+			/// <summary>
+			/// Converts the supplied Kibibytes value to Gigabits
+			/// </summary>
+			/// <param name="value">The Kibibytes input value</param>
+			/// <returns>The value in Gigabits</returns>
+			public static double ToGigabits(double value) => value * 0.000008192;
+			/// <summary>
+			/// Converts the supplied Kibibytes value to Gibibits
+			/// </summary>
+			/// <param name="value">The Kibibytes input value</param>
+			/// <returns>The value in Gibibits</returns>
+			public static double ToGibibits(double value) => value / 131072.0;
+			/// <summary>
+			/// Converts the supplied Kibibytes value to Terabits
+			/// </summary>
+			/// <param name="value">The Kibibytes input value</param>
+			/// <returns>The value in Terabits</returns>
+			public static double ToTerabits(double value) => value * 8.192e-9;
+			/// <summary>
+			/// Converts the supplied Kibibytes value to Tebibits
+			/// </summary>
+			/// <param name="value">The Kibibytes input value</param>
+			/// <returns>The value in Tebibits</returns>
+			public static double ToTebibits(double value) => value / 134217728.0;
+			/// <summary>
+			/// Converts the supplied Kibibytes value to Petabits
+			/// </summary>
+			/// <param name="value">The Kibibytes input value</param>
+			/// <returns>The value in Petabits</returns>
+			public static double ToPetabits(double value) => value / 122070312500.0;
+			/// <summary>
+			/// Converts the supplied Kibibytes value to Pebibits
+			/// </summary>
+			/// <param name="value">The Kibibytes input value</param>
+			/// <returns>The value in Pebibits</returns>
+			public static double ToPebibits(double value) => value / 137438953472.0;
+			/// <summary>
+			/// Converts the supplied Kibibytes value to Bytes
+			/// </summary>
+			/// <param name="value">The Kibibytes input value</param>
+			/// <returns>The value in Bytes</returns>
+			public static double ToBytes(double value) => value * 1024.0;
+			/// <summary>
+			/// Converts the supplied Kibibytes value to Kilobytes
+			/// </summary>
+			/// <param name="value">The Kibibytes input value</param>
+			/// <returns>The value in Kilobytes</returns>
+			public static double ToKilobytes(double value) => value * 1.024;
+			/// <summary>
+			/// Converts the supplied Kibibytes value to Megabytes
+			/// </summary>
+			/// <param name="value">The Kibibytes input value</param>
+			/// <returns>The value in Megabytes</returns>
+			public static double ToMegabytes(double value) => value * 0.001024;
+			/// <summary>
+			/// Converts the supplied Kibibytes value to Mebibytes
+			/// </summary>
+			/// <param name="value">The Kibibytes input value</param>
+			/// <returns>The value in Mebibytes</returns>
+			public static double ToMebibytes(double value) => value / 1024.0;
+			/// <summary>
+			/// Converts the supplied Kibibytes value to Gigabytes
+			/// </summary>
+			/// <param name="value">The Kibibytes input value</param>
+			/// <returns>The value in Gigabytes</returns>
+			public static double ToGigabytes(double value) => value * 0.000001024;
+			/// <summary>
+			/// Converts the supplied Kibibytes value to Gibibytes
+			/// </summary>
+			/// <param name="value">The Kibibytes input value</param>
+			/// <returns>The value in Gibibytes</returns>
+			public static double ToGibibytes(double value) => value / 1048576.0;
+			/// <summary>
+			/// Converts the supplied Kibibytes value to Terabytes
+			/// </summary>
+			/// <param name="value">The Kibibytes input value</param>
+			/// <returns>The value in Terabytes</returns>
+			public static double ToTerabytes(double value) => value / 976562500.0;
+			/// <summary>
+			/// Converts the supplied Kibibytes value to Tebibytes
+			/// </summary>
+			/// <param name="value">The Kibibytes input value</param>
+			/// <returns>The value in Tebibytes</returns>
+			public static double ToTebibytes(double value) => value / 1073741824.0;
+			/// <summary>
+			/// Converts the supplied Kibibytes value to Petabytes
+			/// </summary>
+			/// <param name="value">The Kibibytes input value</param>
+			/// <returns>The value in Petabytes</returns>
+			public static double ToPetabytes(double value) => value / 976562500000.0;
+			/// <summary>
+			/// Converts the supplied Kibibytes value to Pebibytes
+			/// </summary>
+			/// <param name="value">The Kibibytes input value</param>
+			/// <returns>The value in Pebibytes</returns>
+			public static double ToPebibytes(double value) => value / 1099511627776.0;
 		}
 		/// <summary>
 		/// Kilobits conversion functions
@@ -287,23 +1079,65 @@ namespace PutridParrot.Units
 			/// <returns>The value in Bits</returns>
 			public static double ToBits(double value) => value * 1000.0;
 			/// <summary>
+			/// Converts the supplied Kilobits value to Kibibits
+			/// </summary>
+			/// <param name="value">The Kilobits input value</param>
+			/// <returns>The value in Kibibits</returns>
+			public static double ToKibibits(double value) => value / 1.024;
+			/// <summary>
 			/// Converts the supplied Kilobits value to Megabits
 			/// </summary>
 			/// <param name="value">The Kilobits input value</param>
 			/// <returns>The value in Megabits</returns>
 			public static double ToMegabits(double value) => value / 1000.0;
 			/// <summary>
+			/// Converts the supplied Kilobits value to Mebibits
+			/// </summary>
+			/// <param name="value">The Kilobits input value</param>
+			/// <returns>The value in Mebibits</returns>
+			public static double ToMebibits(double value) => value / 1048.576;
+			/// <summary>
 			/// Converts the supplied Kilobits value to Gigabits
 			/// </summary>
 			/// <param name="value">The Kilobits input value</param>
 			/// <returns>The value in Gigabits</returns>
-			public static double ToGigabits(double value) => value / 1e+6;
+			public static double ToGigabits(double value) => value / 1.0e+6;
+			/// <summary>
+			/// Converts the supplied Kilobits value to Gibibits
+			/// </summary>
+			/// <param name="value">The Kilobits input value</param>
+			/// <returns>The value in Gibibits</returns>
+			public static double ToGibibits(double value) => value / 1073741.824;
 			/// <summary>
 			/// Converts the supplied Kilobits value to Terabits
 			/// </summary>
 			/// <param name="value">The Kilobits input value</param>
 			/// <returns>The value in Terabits</returns>
-			public static double ToTerabits(double value) => value / 1e+9;
+			public static double ToTerabits(double value) => value / 1.0e+9;
+			/// <summary>
+			/// Converts the supplied Kilobits value to Tebibits
+			/// </summary>
+			/// <param name="value">The Kilobits input value</param>
+			/// <returns>The value in Tebibits</returns>
+			public static double ToTebibits(double value) => value / 1099511627.776;
+			/// <summary>
+			/// Converts the supplied Kilobits value to Petabits
+			/// </summary>
+			/// <param name="value">The Kilobits input value</param>
+			/// <returns>The value in Petabits</returns>
+			public static double ToPetabits(double value) => value / 1.0e+12;
+			/// <summary>
+			/// Converts the supplied Kilobits value to Pebibits
+			/// </summary>
+			/// <param name="value">The Kilobits input value</param>
+			/// <returns>The value in Pebibits</returns>
+			public static double ToPebibits(double value) => value / 1125899906842.624;
+			/// <summary>
+			/// Converts the supplied Kilobits value to Bytes
+			/// </summary>
+			/// <param name="value">The Kilobits input value</param>
+			/// <returns>The value in Bytes</returns>
+			public static double ToBytes(double value) => value * 125.0;
 			/// <summary>
 			/// Converts the supplied Kilobits value to Kilobytes
 			/// </summary>
@@ -311,35 +1145,59 @@ namespace PutridParrot.Units
 			/// <returns>The value in Kilobytes</returns>
 			public static double ToKilobytes(double value) => value / 8.0;
 			/// <summary>
+			/// Converts the supplied Kilobits value to Kibibytes
+			/// </summary>
+			/// <param name="value">The Kilobits input value</param>
+			/// <returns>The value in Kibibytes</returns>
+			public static double ToKibibytes(double value) => value / 8.192;
+			/// <summary>
 			/// Converts the supplied Kilobits value to Megabytes
 			/// </summary>
 			/// <param name="value">The Kilobits input value</param>
 			/// <returns>The value in Megabytes</returns>
 			public static double ToMegabytes(double value) => value / 8000.0;
 			/// <summary>
+			/// Converts the supplied Kilobits value to Mebibytes
+			/// </summary>
+			/// <param name="value">The Kilobits input value</param>
+			/// <returns>The value in Mebibytes</returns>
+			public static double ToMebibytes(double value) => value / 8388.608;
+			/// <summary>
 			/// Converts the supplied Kilobits value to Gigabytes
 			/// </summary>
 			/// <param name="value">The Kilobits input value</param>
 			/// <returns>The value in Gigabytes</returns>
-			public static double ToGigabytes(double value) => value / 8e+6;
+			public static double ToGigabytes(double value) => value / 8.0e+6;
+			/// <summary>
+			/// Converts the supplied Kilobits value to Gibibytes
+			/// </summary>
+			/// <param name="value">The Kilobits input value</param>
+			/// <returns>The value in Gibibytes</returns>
+			public static double ToGibibytes(double value) => value / 8589934.592;
 			/// <summary>
 			/// Converts the supplied Kilobits value to Terabytes
 			/// </summary>
 			/// <param name="value">The Kilobits input value</param>
 			/// <returns>The value in Terabytes</returns>
-			public static double ToTerabytes(double value) => value / 8e+9;
+			public static double ToTerabytes(double value) => value / 8.0e+9;
 			/// <summary>
-			/// Converts the supplied Kilobits value to Kibibits
+			/// Converts the supplied Kilobits value to Tebibytes
 			/// </summary>
 			/// <param name="value">The Kilobits input value</param>
-			/// <returns>The value in Kibibits</returns>
-			public static double ToKibibits(double value) => value / 1.024;
+			/// <returns>The value in Tebibytes</returns>
+			public static double ToTebibytes(double value) => value / 8796093022.208;
 			/// <summary>
-			/// Converts the supplied Kilobits value to Mebibits
+			/// Converts the supplied Kilobits value to Petabytes
 			/// </summary>
 			/// <param name="value">The Kilobits input value</param>
-			/// <returns>The value in Mebibits</returns>
-			public static double ToMebibits(double value) => value / 1048.58;
+			/// <returns>The value in Petabytes</returns>
+			public static double ToPetabytes(double value) => value / 8.0e+12;
+			/// <summary>
+			/// Converts the supplied Kilobits value to Pebibytes
+			/// </summary>
+			/// <param name="value">The Kilobits input value</param>
+			/// <returns>The value in Pebibytes</returns>
+			public static double ToPebibytes(double value) => value / 9007199254740.992;
 		}
 		/// <summary>
 		/// Kilobytes conversion functions
@@ -359,11 +1217,23 @@ namespace PutridParrot.Units
 			/// <returns>The value in Kilobits</returns>
 			public static double ToKilobits(double value) => value * 8.0;
 			/// <summary>
+			/// Converts the supplied Kilobytes value to Kibibits
+			/// </summary>
+			/// <param name="value">The Kilobytes input value</param>
+			/// <returns>The value in Kibibits</returns>
+			public static double ToKibibits(double value) => value * 7.8125;
+			/// <summary>
 			/// Converts the supplied Kilobytes value to Megabits
 			/// </summary>
 			/// <param name="value">The Kilobytes input value</param>
 			/// <returns>The value in Megabits</returns>
 			public static double ToMegabits(double value) => value / 125.0;
+			/// <summary>
+			/// Converts the supplied Kilobytes value to Mebibits
+			/// </summary>
+			/// <param name="value">The Kilobytes input value</param>
+			/// <returns>The value in Mebibits</returns>
+			public static double ToMebibits(double value) => value / 131.072;
 			/// <summary>
 			/// Converts the supplied Kilobytes value to Gigabits
 			/// </summary>
@@ -371,11 +1241,47 @@ namespace PutridParrot.Units
 			/// <returns>The value in Gigabits</returns>
 			public static double ToGigabits(double value) => value / 125000.0;
 			/// <summary>
+			/// Converts the supplied Kilobytes value to Gibibits
+			/// </summary>
+			/// <param name="value">The Kilobytes input value</param>
+			/// <returns>The value in Gibibits</returns>
+			public static double ToGibibits(double value) => value / 134217.728;
+			/// <summary>
 			/// Converts the supplied Kilobytes value to Terabits
 			/// </summary>
 			/// <param name="value">The Kilobytes input value</param>
 			/// <returns>The value in Terabits</returns>
 			public static double ToTerabits(double value) => value / 1.25e+8;
+			/// <summary>
+			/// Converts the supplied Kilobytes value to Tebibits
+			/// </summary>
+			/// <param name="value">The Kilobytes input value</param>
+			/// <returns>The value in Tebibits</returns>
+			public static double ToTebibits(double value) => value / 137438953.472;
+			/// <summary>
+			/// Converts the supplied Kilobytes value to Petabits
+			/// </summary>
+			/// <param name="value">The Kilobytes input value</param>
+			/// <returns>The value in Petabits</returns>
+			public static double ToPetabits(double value) => value / 1.25e+11;
+			/// <summary>
+			/// Converts the supplied Kilobytes value to Pebibits
+			/// </summary>
+			/// <param name="value">The Kilobytes input value</param>
+			/// <returns>The value in Pebibits</returns>
+			public static double ToPebibits(double value) => value / 140737488355.328;
+			/// <summary>
+			/// Converts the supplied Kilobytes value to Bytes
+			/// </summary>
+			/// <param name="value">The Kilobytes input value</param>
+			/// <returns>The value in Bytes</returns>
+			public static double ToBytes(double value) => value * 1000.0;
+			/// <summary>
+			/// Converts the supplied Kilobytes value to Kibibytes
+			/// </summary>
+			/// <param name="value">The Kilobytes input value</param>
+			/// <returns>The value in Kibibytes</returns>
+			public static double ToKibibytes(double value) => value / 1.024;
 			/// <summary>
 			/// Converts the supplied Kilobytes value to Megabytes
 			/// </summary>
@@ -383,29 +1289,47 @@ namespace PutridParrot.Units
 			/// <returns>The value in Megabytes</returns>
 			public static double ToMegabytes(double value) => value / 1000.0;
 			/// <summary>
+			/// Converts the supplied Kilobytes value to Mebibytes
+			/// </summary>
+			/// <param name="value">The Kilobytes input value</param>
+			/// <returns>The value in Mebibytes</returns>
+			public static double ToMebibytes(double value) => value / 1048.576;
+			/// <summary>
 			/// Converts the supplied Kilobytes value to Gigabytes
 			/// </summary>
 			/// <param name="value">The Kilobytes input value</param>
 			/// <returns>The value in Gigabytes</returns>
-			public static double ToGigabytes(double value) => value / 1e+6;
+			public static double ToGigabytes(double value) => value / 1.0e+6;
+			/// <summary>
+			/// Converts the supplied Kilobytes value to Gibibytes
+			/// </summary>
+			/// <param name="value">The Kilobytes input value</param>
+			/// <returns>The value in Gibibytes</returns>
+			public static double ToGibibytes(double value) => value / 1073741.824;
 			/// <summary>
 			/// Converts the supplied Kilobytes value to Terabytes
 			/// </summary>
 			/// <param name="value">The Kilobytes input value</param>
 			/// <returns>The value in Terabytes</returns>
-			public static double ToTerabytes(double value) => value / 1e+9;
+			public static double ToTerabytes(double value) => value / 1.0e+9;
 			/// <summary>
-			/// Converts the supplied Kilobytes value to Kibibits
+			/// Converts the supplied Kilobytes value to Tebibytes
 			/// </summary>
 			/// <param name="value">The Kilobytes input value</param>
-			/// <returns>The value in Kibibits</returns>
-			public static double ToKibibits(double value) => value * 7.8125;
+			/// <returns>The value in Tebibytes</returns>
+			public static double ToTebibytes(double value) => value / 1099511627.776;
 			/// <summary>
-			/// Converts the supplied Kilobytes value to Mebibits
+			/// Converts the supplied Kilobytes value to Petabytes
 			/// </summary>
 			/// <param name="value">The Kilobytes input value</param>
-			/// <returns>The value in Mebibits</returns>
-			public static double ToMebibits(double value) => value * 0.00762939;
+			/// <returns>The value in Petabytes</returns>
+			public static double ToPetabytes(double value) => value / 1.0e+12;
+			/// <summary>
+			/// Converts the supplied Kilobytes value to Pebibytes
+			/// </summary>
+			/// <param name="value">The Kilobytes input value</param>
+			/// <returns>The value in Pebibytes</returns>
+			public static double ToPebibytes(double value) => value / 1125899906842.624;
 		}
 		/// <summary>
 		/// Mebibits conversion functions
@@ -423,13 +1347,19 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Mebibits input value</param>
 			/// <returns>The value in Kilobits</returns>
-			public static double ToKilobits(double value) => value * 1048.58;
+			public static double ToKilobits(double value) => value * 1048.576;
+			/// <summary>
+			/// Converts the supplied Mebibits value to Kibibits
+			/// </summary>
+			/// <param name="value">The Mebibits input value</param>
+			/// <returns>The value in Kibibits</returns>
+			public static double ToKibibits(double value) => value * 1024.0;
 			/// <summary>
 			/// Converts the supplied Mebibits value to Megabits
 			/// </summary>
 			/// <param name="value">The Mebibits input value</param>
 			/// <returns>The value in Megabits</returns>
-			public static double ToMegabits(double value) => value * 1.04858;
+			public static double ToMegabits(double value) => value * 1.048576;
 			/// <summary>
 			/// Converts the supplied Mebibits value to Gigabits
 			/// </summary>
@@ -437,29 +1367,77 @@ namespace PutridParrot.Units
 			/// <returns>The value in Gigabits</returns>
 			public static double ToGigabits(double value) => value / 953.67431640625;
 			/// <summary>
+			/// Converts the supplied Mebibits value to Gibibits
+			/// </summary>
+			/// <param name="value">The Mebibits input value</param>
+			/// <returns>The value in Gibibits</returns>
+			public static double ToGibibits(double value) => value / 1024.0;
+			/// <summary>
 			/// Converts the supplied Mebibits value to Terabits
 			/// </summary>
 			/// <param name="value">The Mebibits input value</param>
 			/// <returns>The value in Terabits</returns>
-			public static double ToTerabits(double value) => value / 953674.0;
+			public static double ToTerabits(double value) => value * 0.000001048576;
+			/// <summary>
+			/// Converts the supplied Mebibits value to Tebibits
+			/// </summary>
+			/// <param name="value">The Mebibits input value</param>
+			/// <returns>The value in Tebibits</returns>
+			public static double ToTebibits(double value) => value / 1048576.0;
+			/// <summary>
+			/// Converts the supplied Mebibits value to Petabits
+			/// </summary>
+			/// <param name="value">The Mebibits input value</param>
+			/// <returns>The value in Petabits</returns>
+			public static double ToPetabits(double value) => value * 1.048576e-9;
+			/// <summary>
+			/// Converts the supplied Mebibits value to Pebibits
+			/// </summary>
+			/// <param name="value">The Mebibits input value</param>
+			/// <returns>The value in Pebibits</returns>
+			public static double ToPebibits(double value) => value / 1073741824.0;
+			/// <summary>
+			/// Converts the supplied Mebibits value to Bytes
+			/// </summary>
+			/// <param name="value">The Mebibits input value</param>
+			/// <returns>The value in Bytes</returns>
+			public static double ToBytes(double value) => value * 131072.0;
 			/// <summary>
 			/// Converts the supplied Mebibits value to Kilobytes
 			/// </summary>
 			/// <param name="value">The Mebibits input value</param>
 			/// <returns>The value in Kilobytes</returns>
-			public static double ToKilobytes(double value) => value / 0.00762939;
+			public static double ToKilobytes(double value) => value * 131.072;
+			/// <summary>
+			/// Converts the supplied Mebibits value to Kibibytes
+			/// </summary>
+			/// <param name="value">The Mebibits input value</param>
+			/// <returns>The value in Kibibytes</returns>
+			public static double ToKibibytes(double value) => value * 128.0;
 			/// <summary>
 			/// Converts the supplied Mebibits value to Megabytes
 			/// </summary>
 			/// <param name="value">The Mebibits input value</param>
 			/// <returns>The value in Megabytes</returns>
-			public static double ToMegabytes(double value) => value / 7.62939;
+			public static double ToMegabytes(double value) => value * 0.131072;
+			/// <summary>
+			/// Converts the supplied Mebibits value to Mebibytes
+			/// </summary>
+			/// <param name="value">The Mebibits input value</param>
+			/// <returns>The value in Mebibytes</returns>
+			public static double ToMebibytes(double value) => value / 8.0;
 			/// <summary>
 			/// Converts the supplied Mebibits value to Gigabytes
 			/// </summary>
 			/// <param name="value">The Mebibits input value</param>
 			/// <returns>The value in Gigabytes</returns>
-			public static double ToGigabytes(double value) => value / 7629.39;
+			public static double ToGigabytes(double value) => value * 0.000131072;
+			/// <summary>
+			/// Converts the supplied Mebibits value to Gibibytes
+			/// </summary>
+			/// <param name="value">The Mebibits input value</param>
+			/// <returns>The value in Gibibytes</returns>
+			public static double ToGibibytes(double value) => value / 8192.0;
 			/// <summary>
 			/// Converts the supplied Mebibits value to Terabytes
 			/// </summary>
@@ -467,11 +1445,155 @@ namespace PutridParrot.Units
 			/// <returns>The value in Terabytes</returns>
 			public static double ToTerabytes(double value) => value * 0.000000131072;
 			/// <summary>
-			/// Converts the supplied Mebibits value to Kibibits
+			/// Converts the supplied Mebibits value to Tebibytes
 			/// </summary>
 			/// <param name="value">The Mebibits input value</param>
+			/// <returns>The value in Tebibytes</returns>
+			public static double ToTebibytes(double value) => value / 8388608.0;
+			/// <summary>
+			/// Converts the supplied Mebibits value to Petabytes
+			/// </summary>
+			/// <param name="value">The Mebibits input value</param>
+			/// <returns>The value in Petabytes</returns>
+			public static double ToPetabytes(double value) => value * 1.31072e-10;
+			/// <summary>
+			/// Converts the supplied Mebibits value to Pebibytes
+			/// </summary>
+			/// <param name="value">The Mebibits input value</param>
+			/// <returns>The value in Pebibytes</returns>
+			public static double ToPebibytes(double value) => value / 8589934592.0;
+		}
+		/// <summary>
+		/// Mebibytes conversion functions
+		/// </summary>
+		public static class Mebibytes
+		{
+			/// <summary>
+			/// Converts the supplied Mebibytes value to Bits
+			/// </summary>
+			/// <param name="value">The Mebibytes input value</param>
+			/// <returns>The value in Bits</returns>
+			public static double ToBits(double value) => value * 8388608.0;
+			/// <summary>
+			/// Converts the supplied Mebibytes value to Kilobits
+			/// </summary>
+			/// <param name="value">The Mebibytes input value</param>
+			/// <returns>The value in Kilobits</returns>
+			public static double ToKilobits(double value) => value * 8388.608;
+			/// <summary>
+			/// Converts the supplied Mebibytes value to Kibibits
+			/// </summary>
+			/// <param name="value">The Mebibytes input value</param>
 			/// <returns>The value in Kibibits</returns>
-			public static double ToKibibits(double value) => value * 1024.0;
+			public static double ToKibibits(double value) => value * 8192.0;
+			/// <summary>
+			/// Converts the supplied Mebibytes value to Megabits
+			/// </summary>
+			/// <param name="value">The Mebibytes input value</param>
+			/// <returns>The value in Megabits</returns>
+			public static double ToMegabits(double value) => value * 8.388608;
+			/// <summary>
+			/// Converts the supplied Mebibytes value to Mebibits
+			/// </summary>
+			/// <param name="value">The Mebibytes input value</param>
+			/// <returns>The value in Mebibits</returns>
+			public static double ToMebibits(double value) => value * 8.0;
+			/// <summary>
+			/// Converts the supplied Mebibytes value to Gigabits
+			/// </summary>
+			/// <param name="value">The Mebibytes input value</param>
+			/// <returns>The value in Gigabits</returns>
+			public static double ToGigabits(double value) => value * 0.008388608;
+			/// <summary>
+			/// Converts the supplied Mebibytes value to Gibibits
+			/// </summary>
+			/// <param name="value">The Mebibytes input value</param>
+			/// <returns>The value in Gibibits</returns>
+			public static double ToGibibits(double value) => value / 128.0;
+			/// <summary>
+			/// Converts the supplied Mebibytes value to Terabits
+			/// </summary>
+			/// <param name="value">The Mebibytes input value</param>
+			/// <returns>The value in Terabits</returns>
+			public static double ToTerabits(double value) => value * 0.000008388608;
+			/// <summary>
+			/// Converts the supplied Mebibytes value to Tebibits
+			/// </summary>
+			/// <param name="value">The Mebibytes input value</param>
+			/// <returns>The value in Tebibits</returns>
+			public static double ToTebibits(double value) => value / 131072.0;
+			/// <summary>
+			/// Converts the supplied Mebibytes value to Petabits
+			/// </summary>
+			/// <param name="value">The Mebibytes input value</param>
+			/// <returns>The value in Petabits</returns>
+			public static double ToPetabits(double value) => value * 8.388608e-9;
+			/// <summary>
+			/// Converts the supplied Mebibytes value to Pebibits
+			/// </summary>
+			/// <param name="value">The Mebibytes input value</param>
+			/// <returns>The value in Pebibits</returns>
+			public static double ToPebibits(double value) => value / 134217728.0;
+			/// <summary>
+			/// Converts the supplied Mebibytes value to Bytes
+			/// </summary>
+			/// <param name="value">The Mebibytes input value</param>
+			/// <returns>The value in Bytes</returns>
+			public static double ToBytes(double value) => value * 1048576.0;
+			/// <summary>
+			/// Converts the supplied Mebibytes value to Kilobytes
+			/// </summary>
+			/// <param name="value">The Mebibytes input value</param>
+			/// <returns>The value in Kilobytes</returns>
+			public static double ToKilobytes(double value) => value * 1048.576;
+			/// <summary>
+			/// Converts the supplied Mebibytes value to Kibibytes
+			/// </summary>
+			/// <param name="value">The Mebibytes input value</param>
+			/// <returns>The value in Kibibytes</returns>
+			public static double ToKibibytes(double value) => value * 1024.0;
+			/// <summary>
+			/// Converts the supplied Mebibytes value to Megabytes
+			/// </summary>
+			/// <param name="value">The Mebibytes input value</param>
+			/// <returns>The value in Megabytes</returns>
+			public static double ToMegabytes(double value) => value * 1.048576;
+			/// <summary>
+			/// Converts the supplied Mebibytes value to Gigabytes
+			/// </summary>
+			/// <param name="value">The Mebibytes input value</param>
+			/// <returns>The value in Gigabytes</returns>
+			public static double ToGigabytes(double value) => value * 0.001048576;
+			/// <summary>
+			/// Converts the supplied Mebibytes value to Gibibytes
+			/// </summary>
+			/// <param name="value">The Mebibytes input value</param>
+			/// <returns>The value in Gibibytes</returns>
+			public static double ToGibibytes(double value) => value / 1024.0;
+			/// <summary>
+			/// Converts the supplied Mebibytes value to Terabytes
+			/// </summary>
+			/// <param name="value">The Mebibytes input value</param>
+			/// <returns>The value in Terabytes</returns>
+			public static double ToTerabytes(double value) => value * 0.000001048576;
+			/// <summary>
+			/// Converts the supplied Mebibytes value to Tebibytes
+			/// </summary>
+			/// <param name="value">The Mebibytes input value</param>
+			/// <returns>The value in Tebibytes</returns>
+			public static double ToTebibytes(double value) => value / 1048576.0;
+			/// <summary>
+			/// Converts the supplied Mebibytes value to Petabytes
+			/// </summary>
+			/// <param name="value">The Mebibytes input value</param>
+			/// <returns>The value in Petabytes</returns>
+			public static double ToPetabytes(double value) => value * 1.048576e-9;
+			/// <summary>
+			/// Converts the supplied Mebibytes value to Pebibytes
+			/// </summary>
+			/// <param name="value">The Mebibytes input value</param>
+			/// <returns>The value in Pebibytes</returns>
+			public static double ToPebibytes(double value) => value / 1073741824.0;
 		}
 		/// <summary>
 		/// Megabits conversion functions
@@ -483,7 +1605,7 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Megabits input value</param>
 			/// <returns>The value in Bits</returns>
-			public static double ToBits(double value) => value * 1e+6;
+			public static double ToBits(double value) => value * 1.0e+6;
 			/// <summary>
 			/// Converts the supplied Megabits value to Kilobits
 			/// </summary>
@@ -491,17 +1613,59 @@ namespace PutridParrot.Units
 			/// <returns>The value in Kilobits</returns>
 			public static double ToKilobits(double value) => value * 1000.0;
 			/// <summary>
+			/// Converts the supplied Megabits value to Kibibits
+			/// </summary>
+			/// <param name="value">The Megabits input value</param>
+			/// <returns>The value in Kibibits</returns>
+			public static double ToKibibits(double value) => value / 0.001024;
+			/// <summary>
+			/// Converts the supplied Megabits value to Mebibits
+			/// </summary>
+			/// <param name="value">The Megabits input value</param>
+			/// <returns>The value in Mebibits</returns>
+			public static double ToMebibits(double value) => value / 1.048576;
+			/// <summary>
 			/// Converts the supplied Megabits value to Gigabits
 			/// </summary>
 			/// <param name="value">The Megabits input value</param>
 			/// <returns>The value in Gigabits</returns>
 			public static double ToGigabits(double value) => value / 1000.0;
 			/// <summary>
+			/// Converts the supplied Megabits value to Gibibits
+			/// </summary>
+			/// <param name="value">The Megabits input value</param>
+			/// <returns>The value in Gibibits</returns>
+			public static double ToGibibits(double value) => value / 1073.741824;
+			/// <summary>
 			/// Converts the supplied Megabits value to Terabits
 			/// </summary>
 			/// <param name="value">The Megabits input value</param>
 			/// <returns>The value in Terabits</returns>
-			public static double ToTerabits(double value) => value / 1e+6;
+			public static double ToTerabits(double value) => value / 1.0e+6;
+			/// <summary>
+			/// Converts the supplied Megabits value to Tebibits
+			/// </summary>
+			/// <param name="value">The Megabits input value</param>
+			/// <returns>The value in Tebibits</returns>
+			public static double ToTebibits(double value) => value / 1099511.627776;
+			/// <summary>
+			/// Converts the supplied Megabits value to Petabits
+			/// </summary>
+			/// <param name="value">The Megabits input value</param>
+			/// <returns>The value in Petabits</returns>
+			public static double ToPetabits(double value) => value / 1.0e+9;
+			/// <summary>
+			/// Converts the supplied Megabits value to Pebibits
+			/// </summary>
+			/// <param name="value">The Megabits input value</param>
+			/// <returns>The value in Pebibits</returns>
+			public static double ToPebibits(double value) => value / 1125899906.842624;
+			/// <summary>
+			/// Converts the supplied Megabits value to Bytes
+			/// </summary>
+			/// <param name="value">The Megabits input value</param>
+			/// <returns>The value in Bytes</returns>
+			public static double ToBytes(double value) => value * 125000.0;
 			/// <summary>
 			/// Converts the supplied Megabits value to Kilobytes
 			/// </summary>
@@ -509,11 +1673,23 @@ namespace PutridParrot.Units
 			/// <returns>The value in Kilobytes</returns>
 			public static double ToKilobytes(double value) => value * 125.0;
 			/// <summary>
+			/// Converts the supplied Megabits value to Kibibytes
+			/// </summary>
+			/// <param name="value">The Megabits input value</param>
+			/// <returns>The value in Kibibytes</returns>
+			public static double ToKibibytes(double value) => value / 0.008192;
+			/// <summary>
 			/// Converts the supplied Megabits value to Megabytes
 			/// </summary>
 			/// <param name="value">The Megabits input value</param>
 			/// <returns>The value in Megabytes</returns>
 			public static double ToMegabytes(double value) => value / 8.0;
+			/// <summary>
+			/// Converts the supplied Megabits value to Mebibytes
+			/// </summary>
+			/// <param name="value">The Megabits input value</param>
+			/// <returns>The value in Mebibytes</returns>
+			public static double ToMebibytes(double value) => value / 8.388608;
 			/// <summary>
 			/// Converts the supplied Megabits value to Gigabytes
 			/// </summary>
@@ -521,23 +1697,35 @@ namespace PutridParrot.Units
 			/// <returns>The value in Gigabytes</returns>
 			public static double ToGigabytes(double value) => value / 8000.0;
 			/// <summary>
+			/// Converts the supplied Megabits value to Gibibytes
+			/// </summary>
+			/// <param name="value">The Megabits input value</param>
+			/// <returns>The value in Gibibytes</returns>
+			public static double ToGibibytes(double value) => value / 8589.934592;
+			/// <summary>
 			/// Converts the supplied Megabits value to Terabytes
 			/// </summary>
 			/// <param name="value">The Megabits input value</param>
 			/// <returns>The value in Terabytes</returns>
-			public static double ToTerabytes(double value) => value / 8e+6;
+			public static double ToTerabytes(double value) => value / 8.0e+6;
 			/// <summary>
-			/// Converts the supplied Megabits value to Kibibits
+			/// Converts the supplied Megabits value to Tebibytes
 			/// </summary>
 			/// <param name="value">The Megabits input value</param>
-			/// <returns>The value in Kibibits</returns>
-			public static double ToKibibits(double value) => value * 976.563;
+			/// <returns>The value in Tebibytes</returns>
+			public static double ToTebibytes(double value) => value / 8796093.022208;
 			/// <summary>
-			/// Converts the supplied Megabits value to Mebibits
+			/// Converts the supplied Megabits value to Petabytes
 			/// </summary>
 			/// <param name="value">The Megabits input value</param>
-			/// <returns>The value in Mebibits</returns>
-			public static double ToMebibits(double value) => value / 1.04858;
+			/// <returns>The value in Petabytes</returns>
+			public static double ToPetabytes(double value) => value / 8.0e+9;
+			/// <summary>
+			/// Converts the supplied Megabits value to Pebibytes
+			/// </summary>
+			/// <param name="value">The Megabits input value</param>
+			/// <returns>The value in Pebibytes</returns>
+			public static double ToPebibytes(double value) => value / 9007199254.740992;
 		}
 		/// <summary>
 		/// Megabytes conversion functions
@@ -549,7 +1737,7 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Megabytes input value</param>
 			/// <returns>The value in Bits</returns>
-			public static double ToBits(double value) => value * 8e+6;
+			public static double ToBits(double value) => value * 8.0e+6;
 			/// <summary>
 			/// Converts the supplied Megabytes value to Kilobits
 			/// </summary>
@@ -557,11 +1745,23 @@ namespace PutridParrot.Units
 			/// <returns>The value in Kilobits</returns>
 			public static double ToKilobits(double value) => value * 8000.0;
 			/// <summary>
+			/// Converts the supplied Megabytes value to Kibibits
+			/// </summary>
+			/// <param name="value">The Megabytes input value</param>
+			/// <returns>The value in Kibibits</returns>
+			public static double ToKibibits(double value) => value * 7812.5;
+			/// <summary>
 			/// Converts the supplied Megabytes value to Megabits
 			/// </summary>
 			/// <param name="value">The Megabytes input value</param>
 			/// <returns>The value in Megabits</returns>
 			public static double ToMegabits(double value) => value * 8.0;
+			/// <summary>
+			/// Converts the supplied Megabytes value to Mebibits
+			/// </summary>
+			/// <param name="value">The Megabytes input value</param>
+			/// <returns>The value in Mebibits</returns>
+			public static double ToMebibits(double value) => value / 0.131072;
 			/// <summary>
 			/// Converts the supplied Megabytes value to Gigabits
 			/// </summary>
@@ -569,11 +1769,41 @@ namespace PutridParrot.Units
 			/// <returns>The value in Gigabits</returns>
 			public static double ToGigabits(double value) => value / 125.0;
 			/// <summary>
+			/// Converts the supplied Megabytes value to Gibibits
+			/// </summary>
+			/// <param name="value">The Megabytes input value</param>
+			/// <returns>The value in Gibibits</returns>
+			public static double ToGibibits(double value) => value / 134.217728;
+			/// <summary>
 			/// Converts the supplied Megabytes value to Terabits
 			/// </summary>
 			/// <param name="value">The Megabytes input value</param>
 			/// <returns>The value in Terabits</returns>
 			public static double ToTerabits(double value) => value / 125000.0;
+			/// <summary>
+			/// Converts the supplied Megabytes value to Tebibits
+			/// </summary>
+			/// <param name="value">The Megabytes input value</param>
+			/// <returns>The value in Tebibits</returns>
+			public static double ToTebibits(double value) => value / 137438.953472;
+			/// <summary>
+			/// Converts the supplied Megabytes value to Petabits
+			/// </summary>
+			/// <param name="value">The Megabytes input value</param>
+			/// <returns>The value in Petabits</returns>
+			public static double ToPetabits(double value) => value / 1.25e+8;
+			/// <summary>
+			/// Converts the supplied Megabytes value to Pebibits
+			/// </summary>
+			/// <param name="value">The Megabytes input value</param>
+			/// <returns>The value in Pebibits</returns>
+			public static double ToPebibits(double value) => value / 140737488.355328;
+			/// <summary>
+			/// Converts the supplied Megabytes value to Bytes
+			/// </summary>
+			/// <param name="value">The Megabytes input value</param>
+			/// <returns>The value in Bytes</returns>
+			public static double ToBytes(double value) => value * 1.0e+6;
 			/// <summary>
 			/// Converts the supplied Megabytes value to Kilobytes
 			/// </summary>
@@ -581,29 +1811,845 @@ namespace PutridParrot.Units
 			/// <returns>The value in Kilobytes</returns>
 			public static double ToKilobytes(double value) => value * 1000.0;
 			/// <summary>
+			/// Converts the supplied Megabytes value to Kibibytes
+			/// </summary>
+			/// <param name="value">The Megabytes input value</param>
+			/// <returns>The value in Kibibytes</returns>
+			public static double ToKibibytes(double value) => value / 0.001024;
+			/// <summary>
+			/// Converts the supplied Megabytes value to Mebibytes
+			/// </summary>
+			/// <param name="value">The Megabytes input value</param>
+			/// <returns>The value in Mebibytes</returns>
+			public static double ToMebibytes(double value) => value / 1.048576;
+			/// <summary>
 			/// Converts the supplied Megabytes value to Gigabytes
 			/// </summary>
 			/// <param name="value">The Megabytes input value</param>
 			/// <returns>The value in Gigabytes</returns>
 			public static double ToGigabytes(double value) => value / 1000.0;
 			/// <summary>
+			/// Converts the supplied Megabytes value to Gibibytes
+			/// </summary>
+			/// <param name="value">The Megabytes input value</param>
+			/// <returns>The value in Gibibytes</returns>
+			public static double ToGibibytes(double value) => value / 1073.741824;
+			/// <summary>
 			/// Converts the supplied Megabytes value to Terabytes
 			/// </summary>
 			/// <param name="value">The Megabytes input value</param>
 			/// <returns>The value in Terabytes</returns>
-			public static double ToTerabytes(double value) => value / 1e+6;
+			public static double ToTerabytes(double value) => value / 1.0e+6;
 			/// <summary>
-			/// Converts the supplied Megabytes value to Kibibits
+			/// Converts the supplied Megabytes value to Tebibytes
 			/// </summary>
 			/// <param name="value">The Megabytes input value</param>
+			/// <returns>The value in Tebibytes</returns>
+			public static double ToTebibytes(double value) => value / 1099511.627776;
+			/// <summary>
+			/// Converts the supplied Megabytes value to Petabytes
+			/// </summary>
+			/// <param name="value">The Megabytes input value</param>
+			/// <returns>The value in Petabytes</returns>
+			public static double ToPetabytes(double value) => value / 1.0e+9;
+			/// <summary>
+			/// Converts the supplied Megabytes value to Pebibytes
+			/// </summary>
+			/// <param name="value">The Megabytes input value</param>
+			/// <returns>The value in Pebibytes</returns>
+			public static double ToPebibytes(double value) => value / 1125899906.842624;
+		}
+		/// <summary>
+		/// Pebibits conversion functions
+		/// </summary>
+		public static class Pebibits
+		{
+			/// <summary>
+			/// Converts the supplied Pebibits value to Bits
+			/// </summary>
+			/// <param name="value">The Pebibits input value</param>
+			/// <returns>The value in Bits</returns>
+			public static double ToBits(double value) => value * 1125899906842624.0;
+			/// <summary>
+			/// Converts the supplied Pebibits value to Kilobits
+			/// </summary>
+			/// <param name="value">The Pebibits input value</param>
+			/// <returns>The value in Kilobits</returns>
+			public static double ToKilobits(double value) => value * 1125899906842.624;
+			/// <summary>
+			/// Converts the supplied Pebibits value to Kibibits
+			/// </summary>
+			/// <param name="value">The Pebibits input value</param>
 			/// <returns>The value in Kibibits</returns>
-			public static double ToKibibits(double value) => value * 7812.5;
+			public static double ToKibibits(double value) => value * 1099511627776.0;
 			/// <summary>
-			/// Converts the supplied Megabytes value to Mebibits
+			/// Converts the supplied Pebibits value to Megabits
 			/// </summary>
-			/// <param name="value">The Megabytes input value</param>
+			/// <param name="value">The Pebibits input value</param>
+			/// <returns>The value in Megabits</returns>
+			public static double ToMegabits(double value) => value * 1125899906.842624;
+			/// <summary>
+			/// Converts the supplied Pebibits value to Mebibits
+			/// </summary>
+			/// <param name="value">The Pebibits input value</param>
 			/// <returns>The value in Mebibits</returns>
-			public static double ToMebibits(double value) => value * 7.62939;
+			public static double ToMebibits(double value) => value * 1073741824.0;
+			/// <summary>
+			/// Converts the supplied Pebibits value to Gigabits
+			/// </summary>
+			/// <param name="value">The Pebibits input value</param>
+			/// <returns>The value in Gigabits</returns>
+			public static double ToGigabits(double value) => value * 1125899.906842624;
+			/// <summary>
+			/// Converts the supplied Pebibits value to Gibibits
+			/// </summary>
+			/// <param name="value">The Pebibits input value</param>
+			/// <returns>The value in Gibibits</returns>
+			public static double ToGibibits(double value) => value * 1048576.0;
+			/// <summary>
+			/// Converts the supplied Pebibits value to Terabits
+			/// </summary>
+			/// <param name="value">The Pebibits input value</param>
+			/// <returns>The value in Terabits</returns>
+			public static double ToTerabits(double value) => value * 1125.899906842624;
+			/// <summary>
+			/// Converts the supplied Pebibits value to Tebibits
+			/// </summary>
+			/// <param name="value">The Pebibits input value</param>
+			/// <returns>The value in Tebibits</returns>
+			public static double ToTebibits(double value) => value * 1024.0;
+			/// <summary>
+			/// Converts the supplied Pebibits value to Petabits
+			/// </summary>
+			/// <param name="value">The Pebibits input value</param>
+			/// <returns>The value in Petabits</returns>
+			public static double ToPetabits(double value) => value * 1.125899906842624;
+			/// <summary>
+			/// Converts the supplied Pebibits value to Bytes
+			/// </summary>
+			/// <param name="value">The Pebibits input value</param>
+			/// <returns>The value in Bytes</returns>
+			public static double ToBytes(double value) => value * 140737488355328.0;
+			/// <summary>
+			/// Converts the supplied Pebibits value to Kilobytes
+			/// </summary>
+			/// <param name="value">The Pebibits input value</param>
+			/// <returns>The value in Kilobytes</returns>
+			public static double ToKilobytes(double value) => value * 140737488355.328;
+			/// <summary>
+			/// Converts the supplied Pebibits value to Kibibytes
+			/// </summary>
+			/// <param name="value">The Pebibits input value</param>
+			/// <returns>The value in Kibibytes</returns>
+			public static double ToKibibytes(double value) => value * 137438953472.0;
+			/// <summary>
+			/// Converts the supplied Pebibits value to Megabytes
+			/// </summary>
+			/// <param name="value">The Pebibits input value</param>
+			/// <returns>The value in Megabytes</returns>
+			public static double ToMegabytes(double value) => value * 140737488.355328;
+			/// <summary>
+			/// Converts the supplied Pebibits value to Mebibytes
+			/// </summary>
+			/// <param name="value">The Pebibits input value</param>
+			/// <returns>The value in Mebibytes</returns>
+			public static double ToMebibytes(double value) => value * 134217728.0;
+			/// <summary>
+			/// Converts the supplied Pebibits value to Gigabytes
+			/// </summary>
+			/// <param name="value">The Pebibits input value</param>
+			/// <returns>The value in Gigabytes</returns>
+			public static double ToGigabytes(double value) => value * 140737.488355328;
+			/// <summary>
+			/// Converts the supplied Pebibits value to Gibibytes
+			/// </summary>
+			/// <param name="value">The Pebibits input value</param>
+			/// <returns>The value in Gibibytes</returns>
+			public static double ToGibibytes(double value) => value * 131072.0;
+			/// <summary>
+			/// Converts the supplied Pebibits value to Terabytes
+			/// </summary>
+			/// <param name="value">The Pebibits input value</param>
+			/// <returns>The value in Terabytes</returns>
+			public static double ToTerabytes(double value) => value * 140.737488355328;
+			/// <summary>
+			/// Converts the supplied Pebibits value to Tebibytes
+			/// </summary>
+			/// <param name="value">The Pebibits input value</param>
+			/// <returns>The value in Tebibytes</returns>
+			public static double ToTebibytes(double value) => value * 128.0;
+			/// <summary>
+			/// Converts the supplied Pebibits value to Petabytes
+			/// </summary>
+			/// <param name="value">The Pebibits input value</param>
+			/// <returns>The value in Petabytes</returns>
+			public static double ToPetabytes(double value) => value * 0.140737488355328;
+			/// <summary>
+			/// Converts the supplied Pebibits value to Pebibytes
+			/// </summary>
+			/// <param name="value">The Pebibits input value</param>
+			/// <returns>The value in Pebibytes</returns>
+			public static double ToPebibytes(double value) => value / 8.0;
+		}
+		/// <summary>
+		/// Pebibytes conversion functions
+		/// </summary>
+		public static class Pebibytes
+		{
+			/// <summary>
+			/// Converts the supplied Pebibytes value to Bits
+			/// </summary>
+			/// <param name="value">The Pebibytes input value</param>
+			/// <returns>The value in Bits</returns>
+			public static double ToBits(double value) => value * 9007199254740992.0;
+			/// <summary>
+			/// Converts the supplied Pebibytes value to Kilobits
+			/// </summary>
+			/// <param name="value">The Pebibytes input value</param>
+			/// <returns>The value in Kilobits</returns>
+			public static double ToKilobits(double value) => value * 9007199254740.992;
+			/// <summary>
+			/// Converts the supplied Pebibytes value to Kibibits
+			/// </summary>
+			/// <param name="value">The Pebibytes input value</param>
+			/// <returns>The value in Kibibits</returns>
+			public static double ToKibibits(double value) => value * 8796093022208.0;
+			/// <summary>
+			/// Converts the supplied Pebibytes value to Megabits
+			/// </summary>
+			/// <param name="value">The Pebibytes input value</param>
+			/// <returns>The value in Megabits</returns>
+			public static double ToMegabits(double value) => value * 9007199254.740992;
+			/// <summary>
+			/// Converts the supplied Pebibytes value to Mebibits
+			/// </summary>
+			/// <param name="value">The Pebibytes input value</param>
+			/// <returns>The value in Mebibits</returns>
+			public static double ToMebibits(double value) => value * 8589934592.0;
+			/// <summary>
+			/// Converts the supplied Pebibytes value to Gigabits
+			/// </summary>
+			/// <param name="value">The Pebibytes input value</param>
+			/// <returns>The value in Gigabits</returns>
+			public static double ToGigabits(double value) => value * 9007199.254740992;
+			/// <summary>
+			/// Converts the supplied Pebibytes value to Gibibits
+			/// </summary>
+			/// <param name="value">The Pebibytes input value</param>
+			/// <returns>The value in Gibibits</returns>
+			public static double ToGibibits(double value) => value * 8388608.0;
+			/// <summary>
+			/// Converts the supplied Pebibytes value to Terabits
+			/// </summary>
+			/// <param name="value">The Pebibytes input value</param>
+			/// <returns>The value in Terabits</returns>
+			public static double ToTerabits(double value) => value * 9007.199254740992;
+			/// <summary>
+			/// Converts the supplied Pebibytes value to Tebibits
+			/// </summary>
+			/// <param name="value">The Pebibytes input value</param>
+			/// <returns>The value in Tebibits</returns>
+			public static double ToTebibits(double value) => value * 8192.0;
+			/// <summary>
+			/// Converts the supplied Pebibytes value to Petabits
+			/// </summary>
+			/// <param name="value">The Pebibytes input value</param>
+			/// <returns>The value in Petabits</returns>
+			public static double ToPetabits(double value) => value * 9.007199254740992;
+			/// <summary>
+			/// Converts the supplied Pebibytes value to Pebibits
+			/// </summary>
+			/// <param name="value">The Pebibytes input value</param>
+			/// <returns>The value in Pebibits</returns>
+			public static double ToPebibits(double value) => value * 8.0;
+			/// <summary>
+			/// Converts the supplied Pebibytes value to Bytes
+			/// </summary>
+			/// <param name="value">The Pebibytes input value</param>
+			/// <returns>The value in Bytes</returns>
+			public static double ToBytes(double value) => value * 1125899906842624.0;
+			/// <summary>
+			/// Converts the supplied Pebibytes value to Kilobytes
+			/// </summary>
+			/// <param name="value">The Pebibytes input value</param>
+			/// <returns>The value in Kilobytes</returns>
+			public static double ToKilobytes(double value) => value * 1125899906842.624;
+			/// <summary>
+			/// Converts the supplied Pebibytes value to Kibibytes
+			/// </summary>
+			/// <param name="value">The Pebibytes input value</param>
+			/// <returns>The value in Kibibytes</returns>
+			public static double ToKibibytes(double value) => value * 1099511627776.0;
+			/// <summary>
+			/// Converts the supplied Pebibytes value to Megabytes
+			/// </summary>
+			/// <param name="value">The Pebibytes input value</param>
+			/// <returns>The value in Megabytes</returns>
+			public static double ToMegabytes(double value) => value * 1125899906.842624;
+			/// <summary>
+			/// Converts the supplied Pebibytes value to Mebibytes
+			/// </summary>
+			/// <param name="value">The Pebibytes input value</param>
+			/// <returns>The value in Mebibytes</returns>
+			public static double ToMebibytes(double value) => value * 1073741824.0;
+			/// <summary>
+			/// Converts the supplied Pebibytes value to Gigabytes
+			/// </summary>
+			/// <param name="value">The Pebibytes input value</param>
+			/// <returns>The value in Gigabytes</returns>
+			public static double ToGigabytes(double value) => value * 1125899.906842624;
+			/// <summary>
+			/// Converts the supplied Pebibytes value to Gibibytes
+			/// </summary>
+			/// <param name="value">The Pebibytes input value</param>
+			/// <returns>The value in Gibibytes</returns>
+			public static double ToGibibytes(double value) => value * 1048576.0;
+			/// <summary>
+			/// Converts the supplied Pebibytes value to Terabytes
+			/// </summary>
+			/// <param name="value">The Pebibytes input value</param>
+			/// <returns>The value in Terabytes</returns>
+			public static double ToTerabytes(double value) => value * 1125.899906842624;
+			/// <summary>
+			/// Converts the supplied Pebibytes value to Tebibytes
+			/// </summary>
+			/// <param name="value">The Pebibytes input value</param>
+			/// <returns>The value in Tebibytes</returns>
+			public static double ToTebibytes(double value) => value * 1024.0;
+			/// <summary>
+			/// Converts the supplied Pebibytes value to Petabytes
+			/// </summary>
+			/// <param name="value">The Pebibytes input value</param>
+			/// <returns>The value in Petabytes</returns>
+			public static double ToPetabytes(double value) => value * 1.125899906842624;
+		}
+		/// <summary>
+		/// Petabits conversion functions
+		/// </summary>
+		public static class Petabits
+		{
+			/// <summary>
+			/// Converts the supplied Petabits value to Bits
+			/// </summary>
+			/// <param name="value">The Petabits input value</param>
+			/// <returns>The value in Bits</returns>
+			public static double ToBits(double value) => value * 1.0e+15;
+			/// <summary>
+			/// Converts the supplied Petabits value to Kilobits
+			/// </summary>
+			/// <param name="value">The Petabits input value</param>
+			/// <returns>The value in Kilobits</returns>
+			public static double ToKilobits(double value) => value * 1.0e+12;
+			/// <summary>
+			/// Converts the supplied Petabits value to Kibibits
+			/// </summary>
+			/// <param name="value">The Petabits input value</param>
+			/// <returns>The value in Kibibits</returns>
+			public static double ToKibibits(double value) => value * 976562500000.0;
+			/// <summary>
+			/// Converts the supplied Petabits value to Megabits
+			/// </summary>
+			/// <param name="value">The Petabits input value</param>
+			/// <returns>The value in Megabits</returns>
+			public static double ToMegabits(double value) => value * 1.0e+9;
+			/// <summary>
+			/// Converts the supplied Petabits value to Mebibits
+			/// </summary>
+			/// <param name="value">The Petabits input value</param>
+			/// <returns>The value in Mebibits</returns>
+			public static double ToMebibits(double value) => value / 1.048576e-9;
+			/// <summary>
+			/// Converts the supplied Petabits value to Gigabits
+			/// </summary>
+			/// <param name="value">The Petabits input value</param>
+			/// <returns>The value in Gigabits</returns>
+			public static double ToGigabits(double value) => value * 1.0e+6;
+			/// <summary>
+			/// Converts the supplied Petabits value to Gibibits
+			/// </summary>
+			/// <param name="value">The Petabits input value</param>
+			/// <returns>The value in Gibibits</returns>
+			public static double ToGibibits(double value) => value / 0.000001073741824;
+			/// <summary>
+			/// Converts the supplied Petabits value to Terabits
+			/// </summary>
+			/// <param name="value">The Petabits input value</param>
+			/// <returns>The value in Terabits</returns>
+			public static double ToTerabits(double value) => value * 1000.0;
+			/// <summary>
+			/// Converts the supplied Petabits value to Tebibits
+			/// </summary>
+			/// <param name="value">The Petabits input value</param>
+			/// <returns>The value in Tebibits</returns>
+			public static double ToTebibits(double value) => value / 0.001099511627776;
+			/// <summary>
+			/// Converts the supplied Petabits value to Pebibits
+			/// </summary>
+			/// <param name="value">The Petabits input value</param>
+			/// <returns>The value in Pebibits</returns>
+			public static double ToPebibits(double value) => value / 1.125899906842624;
+			/// <summary>
+			/// Converts the supplied Petabits value to Bytes
+			/// </summary>
+			/// <param name="value">The Petabits input value</param>
+			/// <returns>The value in Bytes</returns>
+			public static double ToBytes(double value) => value * 1.25e+14;
+			/// <summary>
+			/// Converts the supplied Petabits value to Kilobytes
+			/// </summary>
+			/// <param name="value">The Petabits input value</param>
+			/// <returns>The value in Kilobytes</returns>
+			public static double ToKilobytes(double value) => value * 1.25e+11;
+			/// <summary>
+			/// Converts the supplied Petabits value to Kibibytes
+			/// </summary>
+			/// <param name="value">The Petabits input value</param>
+			/// <returns>The value in Kibibytes</returns>
+			public static double ToKibibytes(double value) => value * 122070312500.0;
+			/// <summary>
+			/// Converts the supplied Petabits value to Megabytes
+			/// </summary>
+			/// <param name="value">The Petabits input value</param>
+			/// <returns>The value in Megabytes</returns>
+			public static double ToMegabytes(double value) => value * 1.25e+8;
+			/// <summary>
+			/// Converts the supplied Petabits value to Mebibytes
+			/// </summary>
+			/// <param name="value">The Petabits input value</param>
+			/// <returns>The value in Mebibytes</returns>
+			public static double ToMebibytes(double value) => value / 8.388608e-9;
+			/// <summary>
+			/// Converts the supplied Petabits value to Gigabytes
+			/// </summary>
+			/// <param name="value">The Petabits input value</param>
+			/// <returns>The value in Gigabytes</returns>
+			public static double ToGigabytes(double value) => value * 125000.0;
+			/// <summary>
+			/// Converts the supplied Petabits value to Gibibytes
+			/// </summary>
+			/// <param name="value">The Petabits input value</param>
+			/// <returns>The value in Gibibytes</returns>
+			public static double ToGibibytes(double value) => value / 0.000008589934592;
+			/// <summary>
+			/// Converts the supplied Petabits value to Terabytes
+			/// </summary>
+			/// <param name="value">The Petabits input value</param>
+			/// <returns>The value in Terabytes</returns>
+			public static double ToTerabytes(double value) => value * 125.0;
+			/// <summary>
+			/// Converts the supplied Petabits value to Tebibytes
+			/// </summary>
+			/// <param name="value">The Petabits input value</param>
+			/// <returns>The value in Tebibytes</returns>
+			public static double ToTebibytes(double value) => value / 0.008796093022208;
+			/// <summary>
+			/// Converts the supplied Petabits value to Petabytes
+			/// </summary>
+			/// <param name="value">The Petabits input value</param>
+			/// <returns>The value in Petabytes</returns>
+			public static double ToPetabytes(double value) => value / 8.0;
+			/// <summary>
+			/// Converts the supplied Petabits value to Pebibytes
+			/// </summary>
+			/// <param name="value">The Petabits input value</param>
+			/// <returns>The value in Pebibytes</returns>
+			public static double ToPebibytes(double value) => value / 9.007199254740992;
+		}
+		/// <summary>
+		/// Petabytes conversion functions
+		/// </summary>
+		public static class Petabytes
+		{
+			/// <summary>
+			/// Converts the supplied Petabytes value to Bits
+			/// </summary>
+			/// <param name="value">The Petabytes input value</param>
+			/// <returns>The value in Bits</returns>
+			public static double ToBits(double value) => value * 8.0e+15;
+			/// <summary>
+			/// Converts the supplied Petabytes value to Kilobits
+			/// </summary>
+			/// <param name="value">The Petabytes input value</param>
+			/// <returns>The value in Kilobits</returns>
+			public static double ToKilobits(double value) => value * 8.0e+12;
+			/// <summary>
+			/// Converts the supplied Petabytes value to Kibibits
+			/// </summary>
+			/// <param name="value">The Petabytes input value</param>
+			/// <returns>The value in Kibibits</returns>
+			public static double ToKibibits(double value) => value * 7812500000000.0;
+			/// <summary>
+			/// Converts the supplied Petabytes value to Megabits
+			/// </summary>
+			/// <param name="value">The Petabytes input value</param>
+			/// <returns>The value in Megabits</returns>
+			public static double ToMegabits(double value) => value * 8.0e+9;
+			/// <summary>
+			/// Converts the supplied Petabytes value to Mebibits
+			/// </summary>
+			/// <param name="value">The Petabytes input value</param>
+			/// <returns>The value in Mebibits</returns>
+			public static double ToMebibits(double value) => value / 1.31072e-10;
+			/// <summary>
+			/// Converts the supplied Petabytes value to Gigabits
+			/// </summary>
+			/// <param name="value">The Petabytes input value</param>
+			/// <returns>The value in Gigabits</returns>
+			public static double ToGigabits(double value) => value * 8.0e+6;
+			/// <summary>
+			/// Converts the supplied Petabytes value to Gibibits
+			/// </summary>
+			/// <param name="value">The Petabytes input value</param>
+			/// <returns>The value in Gibibits</returns>
+			public static double ToGibibits(double value) => value / 1.34217728e-7;
+			/// <summary>
+			/// Converts the supplied Petabytes value to Terabits
+			/// </summary>
+			/// <param name="value">The Petabytes input value</param>
+			/// <returns>The value in Terabits</returns>
+			public static double ToTerabits(double value) => value * 8000.0;
+			/// <summary>
+			/// Converts the supplied Petabytes value to Tebibits
+			/// </summary>
+			/// <param name="value">The Petabytes input value</param>
+			/// <returns>The value in Tebibits</returns>
+			public static double ToTebibits(double value) => value / 0.000137438953472;
+			/// <summary>
+			/// Converts the supplied Petabytes value to Petabits
+			/// </summary>
+			/// <param name="value">The Petabytes input value</param>
+			/// <returns>The value in Petabits</returns>
+			public static double ToPetabits(double value) => value * 8.0;
+			/// <summary>
+			/// Converts the supplied Petabytes value to Pebibits
+			/// </summary>
+			/// <param name="value">The Petabytes input value</param>
+			/// <returns>The value in Pebibits</returns>
+			public static double ToPebibits(double value) => value / 0.140737488355328;
+			/// <summary>
+			/// Converts the supplied Petabytes value to Bytes
+			/// </summary>
+			/// <param name="value">The Petabytes input value</param>
+			/// <returns>The value in Bytes</returns>
+			public static double ToBytes(double value) => value * 1.0e+15;
+			/// <summary>
+			/// Converts the supplied Petabytes value to Kilobytes
+			/// </summary>
+			/// <param name="value">The Petabytes input value</param>
+			/// <returns>The value in Kilobytes</returns>
+			public static double ToKilobytes(double value) => value * 1.0e+12;
+			/// <summary>
+			/// Converts the supplied Petabytes value to Kibibytes
+			/// </summary>
+			/// <param name="value">The Petabytes input value</param>
+			/// <returns>The value in Kibibytes</returns>
+			public static double ToKibibytes(double value) => value * 976562500000.0;
+			/// <summary>
+			/// Converts the supplied Petabytes value to Megabytes
+			/// </summary>
+			/// <param name="value">The Petabytes input value</param>
+			/// <returns>The value in Megabytes</returns>
+			public static double ToMegabytes(double value) => value * 1.0e+9;
+			/// <summary>
+			/// Converts the supplied Petabytes value to Mebibytes
+			/// </summary>
+			/// <param name="value">The Petabytes input value</param>
+			/// <returns>The value in Mebibytes</returns>
+			public static double ToMebibytes(double value) => value / 1.048576e-9;
+			/// <summary>
+			/// Converts the supplied Petabytes value to Gigabytes
+			/// </summary>
+			/// <param name="value">The Petabytes input value</param>
+			/// <returns>The value in Gigabytes</returns>
+			public static double ToGigabytes(double value) => value * 1.0e+6;
+			/// <summary>
+			/// Converts the supplied Petabytes value to Gibibytes
+			/// </summary>
+			/// <param name="value">The Petabytes input value</param>
+			/// <returns>The value in Gibibytes</returns>
+			public static double ToGibibytes(double value) => value / 0.000001073741824;
+			/// <summary>
+			/// Converts the supplied Petabytes value to Terabytes
+			/// </summary>
+			/// <param name="value">The Petabytes input value</param>
+			/// <returns>The value in Terabytes</returns>
+			public static double ToTerabytes(double value) => value * 1000.0;
+			/// <summary>
+			/// Converts the supplied Petabytes value to Tebibytes
+			/// </summary>
+			/// <param name="value">The Petabytes input value</param>
+			/// <returns>The value in Tebibytes</returns>
+			public static double ToTebibytes(double value) => value / 0.001099511627776;
+			/// <summary>
+			/// Converts the supplied Petabytes value to Pebibytes
+			/// </summary>
+			/// <param name="value">The Petabytes input value</param>
+			/// <returns>The value in Pebibytes</returns>
+			public static double ToPebibytes(double value) => value / 1.125899906842624;
+		}
+		/// <summary>
+		/// Tebibits conversion functions
+		/// </summary>
+		public static class Tebibits
+		{
+			/// <summary>
+			/// Converts the supplied Tebibits value to Bits
+			/// </summary>
+			/// <param name="value">The Tebibits input value</param>
+			/// <returns>The value in Bits</returns>
+			public static double ToBits(double value) => value * 1099511627776.0;
+			/// <summary>
+			/// Converts the supplied Tebibits value to Kilobits
+			/// </summary>
+			/// <param name="value">The Tebibits input value</param>
+			/// <returns>The value in Kilobits</returns>
+			public static double ToKilobits(double value) => value * 1099511627.776;
+			/// <summary>
+			/// Converts the supplied Tebibits value to Kibibits
+			/// </summary>
+			/// <param name="value">The Tebibits input value</param>
+			/// <returns>The value in Kibibits</returns>
+			public static double ToKibibits(double value) => value * 1073741824.0;
+			/// <summary>
+			/// Converts the supplied Tebibits value to Megabits
+			/// </summary>
+			/// <param name="value">The Tebibits input value</param>
+			/// <returns>The value in Megabits</returns>
+			public static double ToMegabits(double value) => value * 1099511.627776;
+			/// <summary>
+			/// Converts the supplied Tebibits value to Mebibits
+			/// </summary>
+			/// <param name="value">The Tebibits input value</param>
+			/// <returns>The value in Mebibits</returns>
+			public static double ToMebibits(double value) => value * 1048576.0;
+			/// <summary>
+			/// Converts the supplied Tebibits value to Gigabits
+			/// </summary>
+			/// <param name="value">The Tebibits input value</param>
+			/// <returns>The value in Gigabits</returns>
+			public static double ToGigabits(double value) => value * 1099.511627776;
+			/// <summary>
+			/// Converts the supplied Tebibits value to Gibibits
+			/// </summary>
+			/// <param name="value">The Tebibits input value</param>
+			/// <returns>The value in Gibibits</returns>
+			public static double ToGibibits(double value) => value * 1024.0;
+			/// <summary>
+			/// Converts the supplied Tebibits value to Terabits
+			/// </summary>
+			/// <param name="value">The Tebibits input value</param>
+			/// <returns>The value in Terabits</returns>
+			public static double ToTerabits(double value) => value * 1.099511627776;
+			/// <summary>
+			/// Converts the supplied Tebibits value to Petabits
+			/// </summary>
+			/// <param name="value">The Tebibits input value</param>
+			/// <returns>The value in Petabits</returns>
+			public static double ToPetabits(double value) => value * 0.001099511627776;
+			/// <summary>
+			/// Converts the supplied Tebibits value to Pebibits
+			/// </summary>
+			/// <param name="value">The Tebibits input value</param>
+			/// <returns>The value in Pebibits</returns>
+			public static double ToPebibits(double value) => value / 1024.0;
+			/// <summary>
+			/// Converts the supplied Tebibits value to Bytes
+			/// </summary>
+			/// <param name="value">The Tebibits input value</param>
+			/// <returns>The value in Bytes</returns>
+			public static double ToBytes(double value) => value * 137438953472.0;
+			/// <summary>
+			/// Converts the supplied Tebibits value to Kilobytes
+			/// </summary>
+			/// <param name="value">The Tebibits input value</param>
+			/// <returns>The value in Kilobytes</returns>
+			public static double ToKilobytes(double value) => value * 137438953.472;
+			/// <summary>
+			/// Converts the supplied Tebibits value to Kibibytes
+			/// </summary>
+			/// <param name="value">The Tebibits input value</param>
+			/// <returns>The value in Kibibytes</returns>
+			public static double ToKibibytes(double value) => value * 134217728.0;
+			/// <summary>
+			/// Converts the supplied Tebibits value to Megabytes
+			/// </summary>
+			/// <param name="value">The Tebibits input value</param>
+			/// <returns>The value in Megabytes</returns>
+			public static double ToMegabytes(double value) => value * 137438.953472;
+			/// <summary>
+			/// Converts the supplied Tebibits value to Mebibytes
+			/// </summary>
+			/// <param name="value">The Tebibits input value</param>
+			/// <returns>The value in Mebibytes</returns>
+			public static double ToMebibytes(double value) => value * 131072.0;
+			/// <summary>
+			/// Converts the supplied Tebibits value to Gigabytes
+			/// </summary>
+			/// <param name="value">The Tebibits input value</param>
+			/// <returns>The value in Gigabytes</returns>
+			public static double ToGigabytes(double value) => value * 137.438953472;
+			/// <summary>
+			/// Converts the supplied Tebibits value to Gibibytes
+			/// </summary>
+			/// <param name="value">The Tebibits input value</param>
+			/// <returns>The value in Gibibytes</returns>
+			public static double ToGibibytes(double value) => value * 128.0;
+			/// <summary>
+			/// Converts the supplied Tebibits value to Terabytes
+			/// </summary>
+			/// <param name="value">The Tebibits input value</param>
+			/// <returns>The value in Terabytes</returns>
+			public static double ToTerabytes(double value) => value * 0.137438953472;
+			/// <summary>
+			/// Converts the supplied Tebibits value to Tebibytes
+			/// </summary>
+			/// <param name="value">The Tebibits input value</param>
+			/// <returns>The value in Tebibytes</returns>
+			public static double ToTebibytes(double value) => value / 8.0;
+			/// <summary>
+			/// Converts the supplied Tebibits value to Petabytes
+			/// </summary>
+			/// <param name="value">The Tebibits input value</param>
+			/// <returns>The value in Petabytes</returns>
+			public static double ToPetabytes(double value) => value * 0.000137438953472;
+			/// <summary>
+			/// Converts the supplied Tebibits value to Pebibytes
+			/// </summary>
+			/// <param name="value">The Tebibits input value</param>
+			/// <returns>The value in Pebibytes</returns>
+			public static double ToPebibytes(double value) => value / 8192.0;
+		}
+		/// <summary>
+		/// Tebibytes conversion functions
+		/// </summary>
+		public static class Tebibytes
+		{
+			/// <summary>
+			/// Converts the supplied Tebibytes value to Bits
+			/// </summary>
+			/// <param name="value">The Tebibytes input value</param>
+			/// <returns>The value in Bits</returns>
+			public static double ToBits(double value) => value * 8796093022208.0;
+			/// <summary>
+			/// Converts the supplied Tebibytes value to Kilobits
+			/// </summary>
+			/// <param name="value">The Tebibytes input value</param>
+			/// <returns>The value in Kilobits</returns>
+			public static double ToKilobits(double value) => value * 8796093022.208;
+			/// <summary>
+			/// Converts the supplied Tebibytes value to Kibibits
+			/// </summary>
+			/// <param name="value">The Tebibytes input value</param>
+			/// <returns>The value in Kibibits</returns>
+			public static double ToKibibits(double value) => value * 8589934592.0;
+			/// <summary>
+			/// Converts the supplied Tebibytes value to Megabits
+			/// </summary>
+			/// <param name="value">The Tebibytes input value</param>
+			/// <returns>The value in Megabits</returns>
+			public static double ToMegabits(double value) => value * 8796093.022208;
+			/// <summary>
+			/// Converts the supplied Tebibytes value to Mebibits
+			/// </summary>
+			/// <param name="value">The Tebibytes input value</param>
+			/// <returns>The value in Mebibits</returns>
+			public static double ToMebibits(double value) => value * 8388608.0;
+			/// <summary>
+			/// Converts the supplied Tebibytes value to Gigabits
+			/// </summary>
+			/// <param name="value">The Tebibytes input value</param>
+			/// <returns>The value in Gigabits</returns>
+			public static double ToGigabits(double value) => value * 8796.093022208;
+			/// <summary>
+			/// Converts the supplied Tebibytes value to Gibibits
+			/// </summary>
+			/// <param name="value">The Tebibytes input value</param>
+			/// <returns>The value in Gibibits</returns>
+			public static double ToGibibits(double value) => value * 8192.0;
+			/// <summary>
+			/// Converts the supplied Tebibytes value to Terabits
+			/// </summary>
+			/// <param name="value">The Tebibytes input value</param>
+			/// <returns>The value in Terabits</returns>
+			public static double ToTerabits(double value) => value * 8.796093022208;
+			/// <summary>
+			/// Converts the supplied Tebibytes value to Tebibits
+			/// </summary>
+			/// <param name="value">The Tebibytes input value</param>
+			/// <returns>The value in Tebibits</returns>
+			public static double ToTebibits(double value) => value * 8.0;
+			/// <summary>
+			/// Converts the supplied Tebibytes value to Petabits
+			/// </summary>
+			/// <param name="value">The Tebibytes input value</param>
+			/// <returns>The value in Petabits</returns>
+			public static double ToPetabits(double value) => value * 0.008796093022208;
+			/// <summary>
+			/// Converts the supplied Tebibytes value to Pebibits
+			/// </summary>
+			/// <param name="value">The Tebibytes input value</param>
+			/// <returns>The value in Pebibits</returns>
+			public static double ToPebibits(double value) => value / 128.0;
+			/// <summary>
+			/// Converts the supplied Tebibytes value to Bytes
+			/// </summary>
+			/// <param name="value">The Tebibytes input value</param>
+			/// <returns>The value in Bytes</returns>
+			public static double ToBytes(double value) => value * 1099511627776.0;
+			/// <summary>
+			/// Converts the supplied Tebibytes value to Kilobytes
+			/// </summary>
+			/// <param name="value">The Tebibytes input value</param>
+			/// <returns>The value in Kilobytes</returns>
+			public static double ToKilobytes(double value) => value * 1099511627.776;
+			/// <summary>
+			/// Converts the supplied Tebibytes value to Kibibytes
+			/// </summary>
+			/// <param name="value">The Tebibytes input value</param>
+			/// <returns>The value in Kibibytes</returns>
+			public static double ToKibibytes(double value) => value * 1073741824.0;
+			/// <summary>
+			/// Converts the supplied Tebibytes value to Megabytes
+			/// </summary>
+			/// <param name="value">The Tebibytes input value</param>
+			/// <returns>The value in Megabytes</returns>
+			public static double ToMegabytes(double value) => value * 1099511.627776;
+			/// <summary>
+			/// Converts the supplied Tebibytes value to Mebibytes
+			/// </summary>
+			/// <param name="value">The Tebibytes input value</param>
+			/// <returns>The value in Mebibytes</returns>
+			public static double ToMebibytes(double value) => value * 1048576.0;
+			/// <summary>
+			/// Converts the supplied Tebibytes value to Gigabytes
+			/// </summary>
+			/// <param name="value">The Tebibytes input value</param>
+			/// <returns>The value in Gigabytes</returns>
+			public static double ToGigabytes(double value) => value * 1099.511627776;
+			/// <summary>
+			/// Converts the supplied Tebibytes value to Gibibytes
+			/// </summary>
+			/// <param name="value">The Tebibytes input value</param>
+			/// <returns>The value in Gibibytes</returns>
+			public static double ToGibibytes(double value) => value * 1024.0;
+			/// <summary>
+			/// Converts the supplied Tebibytes value to Terabytes
+			/// </summary>
+			/// <param name="value">The Tebibytes input value</param>
+			/// <returns>The value in Terabytes</returns>
+			public static double ToTerabytes(double value) => value * 1.099511627776;
+			/// <summary>
+			/// Converts the supplied Tebibytes value to Petabytes
+			/// </summary>
+			/// <param name="value">The Tebibytes input value</param>
+			/// <returns>The value in Petabytes</returns>
+			public static double ToPetabytes(double value) => value * 0.001099511627776;
+			/// <summary>
+			/// Converts the supplied Tebibytes value to Pebibytes
+			/// </summary>
+			/// <param name="value">The Tebibytes input value</param>
+			/// <returns>The value in Pebibytes</returns>
+			public static double ToPebibytes(double value) => value / 1024.0;
 		}
 		/// <summary>
 		/// Terabits conversion functions
@@ -615,49 +2661,13 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Terabits input value</param>
 			/// <returns>The value in Bits</returns>
-			public static double ToBits(double value) => value * 1e+12;
+			public static double ToBits(double value) => value * 1.0e+12;
 			/// <summary>
 			/// Converts the supplied Terabits value to Kilobits
 			/// </summary>
 			/// <param name="value">The Terabits input value</param>
 			/// <returns>The value in Kilobits</returns>
-			public static double ToKilobits(double value) => value * 1e+9;
-			/// <summary>
-			/// Converts the supplied Terabits value to Megabits
-			/// </summary>
-			/// <param name="value">The Terabits input value</param>
-			/// <returns>The value in Megabits</returns>
-			public static double ToMegabits(double value) => value * 1e+6;
-			/// <summary>
-			/// Converts the supplied Terabits value to Gigabits
-			/// </summary>
-			/// <param name="value">The Terabits input value</param>
-			/// <returns>The value in Gigabits</returns>
-			public static double ToGigabits(double value) => value * 1000.0;
-			/// <summary>
-			/// Converts the supplied Terabits value to Kilobytes
-			/// </summary>
-			/// <param name="value">The Terabits input value</param>
-			/// <returns>The value in Kilobytes</returns>
-			public static double ToKilobytes(double value) => value * 1.25e+8;
-			/// <summary>
-			/// Converts the supplied Terabits value to Megabytes
-			/// </summary>
-			/// <param name="value">The Terabits input value</param>
-			/// <returns>The value in Megabytes</returns>
-			public static double ToMegabytes(double value) => value * 125000.0;
-			/// <summary>
-			/// Converts the supplied Terabits value to Gigabytes
-			/// </summary>
-			/// <param name="value">The Terabits input value</param>
-			/// <returns>The value in Gigabytes</returns>
-			public static double ToGigabytes(double value) => value * 125.0;
-			/// <summary>
-			/// Converts the supplied Terabits value to Terabytes
-			/// </summary>
-			/// <param name="value">The Terabits input value</param>
-			/// <returns>The value in Terabytes</returns>
-			public static double ToTerabytes(double value) => value / 8.0;
+			public static double ToKilobits(double value) => value * 1.0e+9;
 			/// <summary>
 			/// Converts the supplied Terabits value to Kibibits
 			/// </summary>
@@ -665,11 +2675,113 @@ namespace PutridParrot.Units
 			/// <returns>The value in Kibibits</returns>
 			public static double ToKibibits(double value) => value * 976562500.0;
 			/// <summary>
+			/// Converts the supplied Terabits value to Megabits
+			/// </summary>
+			/// <param name="value">The Terabits input value</param>
+			/// <returns>The value in Megabits</returns>
+			public static double ToMegabits(double value) => value * 1.0e+6;
+			/// <summary>
 			/// Converts the supplied Terabits value to Mebibits
 			/// </summary>
 			/// <param name="value">The Terabits input value</param>
 			/// <returns>The value in Mebibits</returns>
-			public static double ToMebibits(double value) => value * 953674.0;
+			public static double ToMebibits(double value) => value / 0.000001048576;
+			/// <summary>
+			/// Converts the supplied Terabits value to Gigabits
+			/// </summary>
+			/// <param name="value">The Terabits input value</param>
+			/// <returns>The value in Gigabits</returns>
+			public static double ToGigabits(double value) => value * 1000.0;
+			/// <summary>
+			/// Converts the supplied Terabits value to Gibibits
+			/// </summary>
+			/// <param name="value">The Terabits input value</param>
+			/// <returns>The value in Gibibits</returns>
+			public static double ToGibibits(double value) => value / 0.001073741824;
+			/// <summary>
+			/// Converts the supplied Terabits value to Tebibits
+			/// </summary>
+			/// <param name="value">The Terabits input value</param>
+			/// <returns>The value in Tebibits</returns>
+			public static double ToTebibits(double value) => value / 1.099511627776;
+			/// <summary>
+			/// Converts the supplied Terabits value to Petabits
+			/// </summary>
+			/// <param name="value">The Terabits input value</param>
+			/// <returns>The value in Petabits</returns>
+			public static double ToPetabits(double value) => value / 1000.0;
+			/// <summary>
+			/// Converts the supplied Terabits value to Pebibits
+			/// </summary>
+			/// <param name="value">The Terabits input value</param>
+			/// <returns>The value in Pebibits</returns>
+			public static double ToPebibits(double value) => value / 1125.899906842624;
+			/// <summary>
+			/// Converts the supplied Terabits value to Bytes
+			/// </summary>
+			/// <param name="value">The Terabits input value</param>
+			/// <returns>The value in Bytes</returns>
+			public static double ToBytes(double value) => value * 1.25e+11;
+			/// <summary>
+			/// Converts the supplied Terabits value to Kilobytes
+			/// </summary>
+			/// <param name="value">The Terabits input value</param>
+			/// <returns>The value in Kilobytes</returns>
+			public static double ToKilobytes(double value) => value * 1.25e+8;
+			/// <summary>
+			/// Converts the supplied Terabits value to Kibibytes
+			/// </summary>
+			/// <param name="value">The Terabits input value</param>
+			/// <returns>The value in Kibibytes</returns>
+			public static double ToKibibytes(double value) => value / 8.192e-9;
+			/// <summary>
+			/// Converts the supplied Terabits value to Megabytes
+			/// </summary>
+			/// <param name="value">The Terabits input value</param>
+			/// <returns>The value in Megabytes</returns>
+			public static double ToMegabytes(double value) => value * 125000.0;
+			/// <summary>
+			/// Converts the supplied Terabits value to Mebibytes
+			/// </summary>
+			/// <param name="value">The Terabits input value</param>
+			/// <returns>The value in Mebibytes</returns>
+			public static double ToMebibytes(double value) => value / 0.000008388608;
+			/// <summary>
+			/// Converts the supplied Terabits value to Gigabytes
+			/// </summary>
+			/// <param name="value">The Terabits input value</param>
+			/// <returns>The value in Gigabytes</returns>
+			public static double ToGigabytes(double value) => value * 125.0;
+			/// <summary>
+			/// Converts the supplied Terabits value to Gibibytes
+			/// </summary>
+			/// <param name="value">The Terabits input value</param>
+			/// <returns>The value in Gibibytes</returns>
+			public static double ToGibibytes(double value) => value / 0.008589934592;
+			/// <summary>
+			/// Converts the supplied Terabits value to Terabytes
+			/// </summary>
+			/// <param name="value">The Terabits input value</param>
+			/// <returns>The value in Terabytes</returns>
+			public static double ToTerabytes(double value) => value / 8.0;
+			/// <summary>
+			/// Converts the supplied Terabits value to Tebibytes
+			/// </summary>
+			/// <param name="value">The Terabits input value</param>
+			/// <returns>The value in Tebibytes</returns>
+			public static double ToTebibytes(double value) => value / 8.796093022208;
+			/// <summary>
+			/// Converts the supplied Terabits value to Petabytes
+			/// </summary>
+			/// <param name="value">The Terabits input value</param>
+			/// <returns>The value in Petabytes</returns>
+			public static double ToPetabytes(double value) => value / 8000.0;
+			/// <summary>
+			/// Converts the supplied Terabits value to Pebibytes
+			/// </summary>
+			/// <param name="value">The Terabits input value</param>
+			/// <returns>The value in Pebibytes</returns>
+			public static double ToPebibytes(double value) => value / 9007.199254740992;
 		}
 		/// <summary>
 		/// Terabytes conversion functions
@@ -681,49 +2793,13 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Terabytes input value</param>
 			/// <returns>The value in Bits</returns>
-			public static double ToBits(double value) => value * 8e+12;
+			public static double ToBits(double value) => value * 8.0e+12;
 			/// <summary>
 			/// Converts the supplied Terabytes value to Kilobits
 			/// </summary>
 			/// <param name="value">The Terabytes input value</param>
 			/// <returns>The value in Kilobits</returns>
-			public static double ToKilobits(double value) => value * 8e+9;
-			/// <summary>
-			/// Converts the supplied Terabytes value to Megabits
-			/// </summary>
-			/// <param name="value">The Terabytes input value</param>
-			/// <returns>The value in Megabits</returns>
-			public static double ToMegabits(double value) => value * 8e+6;
-			/// <summary>
-			/// Converts the supplied Terabytes value to Gigabits
-			/// </summary>
-			/// <param name="value">The Terabytes input value</param>
-			/// <returns>The value in Gigabits</returns>
-			public static double ToGigabits(double value) => value * 8000.0;
-			/// <summary>
-			/// Converts the supplied Terabytes value to Terabits
-			/// </summary>
-			/// <param name="value">The Terabytes input value</param>
-			/// <returns>The value in Terabits</returns>
-			public static double ToTerabits(double value) => value * 8.0;
-			/// <summary>
-			/// Converts the supplied Terabytes value to Kilobytes
-			/// </summary>
-			/// <param name="value">The Terabytes input value</param>
-			/// <returns>The value in Kilobytes</returns>
-			public static double ToKilobytes(double value) => value * 1e+9;
-			/// <summary>
-			/// Converts the supplied Terabytes value to Megabytes
-			/// </summary>
-			/// <param name="value">The Terabytes input value</param>
-			/// <returns>The value in Megabytes</returns>
-			public static double ToMegabytes(double value) => value * 1e+6;
-			/// <summary>
-			/// Converts the supplied Terabytes value to Gigabytes
-			/// </summary>
-			/// <param name="value">The Terabytes input value</param>
-			/// <returns>The value in Gigabytes</returns>
-			public static double ToGigabytes(double value) => value * 1000.0;
+			public static double ToKilobits(double value) => value * 8.0e+9;
 			/// <summary>
 			/// Converts the supplied Terabytes value to Kibibits
 			/// </summary>
@@ -731,11 +2807,113 @@ namespace PutridParrot.Units
 			/// <returns>The value in Kibibits</returns>
 			public static double ToKibibits(double value) => value * 7812500000.0;
 			/// <summary>
+			/// Converts the supplied Terabytes value to Megabits
+			/// </summary>
+			/// <param name="value">The Terabytes input value</param>
+			/// <returns>The value in Megabits</returns>
+			public static double ToMegabits(double value) => value * 8.0e+6;
+			/// <summary>
 			/// Converts the supplied Terabytes value to Mebibits
 			/// </summary>
 			/// <param name="value">The Terabytes input value</param>
 			/// <returns>The value in Mebibits</returns>
 			public static double ToMebibits(double value) => value / 0.000000131072;
+			/// <summary>
+			/// Converts the supplied Terabytes value to Gigabits
+			/// </summary>
+			/// <param name="value">The Terabytes input value</param>
+			/// <returns>The value in Gigabits</returns>
+			public static double ToGigabits(double value) => value * 8000.0;
+			/// <summary>
+			/// Converts the supplied Terabytes value to Gibibits
+			/// </summary>
+			/// <param name="value">The Terabytes input value</param>
+			/// <returns>The value in Gibibits</returns>
+			public static double ToGibibits(double value) => value / 0.000134217728;
+			/// <summary>
+			/// Converts the supplied Terabytes value to Terabits
+			/// </summary>
+			/// <param name="value">The Terabytes input value</param>
+			/// <returns>The value in Terabits</returns>
+			public static double ToTerabits(double value) => value * 8.0;
+			/// <summary>
+			/// Converts the supplied Terabytes value to Tebibits
+			/// </summary>
+			/// <param name="value">The Terabytes input value</param>
+			/// <returns>The value in Tebibits</returns>
+			public static double ToTebibits(double value) => value / 0.137438953472;
+			/// <summary>
+			/// Converts the supplied Terabytes value to Petabits
+			/// </summary>
+			/// <param name="value">The Terabytes input value</param>
+			/// <returns>The value in Petabits</returns>
+			public static double ToPetabits(double value) => value / 125.0;
+			/// <summary>
+			/// Converts the supplied Terabytes value to Pebibits
+			/// </summary>
+			/// <param name="value">The Terabytes input value</param>
+			/// <returns>The value in Pebibits</returns>
+			public static double ToPebibits(double value) => value / 140.737488355328;
+			/// <summary>
+			/// Converts the supplied Terabytes value to Bytes
+			/// </summary>
+			/// <param name="value">The Terabytes input value</param>
+			/// <returns>The value in Bytes</returns>
+			public static double ToBytes(double value) => value * 1.0e+12;
+			/// <summary>
+			/// Converts the supplied Terabytes value to Kilobytes
+			/// </summary>
+			/// <param name="value">The Terabytes input value</param>
+			/// <returns>The value in Kilobytes</returns>
+			public static double ToKilobytes(double value) => value * 1.0e+9;
+			/// <summary>
+			/// Converts the supplied Terabytes value to Kibibytes
+			/// </summary>
+			/// <param name="value">The Terabytes input value</param>
+			/// <returns>The value in Kibibytes</returns>
+			public static double ToKibibytes(double value) => value * 976562500.0;
+			/// <summary>
+			/// Converts the supplied Terabytes value to Megabytes
+			/// </summary>
+			/// <param name="value">The Terabytes input value</param>
+			/// <returns>The value in Megabytes</returns>
+			public static double ToMegabytes(double value) => value * 1.0e+6;
+			/// <summary>
+			/// Converts the supplied Terabytes value to Mebibytes
+			/// </summary>
+			/// <param name="value">The Terabytes input value</param>
+			/// <returns>The value in Mebibytes</returns>
+			public static double ToMebibytes(double value) => value / 0.000001048576;
+			/// <summary>
+			/// Converts the supplied Terabytes value to Gigabytes
+			/// </summary>
+			/// <param name="value">The Terabytes input value</param>
+			/// <returns>The value in Gigabytes</returns>
+			public static double ToGigabytes(double value) => value * 1000.0;
+			/// <summary>
+			/// Converts the supplied Terabytes value to Gibibytes
+			/// </summary>
+			/// <param name="value">The Terabytes input value</param>
+			/// <returns>The value in Gibibytes</returns>
+			public static double ToGibibytes(double value) => value / 0.001073741824;
+			/// <summary>
+			/// Converts the supplied Terabytes value to Tebibytes
+			/// </summary>
+			/// <param name="value">The Terabytes input value</param>
+			/// <returns>The value in Tebibytes</returns>
+			public static double ToTebibytes(double value) => value / 1.099511627776;
+			/// <summary>
+			/// Converts the supplied Terabytes value to Petabytes
+			/// </summary>
+			/// <param name="value">The Terabytes input value</param>
+			/// <returns>The value in Petabytes</returns>
+			public static double ToPetabytes(double value) => value / 1000.0;
+			/// <summary>
+			/// Converts the supplied Terabytes value to Pebibytes
+			/// </summary>
+			/// <param name="value">The Terabytes input value</param>
+			/// <returns>The value in Pebibytes</returns>
+			public static double ToPebibytes(double value) => value / 1125.899906842624;
 		}
 	}
 }

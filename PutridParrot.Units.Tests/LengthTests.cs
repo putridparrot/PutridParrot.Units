@@ -172,6 +172,46 @@ namespace PutridParrot.Units.Tests
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
+		[Property]
+		public void FromCentimetresToMicrometresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Centimetres.ToMicrometres(value);
+				var convertBack = Length.Micrometres.ToCentimetres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(64.0, 640000.0)]
+		[TestCase(12.0, 120000.0)]
+		[TestCase(55.55, 555500.0)]
+		public void ConvertKnownCentimetresToMicrometres(double input, double expectation)
+		{
+			var result = Length.Centimetres.ToMicrometres(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromCentimetresToNanometresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Centimetres.ToNanometres(value);
+				var convertBack = Length.Nanometres.ToCentimetres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.011, 110000.0)]
+		[TestCase(0.0789, 789000.0)]
+		[TestCase(0.042195, 421950.0)]
+		public void ConvertKnownCentimetresToNanometres(double input, double expectation)
+		{
+			var result = Length.Centimetres.ToNanometres(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 	}
 	public class FeetTests
 	{
@@ -332,6 +372,46 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownFeetToNauticalMiles(double input, double expectation)
 		{
 			var result = Length.Feet.ToNauticalMiles(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromFeetToMicrometresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Feet.ToMicrometres(value);
+				var convertBack = Length.Micrometres.ToFeet(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.713, 217322.4)]
+		[TestCase(2.5, 762000.0)]
+		[TestCase(0.42195, 128610.36)]
+		public void ConvertKnownFeetToMicrometres(double input, double expectation)
+		{
+			var result = Length.Feet.ToMicrometres(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromFeetToNanometresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Feet.ToNanometres(value);
+				var convertBack = Length.Nanometres.ToFeet(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0009876, 301020.48)]
+		[TestCase(0.00067, 204216.0)]
+		[TestCase(0.0005555, 169316.4)]
+		public void ConvertKnownFeetToNanometres(double input, double expectation)
+		{
+			var result = Length.Feet.ToNanometres(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -498,6 +578,46 @@ namespace PutridParrot.Units.Tests
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
+		[Property]
+		public void FromInchesToMicrometresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Inches.ToMicrometres(value);
+				var convertBack = Length.Micrometres.ToInches(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(9.09, 230886.0)]
+		[TestCase(4.2195, 107175.3)]
+		[TestCase(17.0, 431800.0)]
+		public void ConvertKnownInchesToMicrometres(double input, double expectation)
+		{
+			var result = Length.Inches.ToMicrometres(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromInchesToNanometresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Inches.ToNanometres(value);
+				var convertBack = Length.Nanometres.ToInches(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00909, 230886.0)]
+		[TestCase(0.0081, 205740.0)]
+		[TestCase(0.0042195, 107175.3)]
+		public void ConvertKnownInchesToNanometres(double input, double expectation)
+		{
+			var result = Length.Inches.ToNanometres(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 	}
 	public class KilometresTests
 	{
@@ -658,6 +778,46 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownKilometresToNauticalMiles(double input, double expectation)
 		{
 			var result = Length.Kilometres.ToNauticalMiles(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilometresToMicrometresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Kilometres.ToMicrometres(value);
+				var convertBack = Length.Micrometres.ToKilometres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00045, 450000.0)]
+		[TestCase(0.000909, 909000.0)]
+		[TestCase(0.0008125, 812500.0)]
+		public void ConvertKnownKilometresToMicrometres(double input, double expectation)
+		{
+			var result = Length.Kilometres.ToMicrometres(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilometresToNanometresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Kilometres.ToNanometres(value);
+				var convertBack = Length.Nanometres.ToKilometres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.1e-7, 110000.0)]
+		[TestCase(3.3e-7, 330000.0)]
+		[TestCase(3.66e-7, 366000.0)]
+		public void ConvertKnownKilometresToNanometres(double input, double expectation)
+		{
+			var result = Length.Kilometres.ToNanometres(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -824,6 +984,249 @@ namespace PutridParrot.Units.Tests
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
+		[Property]
+		public void FromMetresToMicrometresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Metres.ToMicrometres(value);
+				var convertBack = Length.Micrometres.ToMetres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.64, 640000.0)]
+		[TestCase(0.5555, 555500.0)]
+		[TestCase(0.909, 909000.0)]
+		public void ConvertKnownMetresToMicrometres(double input, double expectation)
+		{
+			var result = Length.Metres.ToMicrometres(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMetresToNanometresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Metres.ToNanometres(value);
+				var convertBack = Length.Nanometres.ToMetres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00017, 170000.0)]
+		[TestCase(0.00033, 330000.0)]
+		[TestCase(0.00015, 150000.0)]
+		public void ConvertKnownMetresToNanometres(double input, double expectation)
+		{
+			var result = Length.Metres.ToNanometres(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class MicrometresTests
+	{
+		[Property]
+		public void FromMicrometresToMillimetresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Micrometres.ToMillimetres(value);
+				var convertBack = Length.Millimetres.ToMicrometres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1200.0, 1.2)]
+		[TestCase(1100.0, 1.1)]
+		[TestCase(4500.0, 4.5)]
+		public void ConvertKnownMicrometresToMillimetres(double input, double expectation)
+		{
+			var result = Length.Micrometres.ToMillimetres(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMicrometresToCentimetresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Micrometres.ToCentimetres(value);
+				var convertBack = Length.Centimetres.ToMicrometres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(70000.0, 7.0)]
+		[TestCase(12000.0, 1.2)]
+		[TestCase(98760.0, 9.876)]
+		public void ConvertKnownMicrometresToCentimetres(double input, double expectation)
+		{
+			var result = Length.Micrometres.ToCentimetres(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMicrometresToMetresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Micrometres.ToMetres(value);
+				var convertBack = Length.Metres.ToMicrometres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.0e+6, 7.0)]
+		[TestCase(1.234e+6, 1.234)]
+		[TestCase(6.7e+6, 6.7)]
+		public void ConvertKnownMicrometresToMetres(double input, double expectation)
+		{
+			var result = Length.Micrometres.ToMetres(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMicrometresToKilometresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Micrometres.ToKilometres(value);
+				var convertBack = Length.Kilometres.ToMicrometres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(9.09e+9, 9.09)]
+		[TestCase(7.89e+9, 7.89)]
+		[TestCase(7.13e+9, 7.13)]
+		public void ConvertKnownMicrometresToKilometres(double input, double expectation)
+		{
+			var result = Length.Micrometres.ToKilometres(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMicrometresToInchesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Micrometres.ToInches(value);
+				var convertBack = Length.Inches.ToMicrometres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(55550.0, 2.187007874016)]
+		[TestCase(170000.0, 6.692913385827)]
+		[TestCase(36600.0, 1.44094488189)]
+		public void ConvertKnownMicrometresToInches(double input, double expectation)
+		{
+			var result = Length.Micrometres.ToInches(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMicrometresToFeetAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Micrometres.ToFeet(value);
+				var convertBack = Length.Feet.ToMicrometres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(421950.0, 1.384350393701)]
+		[TestCase(713000.0, 2.339238845144)]
+		[TestCase(987600.0, 3.240157480315)]
+		public void ConvertKnownMicrometresToFeet(double input, double expectation)
+		{
+			var result = Length.Micrometres.ToFeet(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMicrometresToYardsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Micrometres.ToYards(value);
+				var convertBack = Length.Yards.ToMicrometres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.13e+6, 7.797462817148)]
+		[TestCase(8.125e+6, 8.885608048994)]
+		[TestCase(6.4e+6, 6.999125109361)]
+		public void ConvertKnownMicrometresToYards(double input, double expectation)
+		{
+			var result = Length.Micrometres.ToYards(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMicrometresToMilesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Micrometres.ToMiles(value);
+				var convertBack = Length.Miles.ToMicrometres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.3e+9, 2.050524934383)]
+		[TestCase(1.7e+9, 1.056331026803)]
+		[TestCase(4219500000.0, 2.621875745645)]
+		public void ConvertKnownMicrometresToMiles(double input, double expectation)
+		{
+			var result = Length.Micrometres.ToMiles(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMicrometresToNauticalMilesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Micrometres.ToNauticalMiles(value);
+				var convertBack = Length.NauticalMiles.ToMicrometres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5e+9, 1.349892008639)]
+		[TestCase(6.4e+9, 3.455723542117)]
+		[TestCase(8.125e+9, 4.387149028078)]
+		public void ConvertKnownMicrometresToNauticalMiles(double input, double expectation)
+		{
+			var result = Length.Micrometres.ToNauticalMiles(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMicrometresToNanometresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Micrometres.ToNanometres(value);
+				var convertBack = Length.Nanometres.ToMicrometres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(8.1, 8100.0)]
+		[TestCase(7.89, 7890.0)]
+		[TestCase(6.7, 6700.0)]
+		public void ConvertKnownMicrometresToNanometres(double input, double expectation)
+		{
+			var result = Length.Micrometres.ToNanometres(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 	}
 	public class MilesTests
 	{
@@ -984,6 +1387,46 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownMilesToNauticalMiles(double input, double expectation)
 		{
 			var result = Length.Miles.ToNauticalMiles(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMilesToMicrometresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Miles.ToMicrometres(value);
+				var convertBack = Length.Micrometres.ToMiles(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00008125, 130759.2)]
+		[TestCase(0.0000713, 114746.2272)]
+		[TestCase(0.00012, 193121.28)]
+		public void ConvertKnownMilesToMicrometres(double input, double expectation)
+		{
+			var result = Length.Miles.ToMicrometres(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMilesToNanometresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Miles.ToNanometres(value);
+				var convertBack = Length.Nanometres.ToMiles(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.234e-7, 198593.0496)]
+		[TestCase(7.0e-8, 112654.08)]
+		[TestCase(5.08e-7, 817546.752)]
+		public void ConvertKnownMilesToNanometres(double input, double expectation)
+		{
+			var result = Length.Miles.ToNanometres(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -1150,6 +1593,249 @@ namespace PutridParrot.Units.Tests
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
+		[Property]
+		public void FromMillimetresToMicrometresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Millimetres.ToMicrometres(value);
+				var convertBack = Length.Micrometres.ToMillimetres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7, 6700.0)]
+		[TestCase(90.9, 90900.0)]
+		[TestCase(12.0, 12000.0)]
+		public void ConvertKnownMillimetresToMicrometres(double input, double expectation)
+		{
+			var result = Length.Millimetres.ToMicrometres(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMillimetresToNanometresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Millimetres.ToNanometres(value);
+				var convertBack = Length.Nanometres.ToMillimetres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.713, 713000.0)]
+		[TestCase(0.33, 330000.0)]
+		[TestCase(0.64, 640000.0)]
+		public void ConvertKnownMillimetresToNanometres(double input, double expectation)
+		{
+			var result = Length.Millimetres.ToNanometres(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class NanometresTests
+	{
+		[Property]
+		public void FromNanometresToMillimetresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Nanometres.ToMillimetres(value);
+				var convertBack = Length.Millimetres.ToNanometres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.4e+6, 6.4)]
+		[TestCase(9.09e+6, 9.09)]
+		[TestCase(3.66e+6, 3.66)]
+		public void ConvertKnownNanometresToMillimetres(double input, double expectation)
+		{
+			var result = Length.Nanometres.ToMillimetres(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromNanometresToCentimetresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Nanometres.ToCentimetres(value);
+				var convertBack = Length.Centimetres.ToNanometres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(8.1e+7, 8.1)]
+		[TestCase(1.7e+7, 1.7)]
+		[TestCase(9.876e+7, 9.876)]
+		public void ConvertKnownNanometresToCentimetres(double input, double expectation)
+		{
+			var result = Length.Nanometres.ToCentimetres(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromNanometresToMetresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Nanometres.ToMetres(value);
+				var convertBack = Length.Metres.ToNanometres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.89e+9, 7.89)]
+		[TestCase(5.08e+9, 5.08)]
+		[TestCase(8.1e+9, 8.1)]
+		public void ConvertKnownNanometresToMetres(double input, double expectation)
+		{
+			var result = Length.Nanometres.ToMetres(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromNanometresToKilometresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Nanometres.ToKilometres(value);
+				var convertBack = Length.Kilometres.ToNanometres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5.555e+12, 5.555)]
+		[TestCase(1.2e+12, 1.2)]
+		[TestCase(4219500000000.0, 4.2195)]
+		public void ConvertKnownNanometresToKilometres(double input, double expectation)
+		{
+			var result = Length.Nanometres.ToKilometres(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromNanometresToInchesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Nanometres.ToInches(value);
+				var convertBack = Length.Inches.ToNanometres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.234e+8, 4.858267716535)]
+		[TestCase(1.7e+8, 6.692913385827)]
+		[TestCase(6.7e+7, 2.637795275591)]
+		public void ConvertKnownNanometresToInches(double input, double expectation)
+		{
+			var result = Length.Nanometres.ToInches(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromNanometresToFeetAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Nanometres.ToFeet(value);
+				var convertBack = Length.Feet.ToNanometres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.2e+9, 3.937007874016)]
+		[TestCase(5.555e+8, 1.82250656168)]
+		[TestCase(2.5e+9, 8.202099737533)]
+		public void ConvertKnownNanometresToFeet(double input, double expectation)
+		{
+			var result = Length.Nanometres.ToFeet(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromNanometresToYardsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Nanometres.ToYards(value);
+				var convertBack = Length.Yards.ToNanometres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.1e+9, 1.202974628171)]
+		[TestCase(4219500000.0, 4.614501312336)]
+		[TestCase(3.3e+9, 3.608923884514)]
+		public void ConvertKnownNanometresToYards(double input, double expectation)
+		{
+			var result = Length.Nanometres.ToYards(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromNanometresToMilesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Nanometres.ToMiles(value);
+				var convertBack = Length.Miles.ToNanometres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(9.09e+12, 5.648264137437)]
+		[TestCase(9.876e+12, 6.136661894536)]
+		[TestCase(8.1e+12, 5.033106657122)]
+		public void ConvertKnownNanometresToMiles(double input, double expectation)
+		{
+			var result = Length.Nanometres.ToMiles(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromNanometresToNauticalMilesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Nanometres.ToNauticalMiles(value);
+				var convertBack = Length.NauticalMiles.ToNanometres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5.08e+12, 2.742980561555)]
+		[TestCase(7.0e+12, 3.77969762419)]
+		[TestCase(9.876e+12, 5.332613390929)]
+		public void ConvertKnownNanometresToNauticalMiles(double input, double expectation)
+		{
+			var result = Length.Nanometres.ToNauticalMiles(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromNanometresToMicrometresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Nanometres.ToMicrometres(value);
+				var convertBack = Length.Micrometres.ToNanometres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(8100.0, 8.1)]
+		[TestCase(7890.0, 7.89)]
+		[TestCase(5555.0, 5.555)]
+		public void ConvertKnownNanometresToMicrometres(double input, double expectation)
+		{
+			var result = Length.Nanometres.ToMicrometres(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 	}
 	public class NauticalMilesTests
 	{
@@ -1313,6 +1999,46 @@ namespace PutridParrot.Units.Tests
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
+		[Property]
+		public void FromNauticalMilesToMicrometresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.NauticalMiles.ToMicrometres(value);
+				var convertBack = Length.Micrometres.ToNauticalMiles(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00025, 463000.0)]
+		[TestCase(0.0001234, 228536.8)]
+		[TestCase(0.00012, 222240.0)]
+		public void ConvertKnownNauticalMilesToMicrometres(double input, double expectation)
+		{
+			var result = Length.NauticalMiles.ToMicrometres(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromNauticalMilesToNanometresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.NauticalMiles.ToNanometres(value);
+				var convertBack = Length.Nanometres.ToNauticalMiles(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.5e-7, 277800.0)]
+		[TestCase(3.3e-7, 611160.0)]
+		[TestCase(8.125e-8, 150475.0)]
+		public void ConvertKnownNauticalMilesToNanometres(double input, double expectation)
+		{
+			var result = Length.NauticalMiles.ToNanometres(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 	}
 	public class YardsTests
 	{
@@ -1473,6 +2199,46 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownYardsToNauticalMiles(double input, double expectation)
 		{
 			var result = Length.Yards.ToNauticalMiles(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromYardsToMicrometresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Yards.ToMicrometres(value);
+				var convertBack = Length.Micrometres.ToYards(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.7, 640080.0)]
+		[TestCase(0.713, 651967.2)]
+		[TestCase(0.789, 721461.6)]
+		public void ConvertKnownYardsToMicrometres(double input, double expectation)
+		{
+			var result = Length.Yards.ToMicrometres(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromYardsToNanometresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Length.Yards.ToNanometres(value);
+				var convertBack = Length.Nanometres.ToYards(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00017, 155448.0)]
+		[TestCase(0.00025, 228600.0)]
+		[TestCase(0.000909, 831189.6)]
+		public void ConvertKnownYardsToNanometres(double input, double expectation)
+		{
+			var result = Length.Yards.ToNanometres(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 

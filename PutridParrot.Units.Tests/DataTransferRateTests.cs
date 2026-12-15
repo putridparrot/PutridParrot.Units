@@ -93,6 +93,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromBitsPerSecondToPetaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.BitsPerSecond.ToPetaBitsPerSecond(value);
+				var convertBack = DataTransferRate.PetaBitsPerSecond.ToBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.2e+15, 1.2)]
+		[TestCase(7.13e+15, 7.13)]
+		[TestCase(1.999e+15, 1.999)]
+		public void ConvertKnownBitsPerSecondToPetaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.BitsPerSecond.ToPetaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromBitsPerSecondToKiloBytesPerSecondAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -173,6 +193,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromBitsPerSecondToPetaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.BitsPerSecond.ToPetaBytesPerSecond(value);
+				var convertBack = DataTransferRate.PetaBytesPerSecond.ToBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.66e+16, 4.575)]
+		[TestCase(9.09e+15, 1.13625)]
+		[TestCase(1.5e+16, 1.875)]
+		public void ConvertKnownBitsPerSecondToPetaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.BitsPerSecond.ToPetaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromBitsPerSecondToKibibitsPerSecondAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -209,6 +249,972 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownBitsPerSecondToMebibitsPerSecond(double input, double expectation)
 		{
 			var result = DataTransferRate.BitsPerSecond.ToMebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBitsPerSecondToGibibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.BitsPerSecond.ToGibibitsPerSecond(value);
+				var convertBack = DataTransferRate.GibibitsPerSecond.ToBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.13e+9, 6.640329957008)]
+		[TestCase(3.66e+9, 3.408640623093)]
+		[TestCase(3.33e+9, 3.10130417347)]
+		public void ConvertKnownBitsPerSecondToGibibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.BitsPerSecond.ToGibibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBitsPerSecondToTebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.BitsPerSecond.ToTebibitsPerSecond(value);
+				var convertBack = DataTransferRate.TebibitsPerSecond.ToBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5e+12, 2.273736754432)]
+		[TestCase(3.66e+12, 3.328750608489)]
+		[TestCase(1.1e+12, 1.00044417195)]
+		public void ConvertKnownBitsPerSecondToTebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.BitsPerSecond.ToTebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBitsPerSecondToPebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.BitsPerSecond.ToPebibitsPerSecond(value);
+				var convertBack = DataTransferRate.PebibitsPerSecond.ToBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.0e+15, 6.217248937901)]
+		[TestCase(2.5e+15, 2.22044604925)]
+		[TestCase(8.125e+15, 7.216449660064)]
+		public void ConvertKnownBitsPerSecondToPebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.BitsPerSecond.ToPebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBitsPerSecondToKibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.BitsPerSecond.ToKibibytesPerSecond(value);
+				var convertBack = DataTransferRate.KibibytesPerSecond.ToBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(19990.0, 2.440185546875)]
+		[TestCase(70000.0, 8.544921875)]
+		[TestCase(67000.0, 8.1787109375)]
+		public void ConvertKnownBitsPerSecondToKibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.BitsPerSecond.ToKibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBitsPerSecondToMebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.BitsPerSecond.ToMebibytesPerSecond(value);
+				var convertBack = DataTransferRate.MebibytesPerSecond.ToBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4.5e+7, 5.364418029785)]
+		[TestCase(8.1e+7, 9.655952453613)]
+		[TestCase(7.0e+7, 8.344650268555)]
+		public void ConvertKnownBitsPerSecondToMebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.BitsPerSecond.ToMebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBitsPerSecondToGibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.BitsPerSecond.ToGibibytesPerSecond(value);
+				var convertBack = DataTransferRate.GibibytesPerSecond.ToBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.2e+10, 1.396983861923)]
+		[TestCase(2.5e+10, 2.910383045673)]
+		[TestCase(8.125e+10, 9.458744898438)]
+		public void ConvertKnownBitsPerSecondToGibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.BitsPerSecond.ToGibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBitsPerSecondToTebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.BitsPerSecond.ToTebibytesPerSecond(value);
+				var convertBack = DataTransferRate.TebibytesPerSecond.ToBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(42195000000000.0, 4.797016117664)]
+		[TestCase(5.08e+13, 5.775291356258)]
+		[TestCase(3.33e+13, 3.78577169613)]
+		public void ConvertKnownBitsPerSecondToTebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.BitsPerSecond.ToTebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBitsPerSecondToPebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.BitsPerSecond.ToPebibytesPerSecond(value);
+				var convertBack = DataTransferRate.PebibytesPerSecond.ToBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.5e+16, 1.665334536938)]
+		[TestCase(2.5e+16, 2.775557561563)]
+		[TestCase(7.13e+16, 7.915890165577)]
+		public void ConvertKnownBitsPerSecondToPebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.BitsPerSecond.ToPebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class GibibitsPerSecondTests
+	{
+		[Property]
+		public void FromGibibitsPerSecondToBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibitsPerSecond.ToBitsPerSecond(value);
+				var convertBack = DataTransferRate.BitsPerSecond.ToGibibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00012, 128849.01888)]
+		[TestCase(0.000366, 392989.507584)]
+		[TestCase(0.000508, 545460.846592)]
+		public void ConvertKnownGibibitsPerSecondToBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibitsPerSecond.ToBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsPerSecondToKiloBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibitsPerSecond.ToKiloBitsPerSecond(value);
+				var convertBack = DataTransferRate.KiloBitsPerSecond.ToGibibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.42195, 453065.3626368)]
+		[TestCase(0.8125, 872415.232)]
+		[TestCase(0.25, 268435.456)]
+		public void ConvertKnownGibibitsPerSecondToKiloBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibitsPerSecond.ToKiloBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsPerSecondToMegaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibitsPerSecond.ToMegaBitsPerSecond(value);
+				var convertBack = DataTransferRate.MegaBitsPerSecond.ToGibibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.3, 3543.3480192)]
+		[TestCase(36.6, 39298.9507584)]
+		[TestCase(12.0, 12884.901888)]
+		public void ConvertKnownGibibitsPerSecondToMegaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibitsPerSecond.ToMegaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsPerSecondToGigaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibitsPerSecond.ToGigaBitsPerSecond(value);
+				var convertBack = DataTransferRate.GigaBitsPerSecond.ToGibibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(25.0, 26.8435456)]
+		[TestCase(8.1, 8.6973087744)]
+		[TestCase(7.89, 8.47182299136)]
+		public void ConvertKnownGibibitsPerSecondToGigaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibitsPerSecond.ToGigaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsPerSecondToTeraBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibitsPerSecond.ToTeraBitsPerSecond(value);
+				var convertBack = DataTransferRate.TeraBitsPerSecond.ToGibibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3660.0, 3.92989507584)]
+		[TestCase(5555.0, 5.96463583232)]
+		[TestCase(3300.0, 3.5433480192)]
+		public void ConvertKnownGibibitsPerSecondToTeraBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibitsPerSecond.ToTeraBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsPerSecondToPetaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibitsPerSecond.ToPetaBitsPerSecond(value);
+				var convertBack = DataTransferRate.PetaBitsPerSecond.ToGibibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7e+6, 7.1940702208)]
+		[TestCase(7.13e+6, 7.65577920512)]
+		[TestCase(6.4e+6, 6.8719476736)]
+		public void ConvertKnownGibibitsPerSecondToPetaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibitsPerSecond.ToPetaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsPerSecondToKiloBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibitsPerSecond.ToKiloBytesPerSecond(value);
+				var convertBack = DataTransferRate.KiloBytesPerSecond.ToGibibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5, 335544.32)]
+		[TestCase(3.33, 446945.03424)]
+		[TestCase(6.4, 858993.4592)]
+		public void ConvertKnownGibibitsPerSecondToKiloBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibitsPerSecond.ToKiloBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsPerSecondToMegaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibitsPerSecond.ToMegaBytesPerSecond(value);
+				var convertBack = DataTransferRate.MegaBytesPerSecond.ToGibibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.7, 93.9524096)]
+		[TestCase(6.7, 899.2587776)]
+		[TestCase(8.1, 1087.1635968)]
+		public void ConvertKnownGibibitsPerSecondToMegaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibitsPerSecond.ToMegaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsPerSecondToGigaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibitsPerSecond.ToGigaBytesPerSecond(value);
+				var convertBack = DataTransferRate.GigaBytesPerSecond.ToGibibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(71.3, 9.5697240064)]
+		[TestCase(50.8, 6.8182605824)]
+		[TestCase(55.55, 7.4557947904)]
+		public void ConvertKnownGibibitsPerSecondToGigaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibitsPerSecond.ToGigaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsPerSecondToTeraBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibitsPerSecond.ToTeraBytesPerSecond(value);
+				var convertBack = DataTransferRate.TeraBytesPerSecond.ToGibibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(9876.0, 1.325534281728)]
+		[TestCase(17000.0, 2.281701376)]
+		[TestCase(67000.0, 8.992587776)]
+		public void ConvertKnownGibibitsPerSecondToTeraBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibitsPerSecond.ToTeraBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsPerSecondToPetaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibitsPerSecond.ToPetaBytesPerSecond(value);
+				var convertBack = DataTransferRate.PetaBytesPerSecond.ToGibibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5.08e+7, 6.8182605824)]
+		[TestCase(1.5e+7, 2.01326592)]
+		[TestCase(6.4e+7, 8.589934592)]
+		public void ConvertKnownGibibitsPerSecondToPetaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibitsPerSecond.ToPetaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsPerSecondToKibibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibitsPerSecond.ToKibibitsPerSecond(value);
+				var convertBack = DataTransferRate.KibibitsPerSecond.ToGibibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.11, 115343.36)]
+		[TestCase(0.09876, 103557.36576)]
+		[TestCase(0.909, 953155.584)]
+		public void ConvertKnownGibibitsPerSecondToKibibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibitsPerSecond.ToKibibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsPerSecondToMebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibitsPerSecond.ToMebibitsPerSecond(value);
+				var convertBack = DataTransferRate.MebibitsPerSecond.ToGibibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(64.0, 65536.0)]
+		[TestCase(7.89, 8079.36)]
+		[TestCase(90.9, 93081.6)]
+		public void ConvertKnownGibibitsPerSecondToMebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibitsPerSecond.ToMebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsPerSecondToTebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibitsPerSecond.ToTebibitsPerSecond(value);
+				var convertBack = DataTransferRate.TebibitsPerSecond.ToGibibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5080.0, 4.9609375)]
+		[TestCase(7130.0, 6.962890625)]
+		[TestCase(1200.0, 1.171875)]
+		public void ConvertKnownGibibitsPerSecondToTebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibitsPerSecond.ToTebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsPerSecondToPebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibitsPerSecond.ToPebibitsPerSecond(value);
+				var convertBack = DataTransferRate.PebibitsPerSecond.ToGibibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.999e+6, 1.906394958496)]
+		[TestCase(3.33e+6, 3.175735473633)]
+		[TestCase(3.3e+6, 3.147125244141)]
+		public void ConvertKnownGibibitsPerSecondToPebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibitsPerSecond.ToPebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsPerSecondToKibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibitsPerSecond.ToKibibytesPerSecond(value);
+				var convertBack = DataTransferRate.KibibytesPerSecond.ToGibibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7, 878182.4)]
+		[TestCase(3.33, 436469.76)]
+		[TestCase(0.789, 103415.808)]
+		public void ConvertKnownGibibitsPerSecondToKibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibitsPerSecond.ToKibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsPerSecondToMebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibitsPerSecond.ToMebibytesPerSecond(value);
+				var convertBack = DataTransferRate.MebibytesPerSecond.ToGibibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5.08, 650.24)]
+		[TestCase(0.7, 89.6)]
+		[TestCase(812.5, 104000.0)]
+		public void ConvertKnownGibibitsPerSecondToMebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibitsPerSecond.ToMebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsPerSecondToGibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibitsPerSecond.ToGibibytesPerSecond(value);
+				var convertBack = DataTransferRate.GibibytesPerSecond.ToGibibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(36.6, 4.575)]
+		[TestCase(42.195, 5.274375)]
+		[TestCase(25.0, 3.125)]
+		public void ConvertKnownGibibitsPerSecondToGibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibitsPerSecond.ToGibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsPerSecondToTebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibitsPerSecond.ToTebibytesPerSecond(value);
+				var convertBack = DataTransferRate.TebibytesPerSecond.ToGibibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(71300.0, 8.70361328125)]
+		[TestCase(25000.0, 3.0517578125)]
+		[TestCase(67000.0, 8.1787109375)]
+		public void ConvertKnownGibibitsPerSecondToTebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibitsPerSecond.ToTebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibitsPerSecondToPebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibitsPerSecond.ToPebibytesPerSecond(value);
+				var convertBack = DataTransferRate.PebibytesPerSecond.ToGibibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.0e+7, 8.344650268555)]
+		[TestCase(8.125e+7, 9.685754776001)]
+		[TestCase(2.5e+7, 2.98023223877)]
+		public void ConvertKnownGibibitsPerSecondToPebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibitsPerSecond.ToPebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class GibibytesPerSecondTests
+	{
+		[Property]
+		public void FromGibibytesPerSecondToBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibytesPerSecond.ToBitsPerSecond(value);
+				var convertBack = DataTransferRate.BitsPerSecond.ToGibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0000789, 677745.8393088)]
+		[TestCase(0.000067, 575525.617664)]
+		[TestCase(0.0000508, 436368.6772736)]
+		public void ConvertKnownGibibytesPerSecondToBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibytesPerSecond.ToBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesPerSecondToKiloBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibytesPerSecond.ToKiloBitsPerSecond(value);
+				var convertBack = DataTransferRate.KiloBitsPerSecond.ToGibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.064, 549755.813888)]
+		[TestCase(0.025, 214748.3648)]
+		[TestCase(0.05555, 477170.8665856)]
+		public void ConvertKnownGibibytesPerSecondToKiloBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibytesPerSecond.ToKiloBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesPerSecondToMegaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibytesPerSecond.ToMegaBitsPerSecond(value);
+				var convertBack = DataTransferRate.MegaBitsPerSecond.ToGibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(71.3, 612462.3364096)]
+		[TestCase(25.0, 214748.3648)]
+		[TestCase(36.6, 314391.6060672)]
+		public void ConvertKnownGibibytesPerSecondToMegaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibytesPerSecond.ToMegaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesPerSecondToGigaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibytesPerSecond.ToGigaBitsPerSecond(value);
+				var convertBack = DataTransferRate.GigaBitsPerSecond.ToGibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(17.0, 146.028888064)]
+		[TestCase(7.89, 67.77458393088)]
+		[TestCase(64.0, 549.755813888)]
+		public void ConvertKnownGibibytesPerSecondToGigaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibytesPerSecond.ToGigaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesPerSecondToTeraBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibytesPerSecond.ToTeraBitsPerSecond(value);
+				var convertBack = DataTransferRate.TeraBitsPerSecond.ToGibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(700.0, 6.0129542144)]
+		[TestCase(450.0, 3.8654705664)]
+		[TestCase(120.0, 1.03079215104)]
+		public void ConvertKnownGibibytesPerSecondToTeraBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibytesPerSecond.ToTeraBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesPerSecondToPetaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibytesPerSecond.ToPetaBitsPerSecond(value);
+				var convertBack = DataTransferRate.PetaBitsPerSecond.ToGibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.1e+6, 9.4489280512)]
+		[TestCase(555500.0, 4.771708665856)]
+		[TestCase(812500.0, 6.979321856)]
+		public void ConvertKnownGibibytesPerSecondToPetaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibytesPerSecond.ToPetaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesPerSecondToKiloBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibytesPerSecond.ToKiloBytesPerSecond(value);
+				var convertBack = DataTransferRate.KiloBytesPerSecond.ToGibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.1234, 132499.7410816)]
+		[TestCase(0.12, 128849.01888)]
+		[TestCase(0.508, 545460.846592)]
+		public void ConvertKnownGibibytesPerSecondToKiloBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibytesPerSecond.ToKiloBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesPerSecondToMegaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibytesPerSecond.ToMegaBytesPerSecond(value);
+				var convertBack = DataTransferRate.MegaBytesPerSecond.ToGibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(71.3, 76557.7920512)]
+		[TestCase(1.1, 1181.1160064)]
+		[TestCase(17.0, 18253.611008)]
+		public void ConvertKnownGibibytesPerSecondToMegaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibytesPerSecond.ToMegaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesPerSecondToGigaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibytesPerSecond.ToGigaBytesPerSecond(value);
+				var convertBack = DataTransferRate.GigaBytesPerSecond.ToGibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(812.5, 872.415232)]
+		[TestCase(4.5, 4.831838208)]
+		[TestCase(36.6, 39.2989507584)]
+		public void ConvertKnownGibibytesPerSecondToGigaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibytesPerSecond.ToGigaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesPerSecondToTeraBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibytesPerSecond.ToTeraBytesPerSecond(value);
+				var convertBack = DataTransferRate.TeraBytesPerSecond.ToGibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4500.0, 4.831838208)]
+		[TestCase(7130.0, 7.65577920512)]
+		[TestCase(6700.0, 7.1940702208)]
+		public void ConvertKnownGibibytesPerSecondToTeraBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibytesPerSecond.ToTeraBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesPerSecondToPetaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibytesPerSecond.ToPetaBytesPerSecond(value);
+				var convertBack = DataTransferRate.PetaBytesPerSecond.ToGibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4219500.0, 4.530653626368)]
+		[TestCase(6.7e+6, 7.1940702208)]
+		[TestCase(1.7e+6, 1.8253611008)]
+		public void ConvertKnownGibibytesPerSecondToPetaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibytesPerSecond.ToPetaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesPerSecondToKibibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibytesPerSecond.ToKibibitsPerSecond(value);
+				var convertBack = DataTransferRate.KibibitsPerSecond.ToGibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0366, 307023.0528)]
+		[TestCase(0.033, 276824.064)]
+		[TestCase(0.015, 125829.12)]
+		public void ConvertKnownGibibytesPerSecondToKibibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibytesPerSecond.ToKibibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesPerSecondToMebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibytesPerSecond.ToMebibitsPerSecond(value);
+				var convertBack = DataTransferRate.MebibitsPerSecond.ToGibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(19.99, 163758.08)]
+		[TestCase(12.34, 101089.28)]
+		[TestCase(1.1, 9011.2)]
+		public void ConvertKnownGibibytesPerSecondToMebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibytesPerSecond.ToMebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesPerSecondToGibibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibytesPerSecond.ToGibibitsPerSecond(value);
+				var convertBack = DataTransferRate.GibibitsPerSecond.ToGibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(333.0, 2664.0)]
+		[TestCase(1.1, 8.8)]
+		[TestCase(42.195, 337.56)]
+		public void ConvertKnownGibibytesPerSecondToGibibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibytesPerSecond.ToGibibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesPerSecondToTebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibytesPerSecond.ToTebibitsPerSecond(value);
+				var convertBack = DataTransferRate.TebibitsPerSecond.ToGibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(508.0, 3.96875)]
+		[TestCase(700.0, 5.46875)]
+		[TestCase(640.0, 5.0)]
+		public void ConvertKnownGibibytesPerSecondToTebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibytesPerSecond.ToTebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesPerSecondToPebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibytesPerSecond.ToPebibitsPerSecond(value);
+				var convertBack = DataTransferRate.PebibitsPerSecond.ToGibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(170000.0, 1.296997070313)]
+		[TestCase(150000.0, 1.144409179688)]
+		[TestCase(421950.0, 3.219223022461)]
+		public void ConvertKnownGibibytesPerSecondToPebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibytesPerSecond.ToPebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesPerSecondToKibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibytesPerSecond.ToKibibytesPerSecond(value);
+				var convertBack = DataTransferRate.KibibytesPerSecond.ToGibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.17, 178257.92)]
+		[TestCase(0.333, 349175.808)]
+		[TestCase(0.09876, 103557.36576)]
+		public void ConvertKnownGibibytesPerSecondToKibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibytesPerSecond.ToKibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesPerSecondToMebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibytesPerSecond.ToMebibytesPerSecond(value);
+				var convertBack = DataTransferRate.MebibytesPerSecond.ToGibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(812.5, 832000.0)]
+		[TestCase(123.4, 126361.6)]
+		[TestCase(5.08, 5201.92)]
+		public void ConvertKnownGibibytesPerSecondToMebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibytesPerSecond.ToMebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesPerSecondToTebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibytesPerSecond.ToTebibytesPerSecond(value);
+				var convertBack = DataTransferRate.TebibytesPerSecond.ToGibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5555.0, 5.4248046875)]
+		[TestCase(8125.0, 7.9345703125)]
+		[TestCase(1234.0, 1.205078125)]
+		public void ConvertKnownGibibytesPerSecondToTebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibytesPerSecond.ToTebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGibibytesPerSecondToPebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GibibytesPerSecond.ToPebibytesPerSecond(value);
+				var convertBack = DataTransferRate.PebibytesPerSecond.ToGibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4.5e+6, 4.291534423828)]
+		[TestCase(7.89e+6, 7.524490356445)]
+		[TestCase(1.234e+6, 1.176834106445)]
+		public void ConvertKnownGibibytesPerSecondToPebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GibibytesPerSecond.ToPebibytesPerSecond(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -296,6 +1302,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromGigaBitsPerSecondToPetaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GigaBitsPerSecond.ToPetaBitsPerSecond(value);
+				var convertBack = DataTransferRate.PetaBitsPerSecond.ToGigaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4.5e+6, 4.5)]
+		[TestCase(6.7e+6, 6.7)]
+		[TestCase(4219500.0, 4.2195)]
+		public void ConvertKnownGigaBitsPerSecondToPetaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GigaBitsPerSecond.ToPetaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromGigaBitsPerSecondToKiloBytesPerSecondAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -376,6 +1402,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromGigaBitsPerSecondToPetaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GigaBitsPerSecond.ToPetaBytesPerSecond(value);
+				var convertBack = DataTransferRate.PetaBytesPerSecond.ToGigaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.4e+7, 8.0)]
+		[TestCase(1.2e+7, 1.5)]
+		[TestCase(8.125e+6, 1.015625)]
+		public void ConvertKnownGigaBitsPerSecondToPetaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GigaBitsPerSecond.ToPetaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromGigaBitsPerSecondToKibibitsPerSecondAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -415,6 +1461,166 @@ namespace PutridParrot.Units.Tests
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
+		[Property]
+		public void FromGigaBitsPerSecondToGibibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GigaBitsPerSecond.ToGibibitsPerSecond(value);
+				var convertBack = DataTransferRate.GibibitsPerSecond.ToGigaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5, 2.328306436539)]
+		[TestCase(6.7, 6.239861249924)]
+		[TestCase(12.0, 11.17587089539)]
+		public void ConvertKnownGigaBitsPerSecondToGibibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GigaBitsPerSecond.ToGibibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGigaBitsPerSecondToTebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GigaBitsPerSecond.ToTebibitsPerSecond(value);
+				var convertBack = DataTransferRate.TebibitsPerSecond.ToGigaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1500.0, 1.364242052659)]
+		[TestCase(9876.0, 8.982169674709)]
+		[TestCase(5555.0, 5.052243068349)]
+		public void ConvertKnownGigaBitsPerSecondToTebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GigaBitsPerSecond.ToTebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGigaBitsPerSecondToPebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GigaBitsPerSecond.ToPebibitsPerSecond(value);
+				var convertBack = DataTransferRate.PebibitsPerSecond.ToGigaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5e+6, 2.22044604925)]
+		[TestCase(4.5e+6, 3.996802888651)]
+		[TestCase(9.09e+6, 8.073541835074)]
+		public void ConvertKnownGigaBitsPerSecondToPebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GigaBitsPerSecond.ToPebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGigaBitsPerSecondToKibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GigaBitsPerSecond.ToKibibytesPerSecond(value);
+				var convertBack = DataTransferRate.KibibytesPerSecond.ToGigaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5, 305175.78125)]
+		[TestCase(1.5, 183105.46875)]
+		[TestCase(5.08, 620117.1875)]
+		public void ConvertKnownGigaBitsPerSecondToKibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GigaBitsPerSecond.ToKibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGigaBitsPerSecondToMebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GigaBitsPerSecond.ToMebibytesPerSecond(value);
+				var convertBack = DataTransferRate.MebibytesPerSecond.ToGigaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(90.9, 10836.12442017)]
+		[TestCase(25.0, 2980.23223877)]
+		[TestCase(12.0, 1430.511474609)]
+		public void ConvertKnownGigaBitsPerSecondToMebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GigaBitsPerSecond.ToMebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGigaBitsPerSecondToGibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GigaBitsPerSecond.ToGibibytesPerSecond(value);
+				var convertBack = DataTransferRate.GibibytesPerSecond.ToGigaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(64.0, 7.450580596924)]
+		[TestCase(33.0, 3.841705620289)]
+		[TestCase(78.9, 9.185168892145)]
+		public void ConvertKnownGigaBitsPerSecondToGibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GigaBitsPerSecond.ToGibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGigaBitsPerSecondToTebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GigaBitsPerSecond.ToTebibytesPerSecond(value);
+				var convertBack = DataTransferRate.TebibytesPerSecond.ToGigaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(17000.0, 1.932676241267)]
+		[TestCase(15000.0, 1.705302565824)]
+		[TestCase(9876.0, 1.122771209339)]
+		public void ConvertKnownGigaBitsPerSecondToTebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GigaBitsPerSecond.ToTebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGigaBitsPerSecondToPebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GigaBitsPerSecond.ToPebibytesPerSecond(value);
+				var convertBack = DataTransferRate.PebibytesPerSecond.ToGigaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.13e+7, 7.915890165577)]
+		[TestCase(7.89e+7, 8.759659664292)]
+		[TestCase(6.4e+7, 7.105427357601)]
+		public void ConvertKnownGigaBitsPerSecondToPebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GigaBitsPerSecond.ToPebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 	}
 	public class GigaBytesPerSecondTests
 	{
@@ -431,7 +1637,7 @@ namespace PutridParrot.Units.Tests
 
 		[TestCase(0.004, 32000000.0)]
 		[TestCase(0.012, 96000000.0)]
-		[TestCase(3e-9, 24.0)]
+		[TestCase(3.0e-9, 24.0)]
 		public void ConvertKnownGigaBytesPerSecondToBitsPerSecond(double input, double expectation)
 		{
 			var result = DataTransferRate.GigaBytesPerSecond.ToBitsPerSecond(input);
@@ -519,6 +1725,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromGigaBytesPerSecondToPetaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GigaBytesPerSecond.ToPetaBitsPerSecond(value);
+				var convertBack = DataTransferRate.PetaBitsPerSecond.ToGigaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(700000.0, 5.6)]
+		[TestCase(330000.0, 2.64)]
+		[TestCase(199900.0, 1.5992)]
+		public void ConvertKnownGigaBytesPerSecondToPetaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GigaBytesPerSecond.ToPetaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromGigaBytesPerSecondToKiloBytesPerSecondAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -579,6 +1805,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromGigaBytesPerSecondToPetaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GigaBytesPerSecond.ToPetaBytesPerSecond(value);
+				var convertBack = DataTransferRate.PetaBytesPerSecond.ToGigaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(9.09e+6, 9.09)]
+		[TestCase(3.33e+6, 3.33)]
+		[TestCase(1.999e+6, 1.999)]
+		public void ConvertKnownGigaBytesPerSecondToPetaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GigaBytesPerSecond.ToPetaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromGigaBytesPerSecondToKibibitsPerSecondAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -610,11 +1856,171 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[TestCase(0.009, 68.66451)]
-		[TestCase(1.2, 9155.268)]
-		[TestCase(19.2, 146484.288)]
+		[TestCase(17.0, 129699.7070313)]
+		[TestCase(15.0, 114440.9179688)]
 		public void ConvertKnownGigaBytesPerSecondToMebibitsPerSecond(double input, double expectation)
 		{
 			var result = DataTransferRate.GigaBytesPerSecond.ToMebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGigaBytesPerSecondToGibibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GigaBytesPerSecond.ToGibibitsPerSecond(value);
+				var convertBack = DataTransferRate.GibibitsPerSecond.ToGigaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(64.0, 476.8371582031)]
+		[TestCase(25.0, 186.2645149231)]
+		[TestCase(123.4, 919.4016456604)]
+		public void ConvertKnownGigaBytesPerSecondToGibibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GigaBytesPerSecond.ToGibibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGigaBytesPerSecondToTebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GigaBytesPerSecond.ToTebibitsPerSecond(value);
+				var convertBack = DataTransferRate.TebibitsPerSecond.ToGigaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(670.0, 4.874891601503)]
+		[TestCase(640.0, 4.656612873077)]
+		[TestCase(1234.0, 8.978531695902)]
+		public void ConvertKnownGigaBytesPerSecondToTebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GigaBytesPerSecond.ToTebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGigaBytesPerSecondToPebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GigaBytesPerSecond.ToPebibitsPerSecond(value);
+				var convertBack = DataTransferRate.PebibitsPerSecond.ToGigaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(508000.0, 3.609557097661)]
+		[TestCase(250000.0, 1.7763568394)]
+		[TestCase(1.1e+6, 7.815970093361)]
+		public void ConvertKnownGigaBytesPerSecondToPebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GigaBytesPerSecond.ToPebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGigaBytesPerSecondToKibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GigaBytesPerSecond.ToKibibytesPerSecond(value);
+				var convertBack = DataTransferRate.KibibytesPerSecond.ToGigaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.67, 654296.875)]
+		[TestCase(0.9876, 964453.125)]
+		[TestCase(0.25, 244140.625)]
+		public void ConvertKnownGigaBytesPerSecondToKibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GigaBytesPerSecond.ToKibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGigaBytesPerSecondToMebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GigaBytesPerSecond.ToMebibytesPerSecond(value);
+				var convertBack = DataTransferRate.MebibytesPerSecond.ToGigaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(71.3, 67996.97875977)]
+		[TestCase(150.0, 143051.1474609)]
+		[TestCase(4.5, 4291.534423828)]
+		public void ConvertKnownGigaBytesPerSecondToMebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GigaBytesPerSecond.ToMebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGigaBytesPerSecondToGibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GigaBytesPerSecond.ToGibibytesPerSecond(value);
+				var convertBack = DataTransferRate.GibibytesPerSecond.ToGigaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(150.0, 139.6983861923)]
+		[TestCase(2.5, 2.328306436539)]
+		[TestCase(4.5, 4.19095158577)]
+		public void ConvertKnownGigaBytesPerSecondToGibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GigaBytesPerSecond.ToGibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGigaBytesPerSecondToTebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GigaBytesPerSecond.ToTebibytesPerSecond(value);
+				var convertBack = DataTransferRate.TebibytesPerSecond.ToGigaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4219.5, 3.837612894131)]
+		[TestCase(2500.0, 2.273736754432)]
+		[TestCase(1500.0, 1.364242052659)]
+		public void ConvertKnownGigaBytesPerSecondToTebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GigaBytesPerSecond.ToTebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGigaBytesPerSecondToPebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.GigaBytesPerSecond.ToPebibytesPerSecond(value);
+				var convertBack = DataTransferRate.PebibytesPerSecond.ToGigaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.33e+6, 2.957634137601)]
+		[TestCase(1.234e+6, 1.09601216991)]
+		[TestCase(1.7e+6, 1.50990331349)]
+		public void ConvertKnownGigaBytesPerSecondToPebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.GigaBytesPerSecond.ToPebibytesPerSecond(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -722,6 +2128,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromKibibitsPerSecondToPetaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KibibitsPerSecond.ToPetaBitsPerSecond(value);
+				var convertBack = DataTransferRate.PetaBitsPerSecond.ToKibibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.33e+12, 3.40992)]
+		[TestCase(1.5e+12, 1.536)]
+		[TestCase(4219500000000.0, 4.320768)]
+		public void ConvertKnownKibibitsPerSecondToPetaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KibibitsPerSecond.ToPetaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromKibibitsPerSecondToKiloBytesPerSecondAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -773,7 +2199,7 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[TestCase(12345678.0, 1.580347926)]
-		[TestCase(8e12, 1024000.00)]
+		[TestCase(8.0e12, 1024000.00)]
 		[TestCase(1.2e5, 0.01536)]
 		public void ConvertKnownKibibitsPerSecondToGigaBytesPerSecond(double input, double expectation)
 		{
@@ -793,11 +2219,31 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[TestCase(120000000.0, 0.01536)]
-		[TestCase(88e12, 11264.0)]
+		[TestCase(88.0e12, 11264.0)]
 		[TestCase(9000000.0, 0.001152)]
 		public void ConvertKnownKibibitsPerSecondToTeraBytesPerSecond(double input, double expectation)
 		{
 			var result = DataTransferRate.KibibitsPerSecond.ToTeraBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibitsPerSecondToPetaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KibibitsPerSecond.ToPetaBytesPerSecond(value);
+				var convertBack = DataTransferRate.PetaBytesPerSecond.ToKibibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.0e+13, 8.96)]
+		[TestCase(1.234e+13, 1.57952)]
+		[TestCase(3.33e+13, 4.2624)]
+		public void ConvertKnownKibibitsPerSecondToPetaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KibibitsPerSecond.ToPetaBytesPerSecond(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -818,6 +2264,569 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownKibibitsPerSecondToMebibitsPerSecond(double input, double expectation)
 		{
 			var result = DataTransferRate.KibibitsPerSecond.ToMebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibitsPerSecondToGibibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KibibitsPerSecond.ToGibibitsPerSecond(value);
+				var convertBack = DataTransferRate.GibibitsPerSecond.ToKibibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.13e+6, 6.799697875977)]
+		[TestCase(1.999e+6, 1.906394958496)]
+		[TestCase(7.89e+6, 7.524490356445)]
+		public void ConvertKnownKibibitsPerSecondToGibibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KibibitsPerSecond.ToGibibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibitsPerSecondToTebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KibibitsPerSecond.ToTebibitsPerSecond(value);
+				var convertBack = DataTransferRate.TebibitsPerSecond.ToKibibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5e+9, 2.328306436539)]
+		[TestCase(7.13e+9, 6.640329957008)]
+		[TestCase(5.08e+9, 4.731118679047)]
+		public void ConvertKnownKibibitsPerSecondToTebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KibibitsPerSecond.ToTebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibitsPerSecondToPebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KibibitsPerSecond.ToPebibitsPerSecond(value);
+				var convertBack = DataTransferRate.PebibitsPerSecond.ToKibibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.2e+12, 1.091393642128)]
+		[TestCase(3.3e+12, 3.001332515851)]
+		[TestCase(3.66e+12, 3.328750608489)]
+		public void ConvertKnownKibibitsPerSecondToPebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KibibitsPerSecond.ToPebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibitsPerSecondToKibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KibibitsPerSecond.ToKibibytesPerSecond(value);
+				var convertBack = DataTransferRate.KibibytesPerSecond.ToKibibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(17.0, 2.125)]
+		[TestCase(98.76, 12.345)]
+		[TestCase(55.55, 6.94375)]
+		public void ConvertKnownKibibitsPerSecondToKibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KibibitsPerSecond.ToKibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibitsPerSecondToMebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KibibitsPerSecond.ToMebibytesPerSecond(value);
+				var convertBack = DataTransferRate.MebibytesPerSecond.ToKibibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(50800.0, 6.201171875)]
+		[TestCase(25000.0, 3.0517578125)]
+		[TestCase(12000.0, 1.46484375)]
+		public void ConvertKnownKibibitsPerSecondToMebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KibibitsPerSecond.ToMebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibitsPerSecondToGibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KibibitsPerSecond.ToGibibytesPerSecond(value);
+				var convertBack = DataTransferRate.GibibytesPerSecond.ToKibibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.13e+7, 8.499622344971)]
+		[TestCase(2.5e+7, 2.98023223877)]
+		[TestCase(8.1e+7, 9.655952453613)]
+		public void ConvertKnownKibibitsPerSecondToGibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KibibitsPerSecond.ToGibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibitsPerSecondToTebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KibibitsPerSecond.ToTebibytesPerSecond(value);
+				var convertBack = DataTransferRate.TebibytesPerSecond.ToKibibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.999e+10, 2.32714228332)]
+		[TestCase(7.89e+10, 9.185168892145)]
+		[TestCase(42195000000.0, 4.912144504488)]
+		public void ConvertKnownKibibitsPerSecondToTebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KibibitsPerSecond.ToTebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibitsPerSecondToPebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KibibitsPerSecond.ToPebibytesPerSecond(value);
+				var convertBack = DataTransferRate.PebibytesPerSecond.ToKibibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.0e+13, 7.958078640513)]
+		[TestCase(6.4e+13, 7.275957614183)]
+		[TestCase(9.876e+12, 1.122771209339)]
+		public void ConvertKnownKibibitsPerSecondToPebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KibibitsPerSecond.ToPebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class KibibytesPerSecondTests
+	{
+		[Property]
+		public void FromKibibytesPerSecondToBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KibibytesPerSecond.ToBitsPerSecond(value);
+				var convertBack = DataTransferRate.BitsPerSecond.ToKibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.89, 64634.88)]
+		[TestCase(64.0, 524288.0)]
+		[TestCase(12.0, 98304.0)]
+		public void ConvertKnownKibibytesPerSecondToBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KibibytesPerSecond.ToBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesPerSecondToKiloBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KibibytesPerSecond.ToKiloBitsPerSecond(value);
+				var convertBack = DataTransferRate.KiloBitsPerSecond.ToKibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(812.5, 6656.0)]
+		[TestCase(150.0, 1228.8)]
+		[TestCase(90.9, 744.6528)]
+		public void ConvertKnownKibibytesPerSecondToKiloBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KibibytesPerSecond.ToKiloBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesPerSecondToMegaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KibibytesPerSecond.ToMegaBitsPerSecond(value);
+				var convertBack = DataTransferRate.MegaBitsPerSecond.ToKibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(555.5, 4.550656)]
+		[TestCase(150.0, 1.2288)]
+		[TestCase(987.6, 8.0904192)]
+		public void ConvertKnownKibibytesPerSecondToMegaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KibibytesPerSecond.ToMegaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesPerSecondToGigaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KibibytesPerSecond.ToGigaBitsPerSecond(value);
+				var convertBack = DataTransferRate.GigaBitsPerSecond.ToKibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(199900.0, 1.6375808)]
+		[TestCase(333000.0, 2.727936)]
+		[TestCase(640000.0, 5.24288)]
+		public void ConvertKnownKibibytesPerSecondToGigaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KibibytesPerSecond.ToGigaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesPerSecondToTeraBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KibibytesPerSecond.ToTeraBitsPerSecond(value);
+				var convertBack = DataTransferRate.TeraBitsPerSecond.ToKibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.234e+8, 1.0108928)]
+		[TestCase(3.66e+8, 2.998272)]
+		[TestCase(6.7e+8, 5.48864)]
+		public void ConvertKnownKibibytesPerSecondToTeraBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KibibytesPerSecond.ToTeraBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesPerSecondToPetaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KibibytesPerSecond.ToPetaBitsPerSecond(value);
+				var convertBack = DataTransferRate.PetaBitsPerSecond.ToKibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.3e+11, 2.70336)]
+		[TestCase(1.5e+11, 1.2288)]
+		[TestCase(421950000000.0, 3.4566144)]
+		public void ConvertKnownKibibytesPerSecondToPetaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KibibytesPerSecond.ToPetaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesPerSecondToKiloBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KibibytesPerSecond.ToKiloBytesPerSecond(value);
+				var convertBack = DataTransferRate.KiloBytesPerSecond.ToKibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(123.4, 126.3616)]
+		[TestCase(98.76, 101.13024)]
+		[TestCase(55.55, 56.8832)]
+		public void ConvertKnownKibibytesPerSecondToKiloBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KibibytesPerSecond.ToKiloBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesPerSecondToMegaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KibibytesPerSecond.ToMegaBytesPerSecond(value);
+				var convertBack = DataTransferRate.MegaBytesPerSecond.ToKibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2500.0, 2.56)]
+		[TestCase(8125.0, 8.32)]
+		[TestCase(4219.5, 4.320768)]
+		public void ConvertKnownKibibytesPerSecondToMegaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KibibytesPerSecond.ToMegaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesPerSecondToGigaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KibibytesPerSecond.ToGigaBytesPerSecond(value);
+				var convertBack = DataTransferRate.GigaBytesPerSecond.ToKibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5.555e+6, 5.68832)]
+		[TestCase(6.7e+6, 6.8608)]
+		[TestCase(1.7e+6, 1.7408)]
+		public void ConvertKnownKibibytesPerSecondToGigaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KibibytesPerSecond.ToGigaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesPerSecondToTeraBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KibibytesPerSecond.ToTeraBytesPerSecond(value);
+				var convertBack = DataTransferRate.TeraBytesPerSecond.ToKibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.13e+9, 7.30112)]
+		[TestCase(1.5e+9, 1.536)]
+		[TestCase(9.876e+8, 1.0113024)]
+		public void ConvertKnownKibibytesPerSecondToTeraBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KibibytesPerSecond.ToTeraBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesPerSecondToPetaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KibibytesPerSecond.ToPetaBytesPerSecond(value);
+				var convertBack = DataTransferRate.PetaBytesPerSecond.ToKibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.0e+12, 7.168)]
+		[TestCase(1.5e+12, 1.536)]
+		[TestCase(5.08e+12, 5.20192)]
+		public void ConvertKnownKibibytesPerSecondToPetaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KibibytesPerSecond.ToPetaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesPerSecondToKibibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KibibytesPerSecond.ToKibibitsPerSecond(value);
+				var convertBack = DataTransferRate.KibibitsPerSecond.ToKibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(25.0, 200.0)]
+		[TestCase(150.0, 1200.0)]
+		[TestCase(90.9, 727.2)]
+		public void ConvertKnownKibibytesPerSecondToKibibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KibibytesPerSecond.ToKibibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesPerSecondToMebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KibibytesPerSecond.ToMebibitsPerSecond(value);
+				var convertBack = DataTransferRate.MebibitsPerSecond.ToKibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(330.0, 2.578125)]
+		[TestCase(450.0, 3.515625)]
+		[TestCase(713.0, 5.5703125)]
+		public void ConvertKnownKibibytesPerSecondToMebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KibibytesPerSecond.ToMebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesPerSecondToGibibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KibibytesPerSecond.ToGibibitsPerSecond(value);
+				var convertBack = DataTransferRate.GibibitsPerSecond.ToKibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(670000.0, 5.111694335938)]
+		[TestCase(450000.0, 3.433227539063)]
+		[TestCase(366000.0, 2.792358398438)]
+		public void ConvertKnownKibibytesPerSecondToGibibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KibibytesPerSecond.ToGibibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesPerSecondToTebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KibibytesPerSecond.ToTebibitsPerSecond(value);
+				var convertBack = DataTransferRate.TebibitsPerSecond.ToKibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.13e+8, 5.312263965607)]
+		[TestCase(3.33e+8, 2.481043338776)]
+		[TestCase(1.2e+9, 8.940696716309)]
+		public void ConvertKnownKibibytesPerSecondToTebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KibibytesPerSecond.ToTebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesPerSecondToPebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KibibytesPerSecond.ToPebibitsPerSecond(value);
+				var convertBack = DataTransferRate.PebibitsPerSecond.ToKibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.33e+11, 2.422893885523)]
+		[TestCase(3.3e+11, 2.401066012681)]
+		[TestCase(7.0e+11, 5.093170329928)]
+		public void ConvertKnownKibibytesPerSecondToPebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KibibytesPerSecond.ToPebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesPerSecondToMebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KibibytesPerSecond.ToMebibytesPerSecond(value);
+				var convertBack = DataTransferRate.MebibytesPerSecond.ToKibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3660.0, 3.57421875)]
+		[TestCase(7890.0, 7.705078125)]
+		[TestCase(6700.0, 6.54296875)]
+		public void ConvertKnownKibibytesPerSecondToMebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KibibytesPerSecond.ToMebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesPerSecondToGibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KibibytesPerSecond.ToGibibytesPerSecond(value);
+				var convertBack = DataTransferRate.GibibytesPerSecond.ToKibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(8.1e+6, 7.724761962891)]
+		[TestCase(6.7e+6, 6.389617919922)]
+		[TestCase(3.33e+6, 3.175735473633)]
+		public void ConvertKnownKibibytesPerSecondToGibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KibibytesPerSecond.ToGibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesPerSecondToTebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KibibytesPerSecond.ToTebibytesPerSecond(value);
+				var convertBack = DataTransferRate.TebibytesPerSecond.ToKibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.66e+9, 3.408640623093)]
+		[TestCase(1.7e+9, 1.583248376846)]
+		[TestCase(1.234e+9, 1.149252057076)]
+		public void ConvertKnownKibibytesPerSecondToTebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KibibytesPerSecond.ToTebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKibibytesPerSecondToPebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KibibytesPerSecond.ToPebibytesPerSecond(value);
+				var convertBack = DataTransferRate.PebibytesPerSecond.ToKibibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.66e+12, 3.328750608489)]
+		[TestCase(6.4e+12, 5.820766091347)]
+		[TestCase(4.5e+12, 4.092726157978)]
+		public void ConvertKnownKibibytesPerSecondToPebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KibibytesPerSecond.ToPebibytesPerSecond(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -905,6 +2914,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromKiloBitsPerSecondToPetaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KiloBitsPerSecond.ToPetaBitsPerSecond(value);
+				var convertBack = DataTransferRate.PetaBitsPerSecond.ToKiloBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.2e+12, 1.2)]
+		[TestCase(6.7e+12, 6.7)]
+		[TestCase(8.125e+12, 8.125)]
+		public void ConvertKnownKiloBitsPerSecondToPetaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KiloBitsPerSecond.ToPetaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromKiloBitsPerSecondToKiloBytesPerSecondAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -985,6 +3014,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromKiloBitsPerSecondToPetaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KiloBitsPerSecond.ToPetaBytesPerSecond(value);
+				var convertBack = DataTransferRate.PetaBytesPerSecond.ToKiloBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.33e+13, 4.1625)]
+		[TestCase(6.7e+13, 8.375)]
+		[TestCase(6.4e+13, 8.0)]
+		public void ConvertKnownKiloBitsPerSecondToPetaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KiloBitsPerSecond.ToPetaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromKiloBitsPerSecondToKibibitsPerSecondAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -1021,6 +3070,166 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownKiloBitsPerSecondToMebibitsPerSecond(double input, double expectation)
 		{
 			var result = DataTransferRate.KiloBitsPerSecond.ToMebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKiloBitsPerSecondToGibibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KiloBitsPerSecond.ToGibibitsPerSecond(value);
+				var convertBack = DataTransferRate.GibibitsPerSecond.ToKiloBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4219500.0, 3.92971560359)]
+		[TestCase(6.7e+6, 6.239861249924)]
+		[TestCase(7.89e+6, 7.348135113716)]
+		public void ConvertKnownKiloBitsPerSecondToGibibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KiloBitsPerSecond.ToGibibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKiloBitsPerSecondToTebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KiloBitsPerSecond.ToTebibitsPerSecond(value);
+				var convertBack = DataTransferRate.TebibitsPerSecond.ToKiloBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.1e+9, 1.00044417195)]
+		[TestCase(3.3e+9, 3.001332515851)]
+		[TestCase(7.89e+9, 7.175913196988)]
+		public void ConvertKnownKiloBitsPerSecondToTebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KiloBitsPerSecond.ToTebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKiloBitsPerSecondToPebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KiloBitsPerSecond.ToPebibitsPerSecond(value);
+				var convertBack = DataTransferRate.PebibitsPerSecond.ToKiloBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5e+12, 2.22044604925)]
+		[TestCase(1.7e+12, 1.50990331349)]
+		[TestCase(1.2e+12, 1.06581410364)]
+		public void ConvertKnownKiloBitsPerSecondToPebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KiloBitsPerSecond.ToPebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKiloBitsPerSecondToKibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KiloBitsPerSecond.ToKibibytesPerSecond(value);
+				var convertBack = DataTransferRate.KibibytesPerSecond.ToKiloBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(12.0, 1.46484375)]
+		[TestCase(55.55, 6.781005859375)]
+		[TestCase(33.0, 4.0283203125)]
+		public void ConvertKnownKiloBitsPerSecondToKibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KiloBitsPerSecond.ToKibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKiloBitsPerSecondToMebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KiloBitsPerSecond.ToMebibytesPerSecond(value);
+				var convertBack = DataTransferRate.MebibytesPerSecond.ToKiloBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(25000.0, 2.98023223877)]
+		[TestCase(78900.0, 9.405612945557)]
+		[TestCase(42195.0, 5.030035972595)]
+		public void ConvertKnownKiloBitsPerSecondToMebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KiloBitsPerSecond.ToMebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKiloBitsPerSecondToGibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KiloBitsPerSecond.ToGibibytesPerSecond(value);
+				var convertBack = DataTransferRate.GibibytesPerSecond.ToKiloBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.4e+7, 7.450580596924)]
+		[TestCase(7.89e+7, 9.185168892145)]
+		[TestCase(8.1e+7, 9.429641067982)]
+		public void ConvertKnownKiloBitsPerSecondToGibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KiloBitsPerSecond.ToGibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKiloBitsPerSecondToTebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KiloBitsPerSecond.ToTebibytesPerSecond(value);
+				var convertBack = DataTransferRate.TebibytesPerSecond.ToKiloBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(8.1e+10, 9.208633855451)]
+		[TestCase(9.09e+9, 1.033413354889)]
+		[TestCase(1.5e+10, 1.705302565824)]
+		public void ConvertKnownKiloBitsPerSecondToTebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KiloBitsPerSecond.ToTebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKiloBitsPerSecondToPebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KiloBitsPerSecond.ToPebibytesPerSecond(value);
+				var convertBack = DataTransferRate.PebibytesPerSecond.ToKiloBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.13e+13, 7.915890165577)]
+		[TestCase(3.3e+13, 3.663735981263)]
+		[TestCase(7.89e+13, 8.759659664292)]
+		public void ConvertKnownKiloBitsPerSecondToPebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KiloBitsPerSecond.ToPebibytesPerSecond(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -1128,6 +3337,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromKiloBytesPerSecondToPetaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KiloBytesPerSecond.ToPetaBitsPerSecond(value);
+				var convertBack = DataTransferRate.PetaBitsPerSecond.ToKiloBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.1e+12, 8.8)]
+		[TestCase(9.876e+11, 7.9008)]
+		[TestCase(5.08e+11, 4.064)]
+		public void ConvertKnownKiloBytesPerSecondToPetaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KiloBytesPerSecond.ToPetaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromKiloBytesPerSecondToMegaBytesPerSecondAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -1178,12 +3407,32 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(0.9, 9e-10)]
+		[TestCase(0.9, 9.0e-10)]
 		[TestCase(140000000.0, 0.14)]
-		[TestCase(7.0, 7e-9)]
+		[TestCase(7.0, 7.0e-9)]
 		public void ConvertKnownKiloBytesPerSecondToTeraBytesPerSecond(double input, double expectation)
 		{
 			var result = DataTransferRate.KiloBytesPerSecond.ToTeraBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKiloBytesPerSecondToPetaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KiloBytesPerSecond.ToPetaBytesPerSecond(value);
+				var convertBack = DataTransferRate.PetaBytesPerSecond.ToKiloBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7e+12, 6.7)]
+		[TestCase(3.3e+12, 3.3)]
+		[TestCase(7.89e+12, 7.89)]
+		public void ConvertKnownKiloBytesPerSecondToPetaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KiloBytesPerSecond.ToPetaBytesPerSecond(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -1199,7 +3448,7 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[TestCase(0.009, 0.0703125)]
-		[TestCase(6e+3, 46875.0)]
+		[TestCase(6.0e+3, 46875.0)]
 		[TestCase(1.23, 9.609375)]
 		public void ConvertKnownKiloBytesPerSecondToKibibitsPerSecond(double input, double expectation)
 		{
@@ -1224,6 +3473,166 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownKiloBytesPerSecondToMebibitsPerSecond(double input, double expectation)
 		{
 			var result = DataTransferRate.KiloBytesPerSecond.ToMebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKiloBytesPerSecondToGibibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KiloBytesPerSecond.ToGibibitsPerSecond(value);
+				var convertBack = DataTransferRate.GibibitsPerSecond.ToKiloBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(987600.0, 7.358193397522)]
+		[TestCase(250000.0, 1.862645149231)]
+		[TestCase(810000.0, 6.034970283508)]
+		public void ConvertKnownKiloBytesPerSecondToGibibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KiloBytesPerSecond.ToGibibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKiloBytesPerSecondToTebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KiloBytesPerSecond.ToTebibitsPerSecond(value);
+				var convertBack = DataTransferRate.TebibitsPerSecond.ToKiloBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(9.876e+8, 7.185735739768)]
+		[TestCase(1.7e+8, 1.236912794411)]
+		[TestCase(3.3e+8, 2.401066012681)]
+		public void ConvertKnownKiloBytesPerSecondToTebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KiloBytesPerSecond.ToTebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKiloBytesPerSecondToPebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KiloBytesPerSecond.ToPebibitsPerSecond(value);
+				var convertBack = DataTransferRate.PebibitsPerSecond.ToKiloBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.33e+11, 2.366107310081)]
+		[TestCase(9.876e+11, 7.017320058367)]
+		[TestCase(7.89e+11, 5.606182185147)]
+		public void ConvertKnownKiloBytesPerSecondToPebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KiloBytesPerSecond.ToPebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKiloBytesPerSecondToKibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KiloBytesPerSecond.ToKibibytesPerSecond(value);
+				var convertBack = DataTransferRate.KibibytesPerSecond.ToKiloBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.89, 7.705078125)]
+		[TestCase(17.0, 16.6015625)]
+		[TestCase(98.76, 96.4453125)]
+		public void ConvertKnownKiloBytesPerSecondToKibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KiloBytesPerSecond.ToKibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKiloBytesPerSecondToMebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KiloBytesPerSecond.ToMebibytesPerSecond(value);
+				var convertBack = DataTransferRate.MebibytesPerSecond.ToKiloBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(9876.0, 9.418487548828)]
+		[TestCase(7000.0, 6.675720214844)]
+		[TestCase(9090.0, 8.668899536133)]
+		public void ConvertKnownKiloBytesPerSecondToMebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KiloBytesPerSecond.ToMebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKiloBytesPerSecondToGibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KiloBytesPerSecond.ToGibibytesPerSecond(value);
+				var convertBack = DataTransferRate.GibibytesPerSecond.ToKiloBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(8.125e+6, 7.566995918751)]
+		[TestCase(5.555e+6, 5.173496901989)]
+		[TestCase(8.1e+6, 7.543712854385)]
+		public void ConvertKnownKiloBytesPerSecondToGibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KiloBytesPerSecond.ToGibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKiloBytesPerSecondToTebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KiloBytesPerSecond.ToTebibytesPerSecond(value);
+				var convertBack = DataTransferRate.TebibytesPerSecond.ToKiloBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(9.876e+9, 8.982169674709)]
+		[TestCase(2.5e+9, 2.273736754432)]
+		[TestCase(1.2e+9, 1.091393642128)]
+		public void ConvertKnownKiloBytesPerSecondToTebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KiloBytesPerSecond.ToTebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKiloBytesPerSecondToPebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.KiloBytesPerSecond.ToPebibytesPerSecond(value);
+				var convertBack = DataTransferRate.PebibytesPerSecond.ToKiloBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5.555e+12, 4.933831121434)]
+		[TestCase(1.7e+12, 1.50990331349)]
+		[TestCase(1.1e+13, 9.769962616701)]
+		public void ConvertKnownKiloBytesPerSecondToPebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.KiloBytesPerSecond.ToPebibytesPerSecond(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -1331,6 +3740,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromMebibitsPerSecondToPetaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MebibitsPerSecond.ToPetaBitsPerSecond(value);
+				var convertBack = DataTransferRate.PetaBitsPerSecond.ToMebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.2e+9, 1.2582912)]
+		[TestCase(3.66e+9, 3.83778816)]
+		[TestCase(1.5e+9, 1.572864)]
+		public void ConvertKnownMebibitsPerSecondToPetaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MebibitsPerSecond.ToPetaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromMebibitsPerSecondToKiloBytesPerSecondAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -1411,6 +3840,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromMebibitsPerSecondToPetaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MebibitsPerSecond.ToPetaBytesPerSecond(value);
+				var convertBack = DataTransferRate.PetaBytesPerSecond.ToMebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5e+10, 3.2768)]
+		[TestCase(9.09e+9, 1.19144448)]
+		[TestCase(9.876e+9, 1.294467072)]
+		public void ConvertKnownMebibitsPerSecondToPetaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MebibitsPerSecond.ToPetaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromMebibitsPerSecondToKibibitsPerSecondAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -1427,6 +3876,569 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownMebibitsPerSecondToKibibitsPerSecond(double input, double expectation)
 		{
 			var result = DataTransferRate.MebibitsPerSecond.ToKibibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibitsPerSecondToGibibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MebibitsPerSecond.ToGibibitsPerSecond(value);
+				var convertBack = DataTransferRate.GibibitsPerSecond.ToMebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3300.0, 3.22265625)]
+		[TestCase(7000.0, 6.8359375)]
+		[TestCase(1200.0, 1.171875)]
+		public void ConvertKnownMebibitsPerSecondToGibibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MebibitsPerSecond.ToGibibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibitsPerSecondToTebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MebibitsPerSecond.ToTebibitsPerSecond(value);
+				var convertBack = DataTransferRate.TebibitsPerSecond.ToMebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.2e+6, 1.144409179688)]
+		[TestCase(2.5e+6, 2.384185791016)]
+		[TestCase(1.999e+6, 1.906394958496)]
+		public void ConvertKnownMebibitsPerSecondToTebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MebibitsPerSecond.ToTebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibitsPerSecondToPebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MebibitsPerSecond.ToPebibitsPerSecond(value);
+				var convertBack = DataTransferRate.PebibitsPerSecond.ToMebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5e+9, 2.328306436539)]
+		[TestCase(9.09e+9, 8.465722203255)]
+		[TestCase(1.7e+9, 1.583248376846)]
+		public void ConvertKnownMebibitsPerSecondToPebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MebibitsPerSecond.ToPebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibitsPerSecondToKibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MebibitsPerSecond.ToKibibytesPerSecond(value);
+				var convertBack = DataTransferRate.KibibytesPerSecond.ToMebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.3, 422.4)]
+		[TestCase(333.0, 42624.0)]
+		[TestCase(55.55, 7110.4)]
+		public void ConvertKnownMebibitsPerSecondToKibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MebibitsPerSecond.ToKibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibitsPerSecondToMebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MebibitsPerSecond.ToMebibytesPerSecond(value);
+				var convertBack = DataTransferRate.MebibytesPerSecond.ToMebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(90.9, 11.3625)]
+		[TestCase(123.4, 15.425)]
+		[TestCase(42.195, 5.274375)]
+		public void ConvertKnownMebibitsPerSecondToMebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MebibitsPerSecond.ToMebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibitsPerSecondToGibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MebibitsPerSecond.ToGibibytesPerSecond(value);
+				var convertBack = DataTransferRate.GibibytesPerSecond.ToMebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(25000.0, 3.0517578125)]
+		[TestCase(42195.0, 5.150756835938)]
+		[TestCase(78900.0, 9.63134765625)]
+		public void ConvertKnownMebibitsPerSecondToGibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MebibitsPerSecond.ToGibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibitsPerSecondToTebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MebibitsPerSecond.ToTebibytesPerSecond(value);
+				var convertBack = DataTransferRate.TebibytesPerSecond.ToMebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(42195000.0, 5.030035972595)]
+		[TestCase(6.7e+7, 7.987022399902)]
+		[TestCase(5.08e+7, 6.05583190918)]
+		public void ConvertKnownMebibitsPerSecondToTebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MebibitsPerSecond.ToTebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibitsPerSecondToPebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MebibitsPerSecond.ToPebibytesPerSecond(value);
+				var convertBack = DataTransferRate.PebibytesPerSecond.ToMebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.5e+10, 1.746229827404)]
+		[TestCase(2.5e+10, 2.910383045673)]
+		[TestCase(4.5e+10, 5.238689482212)]
+		public void ConvertKnownMebibitsPerSecondToPebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MebibitsPerSecond.ToPebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class MebibytesPerSecondTests
+	{
+		[Property]
+		public void FromMebibytesPerSecondToBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MebibytesPerSecond.ToBitsPerSecond(value);
+				var convertBack = DataTransferRate.BitsPerSecond.ToMebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.081, 679477.248)]
+		[TestCase(0.0713, 598107.7504)]
+		[TestCase(0.025, 209715.2)]
+		public void ConvertKnownMebibytesPerSecondToBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MebibytesPerSecond.ToBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesPerSecondToKiloBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MebibytesPerSecond.ToKiloBitsPerSecond(value);
+				var convertBack = DataTransferRate.KiloBitsPerSecond.ToMebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(12.34, 103515.42272)]
+		[TestCase(55.55, 465987.1744)]
+		[TestCase(8.1, 67947.7248)]
+		public void ConvertKnownMebibytesPerSecondToKiloBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MebibytesPerSecond.ToKiloBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesPerSecondToMegaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MebibytesPerSecond.ToMegaBitsPerSecond(value);
+				var convertBack = DataTransferRate.MegaBitsPerSecond.ToMebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(25.0, 209.7152)]
+		[TestCase(5.08, 42.61412864)]
+		[TestCase(36.6, 307.0230528)]
+		public void ConvertKnownMebibytesPerSecondToMegaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MebibytesPerSecond.ToMegaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesPerSecondToGigaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MebibytesPerSecond.ToGigaBitsPerSecond(value);
+				var convertBack = DataTransferRate.GigaBitsPerSecond.ToMebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(333.0, 2.793406464)]
+		[TestCase(987.6, 8.2845892608)]
+		[TestCase(150.0, 1.2582912)]
+		public void ConvertKnownMebibytesPerSecondToGigaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MebibytesPerSecond.ToGigaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesPerSecondToTeraBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MebibytesPerSecond.ToTeraBitsPerSecond(value);
+				var convertBack = DataTransferRate.TeraBitsPerSecond.ToMebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(713000.0, 5.981077504)]
+		[TestCase(199900.0, 1.6768827392)]
+		[TestCase(450000.0, 3.7748736)]
+		public void ConvertKnownMebibytesPerSecondToTeraBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MebibytesPerSecond.ToTeraBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesPerSecondToPetaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MebibytesPerSecond.ToPetaBitsPerSecond(value);
+				var convertBack = DataTransferRate.PetaBitsPerSecond.ToMebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(8.125e+8, 6.815744)]
+		[TestCase(9.876e+8, 8.2845892608)]
+		[TestCase(7.13e+8, 5.981077504)]
+		public void ConvertKnownMebibytesPerSecondToPetaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MebibytesPerSecond.ToPetaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesPerSecondToKiloBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MebibytesPerSecond.ToKiloBytesPerSecond(value);
+				var convertBack = DataTransferRate.KiloBytesPerSecond.ToMebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(98.76, 103557.36576)]
+		[TestCase(3.3, 3460.3008)]
+		[TestCase(42.195, 44244.66432)]
+		public void ConvertKnownMebibytesPerSecondToKiloBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MebibytesPerSecond.ToKiloBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesPerSecondToMegaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MebibytesPerSecond.ToMegaBytesPerSecond(value);
+				var convertBack = DataTransferRate.MegaBytesPerSecond.ToMebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(90.9, 95.3155584)]
+		[TestCase(36.6, 38.3778816)]
+		[TestCase(3.3, 3.4603008)]
+		public void ConvertKnownMebibytesPerSecondToMegaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MebibytesPerSecond.ToMegaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesPerSecondToGigaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MebibytesPerSecond.ToGigaBytesPerSecond(value);
+				var convertBack = DataTransferRate.GigaBytesPerSecond.ToMebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3660.0, 3.83778816)]
+		[TestCase(3330.0, 3.49175808)]
+		[TestCase(1999.0, 2.096103424)]
+		public void ConvertKnownMebibytesPerSecondToGigaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MebibytesPerSecond.ToGigaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesPerSecondToTeraBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MebibytesPerSecond.ToTeraBytesPerSecond(value);
+				var convertBack = DataTransferRate.TeraBytesPerSecond.ToMebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.4e+6, 6.7108864)]
+		[TestCase(7.0e+6, 7.340032)]
+		[TestCase(2.5e+6, 2.62144)]
+		public void ConvertKnownMebibytesPerSecondToTeraBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MebibytesPerSecond.ToTeraBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesPerSecondToPetaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MebibytesPerSecond.ToPetaBytesPerSecond(value);
+				var convertBack = DataTransferRate.PetaBytesPerSecond.ToMebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.999e+9, 2.096103424)]
+		[TestCase(4219500000.0, 4.424466432)]
+		[TestCase(2.5e+9, 2.62144)]
+		public void ConvertKnownMebibytesPerSecondToPetaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MebibytesPerSecond.ToPetaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesPerSecondToKibibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MebibytesPerSecond.ToKibibitsPerSecond(value);
+				var convertBack = DataTransferRate.KibibitsPerSecond.ToMebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.89, 64634.88)]
+		[TestCase(15.0, 122880.0)]
+		[TestCase(4.5, 36864.0)]
+		public void ConvertKnownMebibytesPerSecondToKibibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MebibytesPerSecond.ToKibibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesPerSecondToMebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MebibytesPerSecond.ToMebibitsPerSecond(value);
+				var convertBack = DataTransferRate.MebibitsPerSecond.ToMebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(123.4, 987.2)]
+		[TestCase(17.0, 136.0)]
+		[TestCase(42.195, 337.56)]
+		public void ConvertKnownMebibytesPerSecondToMebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MebibytesPerSecond.ToMebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesPerSecondToGibibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MebibytesPerSecond.ToGibibitsPerSecond(value);
+				var convertBack = DataTransferRate.GibibitsPerSecond.ToMebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(810.0, 6.328125)]
+		[TestCase(330.0, 2.578125)]
+		[TestCase(789.0, 6.1640625)]
+		public void ConvertKnownMebibytesPerSecondToGibibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MebibytesPerSecond.ToGibibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesPerSecondToTebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MebibytesPerSecond.ToTebibitsPerSecond(value);
+				var convertBack = DataTransferRate.TebibitsPerSecond.ToMebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(508000.0, 3.875732421875)]
+		[TestCase(789000.0, 6.019592285156)]
+		[TestCase(1.234e+6, 9.414672851563)]
+		public void ConvertKnownMebibytesPerSecondToTebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MebibytesPerSecond.ToTebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesPerSecondToPebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MebibytesPerSecond.ToPebibitsPerSecond(value);
+				var convertBack = DataTransferRate.PebibitsPerSecond.ToMebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.2e+9, 8.940696716309)]
+		[TestCase(2.5e+8, 1.862645149231)]
+		[TestCase(4.5e+8, 3.352761268616)]
+		public void ConvertKnownMebibytesPerSecondToPebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MebibytesPerSecond.ToPebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesPerSecondToKibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MebibytesPerSecond.ToKibibytesPerSecond(value);
+				var convertBack = DataTransferRate.KibibytesPerSecond.ToMebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5.08, 5201.92)]
+		[TestCase(98.76, 101130.24)]
+		[TestCase(6.7, 6860.8)]
+		public void ConvertKnownMebibytesPerSecondToKibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MebibytesPerSecond.ToKibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesPerSecondToGibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MebibytesPerSecond.ToGibibytesPerSecond(value);
+				var convertBack = DataTransferRate.GibibytesPerSecond.ToMebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1700.0, 1.66015625)]
+		[TestCase(4500.0, 4.39453125)]
+		[TestCase(4219.5, 4.12060546875)]
+		public void ConvertKnownMebibytesPerSecondToGibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MebibytesPerSecond.ToGibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesPerSecondToTebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MebibytesPerSecond.ToTebibytesPerSecond(value);
+				var convertBack = DataTransferRate.TebibytesPerSecond.ToMebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.999e+6, 1.906394958496)]
+		[TestCase(7.13e+6, 6.799697875977)]
+		[TestCase(6.7e+6, 6.389617919922)]
+		public void ConvertKnownMebibytesPerSecondToTebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MebibytesPerSecond.ToTebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMebibytesPerSecondToPebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MebibytesPerSecond.ToPebibytesPerSecond(value);
+				var convertBack = DataTransferRate.PebibytesPerSecond.ToMebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.234e+9, 1.149252057076)]
+		[TestCase(7.0e+9, 6.519258022308)]
+		[TestCase(6.7e+9, 6.239861249924)]
+		public void ConvertKnownMebibytesPerSecondToPebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MebibytesPerSecond.ToPebibytesPerSecond(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -1514,6 +4526,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromMegaBitsPerSecondToPetaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MegaBitsPerSecond.ToPetaBitsPerSecond(value);
+				var convertBack = DataTransferRate.PetaBitsPerSecond.ToMegaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.999e+9, 1.999)]
+		[TestCase(3.66e+9, 3.66)]
+		[TestCase(8.125e+9, 8.125)]
+		public void ConvertKnownMegaBitsPerSecondToPetaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MegaBitsPerSecond.ToPetaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromMegaBitsPerSecondToKiloBytesPerSecondAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -1594,6 +4626,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromMegaBitsPerSecondToPetaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MegaBitsPerSecond.ToPetaBytesPerSecond(value);
+				var convertBack = DataTransferRate.PetaBytesPerSecond.ToMegaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.0e+10, 8.75)]
+		[TestCase(1.1e+10, 1.375)]
+		[TestCase(9.09e+9, 1.13625)]
+		public void ConvertKnownMegaBitsPerSecondToPetaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MegaBitsPerSecond.ToPetaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromMegaBitsPerSecondToKibibitsPerSecondAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -1604,9 +4656,9 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(12.0, 11718.756)]
 		[TestCase(0.9, 878.906)]
 		[TestCase(1.23, 1201.172)]
+		[TestCase(25.0, 24414.0625)]
 		public void ConvertKnownMegaBitsPerSecondToKibibitsPerSecond(double input, double expectation)
 		{
 			var result = DataTransferRate.MegaBitsPerSecond.ToKibibitsPerSecond(input);
@@ -1633,6 +4685,166 @@ namespace PutridParrot.Units.Tests
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
+		[Property]
+		public void FromMegaBitsPerSecondToGibibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MegaBitsPerSecond.ToGibibitsPerSecond(value);
+				var convertBack = DataTransferRate.GibibitsPerSecond.ToMegaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7000.0, 6.519258022308)]
+		[TestCase(1999.0, 1.861713826656)]
+		[TestCase(2500.0, 2.328306436539)]
+		public void ConvertKnownMegaBitsPerSecondToGibibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MegaBitsPerSecond.ToGibibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegaBitsPerSecondToTebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MegaBitsPerSecond.ToTebibitsPerSecond(value);
+				var convertBack = DataTransferRate.TebibitsPerSecond.ToMegaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.3e+6, 3.001332515851)]
+		[TestCase(9.876e+6, 8.982169674709)]
+		[TestCase(2.5e+6, 2.273736754432)]
+		public void ConvertKnownMegaBitsPerSecondToTebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MegaBitsPerSecond.ToTebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegaBitsPerSecondToPebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MegaBitsPerSecond.ToPebibitsPerSecond(value);
+				var convertBack = DataTransferRate.PebibitsPerSecond.ToMegaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5e+9, 2.22044604925)]
+		[TestCase(5.555e+9, 4.933831121434)]
+		[TestCase(1.7e+9, 1.50990331349)]
+		public void ConvertKnownMegaBitsPerSecondToPebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MegaBitsPerSecond.ToPebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegaBitsPerSecondToKibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MegaBitsPerSecond.ToKibibytesPerSecond(value);
+				var convertBack = DataTransferRate.KibibytesPerSecond.ToMegaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(812.5, 99182.12890625)]
+		[TestCase(5.08, 620.1171875)]
+		[TestCase(7.89, 963.134765625)]
+		public void ConvertKnownMegaBitsPerSecondToKibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MegaBitsPerSecond.ToKibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegaBitsPerSecondToMebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MegaBitsPerSecond.ToMebibytesPerSecond(value);
+				var convertBack = DataTransferRate.MebibytesPerSecond.ToMegaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(64.0, 7.62939453125)]
+		[TestCase(42.195, 5.030035972595)]
+		[TestCase(25.0, 2.98023223877)]
+		public void ConvertKnownMegaBitsPerSecondToMebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MegaBitsPerSecond.ToMebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegaBitsPerSecondToGibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MegaBitsPerSecond.ToGibibytesPerSecond(value);
+				var convertBack = DataTransferRate.GibibytesPerSecond.ToMegaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(67000.0, 7.799826562405)]
+		[TestCase(9090.0, 1.058215275407)]
+		[TestCase(81250.0, 9.458744898438)]
+		public void ConvertKnownMegaBitsPerSecondToGibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MegaBitsPerSecond.ToGibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegaBitsPerSecondToTebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MegaBitsPerSecond.ToTebibytesPerSecond(value);
+				var convertBack = DataTransferRate.TebibytesPerSecond.ToMegaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7e+7, 7.617018127348)]
+		[TestCase(9.09e+6, 1.033413354889)]
+		[TestCase(3.66e+7, 4.160938260611)]
+		public void ConvertKnownMegaBitsPerSecondToTebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MegaBitsPerSecond.ToTebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegaBitsPerSecondToPebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MegaBitsPerSecond.ToPebibytesPerSecond(value);
+				var convertBack = DataTransferRate.PebibytesPerSecond.ToMegaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.1e+10, 1.221245327088)]
+		[TestCase(4.5e+10, 4.996003610813)]
+		[TestCase(2.5e+10, 2.775557561563)]
+		public void ConvertKnownMegaBitsPerSecondToPebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MegaBitsPerSecond.ToPebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 	}
 	public class MegaBytesPerSecondTests
 	{
@@ -1649,7 +4861,7 @@ namespace PutridParrot.Units.Tests
 
 		[TestCase(0.04, 320000.0)]
 		[TestCase(0.0091, 72800.0)]
-		[TestCase(3e-5, 240.0)]
+		[TestCase(3.0e-5, 240.0)]
 		public void ConvertKnownMegaBytesPerSecondToBitsPerSecond(double input, double expectation)
 		{
 			var result = DataTransferRate.MegaBytesPerSecond.ToBitsPerSecond(input);
@@ -1729,10 +4941,30 @@ namespace PutridParrot.Units.Tests
 
 		[TestCase(18000.0, 0.144)]
 		[TestCase(9718290.0, 77.74632)]
-		[TestCase(9e12, 72000000.0)]
+		[TestCase(9.0e12, 72000000.0)]
 		public void ConvertKnownMegaBytesPerSecondToTeraBitsPerSecond(double input, double expectation)
 		{
 			var result = DataTransferRate.MegaBytesPerSecond.ToTeraBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegaBytesPerSecondToPetaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MegaBytesPerSecond.ToPetaBitsPerSecond(value);
+				var convertBack = DataTransferRate.PetaBitsPerSecond.ToMegaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7e+8, 5.36)]
+		[TestCase(1.1e+9, 8.8)]
+		[TestCase(3.3e+8, 2.64)]
+		public void ConvertKnownMegaBytesPerSecondToPetaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MegaBytesPerSecond.ToPetaBitsPerSecond(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -1769,7 +5001,7 @@ namespace PutridParrot.Units.Tests
 
 		[TestCase(123.4, 0.1234)]
 		[TestCase(900.0, 0.9)]
-		[TestCase(8e6, 8000.0)]
+		[TestCase(8.0e6, 8000.0)]
 		public void ConvertKnownMegaBytesPerSecondToGigaBytesPerSecond(double input, double expectation)
 		{
 			var result = DataTransferRate.MegaBytesPerSecond.ToGigaBytesPerSecond(input);
@@ -1793,6 +5025,26 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownMegaBytesPerSecondToTeraBytesPerSecond(double input, double expectation)
 		{
 			var result = DataTransferRate.MegaBytesPerSecond.ToTeraBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegaBytesPerSecondToPetaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MegaBytesPerSecond.ToPetaBytesPerSecond(value);
+				var convertBack = DataTransferRate.PetaBytesPerSecond.ToMegaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.3e+9, 3.3)]
+		[TestCase(7.0e+9, 7.0)]
+		[TestCase(1.1e+9, 1.1)]
+		public void ConvertKnownMegaBytesPerSecondToPetaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MegaBytesPerSecond.ToPetaBytesPerSecond(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -1833,6 +5085,2584 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownMegaBytesPerSecondToMebibitsPerSecond(double input, double expectation)
 		{
 			var result = DataTransferRate.MegaBytesPerSecond.ToMebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegaBytesPerSecondToGibibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MegaBytesPerSecond.ToGibibitsPerSecond(value);
+				var convertBack = DataTransferRate.GibibitsPerSecond.ToMegaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(508.0, 3.784894943237)]
+		[TestCase(150.0, 1.117587089539)]
+		[TestCase(713.0, 5.312263965607)]
+		public void ConvertKnownMegaBytesPerSecondToGibibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MegaBytesPerSecond.ToGibibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegaBytesPerSecondToTebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MegaBytesPerSecond.ToTebibitsPerSecond(value);
+				var convertBack = DataTransferRate.TebibitsPerSecond.ToMegaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(508000.0, 3.696186468005)]
+		[TestCase(1.1e+6, 8.003553375602)]
+		[TestCase(713000.0, 5.187757778913)]
+		public void ConvertKnownMegaBytesPerSecondToTebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MegaBytesPerSecond.ToTebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegaBytesPerSecondToPebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MegaBytesPerSecond.ToPebibitsPerSecond(value);
+				var convertBack = DataTransferRate.PebibitsPerSecond.ToMegaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4.5e+8, 3.19744231092)]
+		[TestCase(6.4e+8, 4.547473508865)]
+		[TestCase(2.5e+8, 1.7763568394)]
+		public void ConvertKnownMegaBytesPerSecondToPebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MegaBytesPerSecond.ToPebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegaBytesPerSecondToKibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MegaBytesPerSecond.ToKibibytesPerSecond(value);
+				var convertBack = DataTransferRate.KibibytesPerSecond.ToMegaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5.08, 4960.9375)]
+		[TestCase(150.0, 146484.375)]
+		[TestCase(36.6, 35742.1875)]
+		public void ConvertKnownMegaBytesPerSecondToKibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MegaBytesPerSecond.ToKibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegaBytesPerSecondToMebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MegaBytesPerSecond.ToMebibytesPerSecond(value);
+				var convertBack = DataTransferRate.MebibytesPerSecond.ToMegaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.1, 1.049041748047)]
+		[TestCase(7.0, 6.675720214844)]
+		[TestCase(98.76, 94.18487548828)]
+		public void ConvertKnownMegaBytesPerSecondToMebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MegaBytesPerSecond.ToMebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegaBytesPerSecondToGibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MegaBytesPerSecond.ToGibibytesPerSecond(value);
+				var convertBack = DataTransferRate.GibibytesPerSecond.ToMegaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1999.0, 1.861713826656)]
+		[TestCase(3330.0, 3.10130417347)]
+		[TestCase(3300.0, 3.073364496231)]
+		public void ConvertKnownMegaBytesPerSecondToGibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MegaBytesPerSecond.ToGibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegaBytesPerSecondToTebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MegaBytesPerSecond.ToTebibytesPerSecond(value);
+				var convertBack = DataTransferRate.TebibytesPerSecond.ToMegaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.13e+6, 6.484697223641)]
+		[TestCase(5.555e+6, 5.052243068349)]
+		[TestCase(5.08e+6, 4.620233085006)]
+		public void ConvertKnownMegaBytesPerSecondToTebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MegaBytesPerSecond.ToTebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegaBytesPerSecondToPebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.MegaBytesPerSecond.ToPebibytesPerSecond(value);
+				var convertBack = DataTransferRate.PebibytesPerSecond.ToMegaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.2e+9, 1.06581410364)]
+		[TestCase(1.999e+9, 1.775468660981)]
+		[TestCase(8.1e+9, 7.194245199571)]
+		public void ConvertKnownMegaBytesPerSecondToPebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.MegaBytesPerSecond.ToPebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class PebibitsPerSecondTests
+	{
+		[Property]
+		public void FromPebibitsPerSecondToBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibitsPerSecond.ToBitsPerSecond(value);
+				var convertBack = DataTransferRate.BitsPerSecond.ToPebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(8.125e-10, 914793.6743096)]
+		[TestCase(2.5e-10, 281474.9767107)]
+		[TestCase(1.1e-10, 123848.9897527)]
+		public void ConvertKnownPebibitsPerSecondToBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibitsPerSecond.ToBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsPerSecondToKiloBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibitsPerSecond.ToKiloBitsPerSecond(value);
+				var convertBack = DataTransferRate.KiloBitsPerSecond.ToPebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(8.1e-7, 911978.9245425)]
+		[TestCase(1.1e-7, 123848.9897527)]
+		[TestCase(7.0e-7, 788129.9347898)]
+		public void ConvertKnownPebibitsPerSecondToKiloBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibitsPerSecond.ToKiloBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsPerSecondToMegaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibitsPerSecond.ToMegaBitsPerSecond(value);
+				var convertBack = DataTransferRate.MegaBitsPerSecond.ToPebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00042195, 475073.4656922)]
+		[TestCase(0.000366, 412079.3659044)]
+		[TestCase(0.00025, 281474.9767107)]
+		public void ConvertKnownPebibitsPerSecondToMegaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibitsPerSecond.ToMegaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsPerSecondToGigaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibitsPerSecond.ToGigaBitsPerSecond(value);
+				var convertBack = DataTransferRate.GigaBitsPerSecond.ToPebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.25, 281474.9767107)]
+		[TestCase(0.42195, 475073.4656922)]
+		[TestCase(0.5555, 625437.3982511)]
+		public void ConvertKnownPebibitsPerSecondToGigaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibitsPerSecond.ToGigaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsPerSecondToTeraBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibitsPerSecond.ToTeraBitsPerSecond(value);
+				var convertBack = DataTransferRate.TeraBitsPerSecond.ToPebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(333.0, 374924.6689786)]
+		[TestCase(64.0, 72057.59403793)]
+		[TestCase(812.5, 914793.6743096)]
+		public void ConvertKnownPebibitsPerSecondToTeraBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibitsPerSecond.ToTeraBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsPerSecondToPetaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibitsPerSecond.ToPetaBitsPerSecond(value);
+				var convertBack = DataTransferRate.PetaBitsPerSecond.ToPebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.3, 3.715469692581)]
+		[TestCase(6.7, 7.543529375846)]
+		[TestCase(36.6, 41.20793659044)]
+		public void ConvertKnownPebibitsPerSecondToPetaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibitsPerSecond.ToPetaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsPerSecondToKiloBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibitsPerSecond.ToKiloBytesPerSecond(value);
+				var convertBack = DataTransferRate.KiloBytesPerSecond.ToPebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0000064, 900719.9254741)]
+		[TestCase(0.0000017, 239253.7302041)]
+		[TestCase(8.125e-7, 114349.2092887)]
+		public void ConvertKnownPebibitsPerSecondToKiloBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibitsPerSecond.ToKiloBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsPerSecondToMegaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibitsPerSecond.ToMegaBytesPerSecond(value);
+				var convertBack = DataTransferRate.MegaBytesPerSecond.ToPebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00366, 515099.2073805)]
+		[TestCase(0.001234, 173670.0606305)]
+		[TestCase(0.007, 985162.4184873)]
+		public void ConvertKnownPebibitsPerSecondToMegaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibitsPerSecond.ToMegaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsPerSecondToGigaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibitsPerSecond.ToGigaBytesPerSecond(value);
+				var convertBack = DataTransferRate.GigaBytesPerSecond.ToPebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.9876, 138992.3434997)]
+		[TestCase(6.4, 900719.9254741)]
+		[TestCase(4.5, 633318.697599)]
+		public void ConvertKnownPebibitsPerSecondToGigaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibitsPerSecond.ToGigaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsPerSecondToTeraBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibitsPerSecond.ToTeraBytesPerSecond(value);
+				var convertBack = DataTransferRate.TeraBytesPerSecond.ToPebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.3, 464.4337115726)]
+		[TestCase(333.0, 46865.58362232)]
+		[TestCase(812.5, 114349.2092887)]
+		public void ConvertKnownPebibitsPerSecondToTeraBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibitsPerSecond.ToTeraBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsPerSecondToPetaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibitsPerSecond.ToPetaBytesPerSecond(value);
+				var convertBack = DataTransferRate.PetaBytesPerSecond.ToPebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(333.0, 46.86558362232)]
+		[TestCase(17.0, 2.392537302041)]
+		[TestCase(11.0, 1.548112371909)]
+		public void ConvertKnownPebibitsPerSecondToPetaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibitsPerSecond.ToPetaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsPerSecondToKibibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibitsPerSecond.ToKibibitsPerSecond(value);
+				var convertBack = DataTransferRate.KibibitsPerSecond.ToPebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(8.1e-7, 890604.4184986)]
+		[TestCase(7.0e-7, 769658.1394432)]
+		[TestCase(3.66e-7, 402421.255766)]
+		public void ConvertKnownPebibitsPerSecondToKibibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibitsPerSecond.ToKibibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsPerSecondToMebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibitsPerSecond.ToMebibitsPerSecond(value);
+				var convertBack = DataTransferRate.MebibitsPerSecond.ToPebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00012, 128849.01888)]
+		[TestCase(0.00009876, 106042.7425382)]
+		[TestCase(0.000333, 357556.027392)]
+		public void ConvertKnownPebibitsPerSecondToMebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibitsPerSecond.ToMebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsPerSecondToGibibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibitsPerSecond.ToGibibitsPerSecond(value);
+				var convertBack = DataTransferRate.GibibitsPerSecond.ToPebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.366, 383778.816)]
+		[TestCase(0.508, 532676.608)]
+		[TestCase(0.64, 671088.64)]
+		public void ConvertKnownPebibitsPerSecondToGibibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibitsPerSecond.ToGibibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsPerSecondToTebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibitsPerSecond.ToTebibitsPerSecond(value);
+				var convertBack = DataTransferRate.TebibitsPerSecond.ToPebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7, 6860.8)]
+		[TestCase(8.1, 8294.4)]
+		[TestCase(98.76, 101130.24)]
+		public void ConvertKnownPebibitsPerSecondToTebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibitsPerSecond.ToTebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsPerSecondToKibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibitsPerSecond.ToKibibytesPerSecond(value);
+				var convertBack = DataTransferRate.KibibytesPerSecond.ToPebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0000015, 206158.430208)]
+		[TestCase(0.000005555, 763473.386537)]
+		[TestCase(0.00000508, 698189.8836378)]
+		public void ConvertKnownPebibitsPerSecondToKibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibitsPerSecond.ToKibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsPerSecondToMebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibitsPerSecond.ToMebibytesPerSecond(value);
+				var convertBack = DataTransferRate.MebibytesPerSecond.ToPebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0045, 603979.776)]
+		[TestCase(0.0067, 899258.7776)]
+		[TestCase(0.0015, 201326.592)]
+		public void ConvertKnownPebibitsPerSecondToMebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibitsPerSecond.ToMebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsPerSecondToGibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibitsPerSecond.ToGibibytesPerSecond(value);
+				var convertBack = DataTransferRate.GibibytesPerSecond.ToPebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.66, 479723.52)]
+		[TestCase(2.5, 327680.0)]
+		[TestCase(6.4, 838860.8)]
+		public void ConvertKnownPebibitsPerSecondToGibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibitsPerSecond.ToGibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsPerSecondToTebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibitsPerSecond.ToTebibytesPerSecond(value);
+				var convertBack = DataTransferRate.TebibytesPerSecond.ToPebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(25.0, 3200.0)]
+		[TestCase(1.1, 140.8)]
+		[TestCase(42.195, 5400.96)]
+		public void ConvertKnownPebibitsPerSecondToTebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibitsPerSecond.ToTebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibitsPerSecondToPebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibitsPerSecond.ToPebibytesPerSecond(value);
+				var convertBack = DataTransferRate.PebibytesPerSecond.ToPebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(42.195, 5.274375)]
+		[TestCase(67.0, 8.375)]
+		[TestCase(812.5, 101.5625)]
+		public void ConvertKnownPebibitsPerSecondToPebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibitsPerSecond.ToPebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class PebibytesPerSecondTests
+	{
+		[Property]
+		public void FromPebibytesPerSecondToBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibytesPerSecond.ToBitsPerSecond(value);
+				var convertBack = DataTransferRate.BitsPerSecond.ToPebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.5e-11, 135107.9888211)]
+		[TestCase(1.1e-10, 990791.9180215)]
+		[TestCase(1.999e-11, 180053.9131023)]
+		public void ConvertKnownPebibytesPerSecondToBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibytesPerSecond.ToBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesPerSecondToKiloBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibytesPerSecond.ToKiloBitsPerSecond(value);
+				var convertBack = DataTransferRate.KiloBitsPerSecond.ToPebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7e-8, 603482.3500676)]
+		[TestCase(1.1e-7, 990791.9180215)]
+		[TestCase(5.555e-8, 500349.9186009)]
+		public void ConvertKnownPebibytesPerSecondToKiloBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibytesPerSecond.ToKiloBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesPerSecondToMegaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibytesPerSecond.ToMegaBitsPerSecond(value);
+				var convertBack = DataTransferRate.MegaBitsPerSecond.ToPebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00001999, 180053.9131023)]
+		[TestCase(0.0000333, 299939.7351829)]
+		[TestCase(0.000067, 603482.3500676)]
+		public void ConvertKnownPebibytesPerSecondToMegaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibytesPerSecond.ToMegaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesPerSecondToGigaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibytesPerSecond.ToGigaBitsPerSecond(value);
+				var convertBack = DataTransferRate.GigaBitsPerSecond.ToPebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.015, 135107.9888211)]
+		[TestCase(0.025, 225179.9813685)]
+		[TestCase(0.08125, 731834.9394477)]
+		public void ConvertKnownPebibytesPerSecondToGigaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibytesPerSecond.ToGigaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesPerSecondToTeraBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibytesPerSecond.ToTeraBitsPerSecond(value);
+				var convertBack = DataTransferRate.TeraBitsPerSecond.ToPebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(12.0, 108086.3910569)]
+		[TestCase(36.6, 329663.4927235)]
+		[TestCase(15.0, 135107.9888211)]
+		public void ConvertKnownPebibytesPerSecondToTeraBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibytesPerSecond.ToTeraBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesPerSecondToPetaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibytesPerSecond.ToPetaBitsPerSecond(value);
+				var convertBack = DataTransferRate.PetaBitsPerSecond.ToPebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(123.4, 1111.488388035)]
+		[TestCase(0.7, 6.305039478319)]
+		[TestCase(90.9, 818.754412256)]
+		public void ConvertKnownPebibytesPerSecondToPetaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibytesPerSecond.ToPetaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesPerSecondToKiloBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibytesPerSecond.ToKiloBytesPerSecond(value);
+				var convertBack = DataTransferRate.KiloBytesPerSecond.ToPebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4.2195e-7, 475073.4656922)]
+		[TestCase(8.1e-7, 911978.9245425)]
+		[TestCase(2.5e-7, 281474.9767107)]
+		public void ConvertKnownPebibytesPerSecondToKiloBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibytesPerSecond.ToKiloBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesPerSecondToMegaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibytesPerSecond.ToMegaBytesPerSecond(value);
+				var convertBack = DataTransferRate.MegaBytesPerSecond.ToPebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00045, 506654.9580792)]
+		[TestCase(0.000789, 888335.0264988)]
+		[TestCase(0.00025, 281474.9767107)]
+		public void ConvertKnownPebibytesPerSecondToMegaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibytesPerSecond.ToMegaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesPerSecondToGigaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibytesPerSecond.ToGigaBytesPerSecond(value);
+				var convertBack = DataTransferRate.GigaBytesPerSecond.ToPebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.5555, 625437.3982511)]
+		[TestCase(0.12, 135107.9888211)]
+		[TestCase(0.81, 911978.9245425)]
+		public void ConvertKnownPebibytesPerSecondToGigaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibytesPerSecond.ToGigaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesPerSecondToTeraBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibytesPerSecond.ToTeraBytesPerSecond(value);
+				var convertBack = DataTransferRate.TeraBytesPerSecond.ToPebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(25.0, 28147.49767107)]
+		[TestCase(2.5, 2814.749767107)]
+		[TestCase(150.0, 168884.9860264)]
+		public void ConvertKnownPebibytesPerSecondToTeraBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibytesPerSecond.ToTeraBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesPerSecondToPetaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibytesPerSecond.ToPetaBytesPerSecond(value);
+				var convertBack = DataTransferRate.PetaBytesPerSecond.ToPebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.0, 7.881299347898)]
+		[TestCase(5.08, 5.719571526761)]
+		[TestCase(7.89, 8.883350264988)]
+		public void ConvertKnownPebibytesPerSecondToPetaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibytesPerSecond.ToPetaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesPerSecondToKibibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibytesPerSecond.ToKibibitsPerSecond(value);
+				var convertBack = DataTransferRate.KibibitsPerSecond.ToPebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(8.1e-8, 712483.5347988)]
+		[TestCase(1.999e-8, 175833.8995139)]
+		[TestCase(1.7e-8, 149533.5813775)]
+		public void ConvertKnownPebibytesPerSecondToKibibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibytesPerSecond.ToKibibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesPerSecondToMebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibytesPerSecond.ToMebibitsPerSecond(value);
+				var convertBack = DataTransferRate.MebibitsPerSecond.ToPebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.000025, 214748.3648)]
+		[TestCase(0.00011, 944892.80512)]
+		[TestCase(0.000081, 695784.701952)]
+		public void ConvertKnownPebibytesPerSecondToMebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibytesPerSecond.ToMebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesPerSecondToGibibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibytesPerSecond.ToGibibitsPerSecond(value);
+				var convertBack = DataTransferRate.GibibitsPerSecond.ToPebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.11, 922746.88)]
+		[TestCase(0.08125, 681574.4)]
+		[TestCase(0.07, 587202.56)]
+		public void ConvertKnownPebibytesPerSecondToGibibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibytesPerSecond.ToGibibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesPerSecondToTebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibytesPerSecond.ToTebibitsPerSecond(value);
+				var convertBack = DataTransferRate.TebibitsPerSecond.ToPebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.3, 27033.6)]
+		[TestCase(2.5, 20480.0)]
+		[TestCase(25.0, 204800.0)]
+		public void ConvertKnownPebibytesPerSecondToTebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibytesPerSecond.ToTebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesPerSecondToPebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibytesPerSecond.ToPebibitsPerSecond(value);
+				var convertBack = DataTransferRate.PebibitsPerSecond.ToPebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(55.55, 444.4)]
+		[TestCase(90.9, 727.2)]
+		[TestCase(7.89, 63.12)]
+		public void ConvertKnownPebibytesPerSecondToPebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibytesPerSecond.ToPebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesPerSecondToKibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibytesPerSecond.ToKibibytesPerSecond(value);
+				var convertBack = DataTransferRate.KibibytesPerSecond.ToPebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.2e-7, 131941.3953331)]
+		[TestCase(5.08e-7, 558551.9069102)]
+		[TestCase(1.999e-7, 219792.3743924)]
+		public void ConvertKnownPebibytesPerSecondToKibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibytesPerSecond.ToKibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesPerSecondToMebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibytesPerSecond.ToMebibytesPerSecond(value);
+				var convertBack = DataTransferRate.MebibytesPerSecond.ToPebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00067, 719407.02208)]
+		[TestCase(0.00009876, 106042.7425382)]
+		[TestCase(0.0001999, 214640.9906176)]
+		public void ConvertKnownPebibytesPerSecondToMebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibytesPerSecond.ToMebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesPerSecondToGibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibytesPerSecond.ToGibibytesPerSecond(value);
+				var convertBack = DataTransferRate.GibibytesPerSecond.ToPebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.909, 953155.584)]
+		[TestCase(0.67, 702545.92)]
+		[TestCase(0.11, 115343.36)]
+		public void ConvertKnownPebibytesPerSecondToGibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibytesPerSecond.ToGibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPebibytesPerSecondToTebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PebibytesPerSecond.ToTebibytesPerSecond(value);
+				var convertBack = DataTransferRate.TebibytesPerSecond.ToPebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5, 2560.0)]
+		[TestCase(150.0, 153600.0)]
+		[TestCase(6.7, 6860.8)]
+		public void ConvertKnownPebibytesPerSecondToTebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PebibytesPerSecond.ToTebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class PetaBitsPerSecondTests
+	{
+		[Property]
+		public void FromPetaBitsPerSecondToBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBitsPerSecond.ToBitsPerSecond(value);
+				var convertBack = DataTransferRate.BitsPerSecond.ToPetaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.89e-10, 789000.0)]
+		[TestCase(4.2195e-10, 421950.0)]
+		[TestCase(3.66e-10, 366000.0)]
+		public void ConvertKnownPetaBitsPerSecondToBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBitsPerSecond.ToBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBitsPerSecondToKiloBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBitsPerSecond.ToKiloBitsPerSecond(value);
+				var convertBack = DataTransferRate.KiloBitsPerSecond.ToPetaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.234e-7, 123400.0)]
+		[TestCase(2.5e-7, 250000.0)]
+		[TestCase(8.1e-7, 810000.0)]
+		public void ConvertKnownPetaBitsPerSecondToKiloBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBitsPerSecond.ToKiloBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBitsPerSecondToMegaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBitsPerSecond.ToMegaBitsPerSecond(value);
+				var convertBack = DataTransferRate.MegaBitsPerSecond.ToPetaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00045, 450000.0)]
+		[TestCase(0.000713, 713000.0)]
+		[TestCase(0.0009876, 987600.0)]
+		public void ConvertKnownPetaBitsPerSecondToMegaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBitsPerSecond.ToMegaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBitsPerSecondToGigaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBitsPerSecond.ToGigaBitsPerSecond(value);
+				var convertBack = DataTransferRate.GigaBitsPerSecond.ToPetaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.12, 120000.0)]
+		[TestCase(0.25, 250000.0)]
+		[TestCase(0.8125, 812500.0)]
+		public void ConvertKnownPetaBitsPerSecondToGigaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBitsPerSecond.ToGigaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBitsPerSecondToTeraBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBitsPerSecond.ToTeraBitsPerSecond(value);
+				var convertBack = DataTransferRate.TeraBitsPerSecond.ToPetaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4.5, 4500.0)]
+		[TestCase(98.76, 98760.0)]
+		[TestCase(25.0, 25000.0)]
+		public void ConvertKnownPetaBitsPerSecondToTeraBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBitsPerSecond.ToTeraBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBitsPerSecondToKiloBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBitsPerSecond.ToKiloBytesPerSecond(value);
+				var convertBack = DataTransferRate.KiloBytesPerSecond.ToPetaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0000017, 212500.0)]
+		[TestCase(0.0000067, 837500.0)]
+		[TestCase(0.0000012, 150000.0)]
+		public void ConvertKnownPetaBitsPerSecondToKiloBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBitsPerSecond.ToKiloBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBitsPerSecondToMegaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBitsPerSecond.ToMegaBytesPerSecond(value);
+				var convertBack = DataTransferRate.MegaBytesPerSecond.ToPetaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0017, 212500.0)]
+		[TestCase(0.00081, 101250.0)]
+		[TestCase(0.001234, 154250.0)]
+		public void ConvertKnownPetaBitsPerSecondToMegaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBitsPerSecond.ToMegaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBitsPerSecondToGigaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBitsPerSecond.ToGigaBytesPerSecond(value);
+				var convertBack = DataTransferRate.GigaBytesPerSecond.ToPetaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.89, 986250.0)]
+		[TestCase(0.909, 113625.0)]
+		[TestCase(0.7, 87500.0)]
+		public void ConvertKnownPetaBitsPerSecondToGigaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBitsPerSecond.ToGigaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBitsPerSecondToTeraBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBitsPerSecond.ToTeraBytesPerSecond(value);
+				var convertBack = DataTransferRate.TeraBytesPerSecond.ToPetaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7, 837.5)]
+		[TestCase(812.5, 101562.5)]
+		[TestCase(150.0, 18750.0)]
+		public void ConvertKnownPetaBitsPerSecondToTeraBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBitsPerSecond.ToTeraBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBitsPerSecondToPetaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBitsPerSecond.ToPetaBytesPerSecond(value);
+				var convertBack = DataTransferRate.PetaBytesPerSecond.ToPetaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(36.6, 4.575)]
+		[TestCase(45.0, 5.625)]
+		[TestCase(70.0, 8.75)]
+		public void ConvertKnownPetaBitsPerSecondToPetaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBitsPerSecond.ToPetaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBitsPerSecondToKibibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBitsPerSecond.ToKibibitsPerSecond(value);
+				var convertBack = DataTransferRate.KibibitsPerSecond.ToPetaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.999e-7, 195214.84375)]
+		[TestCase(3.3e-7, 322265.625)]
+		[TestCase(5.555e-7, 542480.46875)]
+		public void ConvertKnownPetaBitsPerSecondToKibibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBitsPerSecond.ToKibibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBitsPerSecondToMebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBitsPerSecond.ToMebibitsPerSecond(value);
+				var convertBack = DataTransferRate.MebibitsPerSecond.ToPetaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00025, 238418.5791016)]
+		[TestCase(0.000789, 752449.0356445)]
+		[TestCase(0.0008125, 774860.3820801)]
+		public void ConvertKnownPetaBitsPerSecondToMebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBitsPerSecond.ToMebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBitsPerSecondToGibibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBitsPerSecond.ToGibibitsPerSecond(value);
+				var convertBack = DataTransferRate.GibibitsPerSecond.ToPetaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.1999, 186171.3826656)]
+		[TestCase(0.333, 310130.417347)]
+		[TestCase(0.713, 664032.9957008)]
+		public void ConvertKnownPetaBitsPerSecondToGibibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBitsPerSecond.ToGibibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBitsPerSecondToTebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBitsPerSecond.ToTebibitsPerSecond(value);
+				var convertBack = DataTransferRate.TebibitsPerSecond.ToPetaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(8.1, 7366.907084361)]
+		[TestCase(5.08, 4620.233085006)]
+		[TestCase(0.7, 636.646291241)]
+		public void ConvertKnownPetaBitsPerSecondToTebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBitsPerSecond.ToTebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBitsPerSecondToPebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBitsPerSecond.ToPebibitsPerSecond(value);
+				var convertBack = DataTransferRate.PebibitsPerSecond.ToPetaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5.08, 4.511946372077)]
+		[TestCase(150.0, 133.226762955)]
+		[TestCase(7.89, 7.007727731434)]
+		public void ConvertKnownPetaBitsPerSecondToPebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBitsPerSecond.ToPebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBitsPerSecondToKibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBitsPerSecond.ToKibibytesPerSecond(value);
+				var convertBack = DataTransferRate.KibibytesPerSecond.ToPetaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(9.876e-7, 120556.640625)]
+		[TestCase(0.000008125, 991821.2890625)]
+		[TestCase(0.0000015, 183105.46875)]
+		public void ConvertKnownPetaBitsPerSecondToKibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBitsPerSecond.ToKibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBitsPerSecondToMebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBitsPerSecond.ToMebibytesPerSecond(value);
+				var convertBack = DataTransferRate.MebibytesPerSecond.ToPetaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0009876, 117731.0943604)]
+		[TestCase(0.0045, 536441.8029785)]
+		[TestCase(0.0042195, 503003.5972595)]
+		public void ConvertKnownPetaBitsPerSecondToMebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBitsPerSecond.ToMebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBitsPerSecondToGibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBitsPerSecond.ToGibibytesPerSecond(value);
+				var convertBack = DataTransferRate.GibibytesPerSecond.ToPetaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7, 779982.6562405)]
+		[TestCase(4.2195, 491214.4504488)]
+		[TestCase(3.33, 387663.0216837)]
+		public void ConvertKnownPetaBitsPerSecondToGibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBitsPerSecond.ToGibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBitsPerSecondToTebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBitsPerSecond.ToTebibytesPerSecond(value);
+				var convertBack = DataTransferRate.TebibytesPerSecond.ToPetaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5.08, 577.5291356258)]
+		[TestCase(1.1, 125.0555214938)]
+		[TestCase(812.5, 92370.55564881)]
+		public void ConvertKnownPetaBitsPerSecondToTebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBitsPerSecond.ToTebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBitsPerSecondToPebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBitsPerSecond.ToPebibytesPerSecond(value);
+				var convertBack = DataTransferRate.PebibytesPerSecond.ToPetaBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(90.9, 10.09192729384)]
+		[TestCase(81.0, 8.992806499464)]
+		[TestCase(11.0, 1.221245327088)]
+		public void ConvertKnownPetaBitsPerSecondToPebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBitsPerSecond.ToPebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class PetaBytesPerSecondTests
+	{
+		[Property]
+		public void FromPetaBytesPerSecondToBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBytesPerSecond.ToBitsPerSecond(value);
+				var convertBack = DataTransferRate.BitsPerSecond.ToPetaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.33e-11, 266400.0)]
+		[TestCase(4.2195e-11, 337560.0)]
+		[TestCase(2.5e-11, 200000.0)]
+		public void ConvertKnownPetaBytesPerSecondToBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBytesPerSecond.ToBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBytesPerSecondToKiloBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBytesPerSecond.ToKiloBitsPerSecond(value);
+				var convertBack = DataTransferRate.KiloBitsPerSecond.ToPetaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.33e-8, 266400.0)]
+		[TestCase(7.0e-8, 560000.0)]
+		[TestCase(1.234e-7, 987200.0)]
+		public void ConvertKnownPetaBytesPerSecondToKiloBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBytesPerSecond.ToKiloBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBytesPerSecondToMegaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBytesPerSecond.ToMegaBitsPerSecond(value);
+				var convertBack = DataTransferRate.MegaBitsPerSecond.ToPetaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0000333, 266400.0)]
+		[TestCase(0.00008125, 650000.0)]
+		[TestCase(0.000025, 200000.0)]
+		public void ConvertKnownPetaBytesPerSecondToMegaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBytesPerSecond.ToMegaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBytesPerSecondToGigaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBytesPerSecond.ToGigaBitsPerSecond(value);
+				var convertBack = DataTransferRate.GigaBitsPerSecond.ToPetaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.067, 536000.0)]
+		[TestCase(0.01999, 159920.0)]
+		[TestCase(0.025, 200000.0)]
+		public void ConvertKnownPetaBytesPerSecondToGigaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBytesPerSecond.ToGigaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBytesPerSecondToTeraBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBytesPerSecond.ToTeraBitsPerSecond(value);
+				var convertBack = DataTransferRate.TeraBitsPerSecond.ToPetaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(64.0, 512000.0)]
+		[TestCase(5.08, 40640.0)]
+		[TestCase(6.7, 53600.0)]
+		public void ConvertKnownPetaBytesPerSecondToTeraBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBytesPerSecond.ToTeraBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBytesPerSecondToPetaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBytesPerSecond.ToPetaBitsPerSecond(value);
+				var convertBack = DataTransferRate.PetaBitsPerSecond.ToPetaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(150.0, 1200.0)]
+		[TestCase(333.0, 2664.0)]
+		[TestCase(0.7, 5.6)]
+		public void ConvertKnownPetaBytesPerSecondToPetaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBytesPerSecond.ToPetaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBytesPerSecondToKiloBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBytesPerSecond.ToKiloBytesPerSecond(value);
+				var convertBack = DataTransferRate.KiloBytesPerSecond.ToPetaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.13e-7, 713000.0)]
+		[TestCase(5.08e-7, 508000.0)]
+		[TestCase(7.89e-7, 789000.0)]
+		public void ConvertKnownPetaBytesPerSecondToKiloBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBytesPerSecond.ToKiloBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBytesPerSecondToMegaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBytesPerSecond.ToMegaBytesPerSecond(value);
+				var convertBack = DataTransferRate.MegaBytesPerSecond.ToPetaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00064, 640000.0)]
+		[TestCase(0.00067, 670000.0)]
+		[TestCase(0.000713, 713000.0)]
+		public void ConvertKnownPetaBytesPerSecondToMegaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBytesPerSecond.ToMegaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBytesPerSecondToGigaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBytesPerSecond.ToGigaBytesPerSecond(value);
+				var convertBack = DataTransferRate.GigaBytesPerSecond.ToPetaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.333, 333000.0)]
+		[TestCase(0.9876, 987600.0)]
+		[TestCase(0.45, 450000.0)]
+		public void ConvertKnownPetaBytesPerSecondToGigaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBytesPerSecond.ToGigaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBytesPerSecondToTeraBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBytesPerSecond.ToTeraBytesPerSecond(value);
+				var convertBack = DataTransferRate.TeraBytesPerSecond.ToPetaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5, 2500.0)]
+		[TestCase(25.0, 25000.0)]
+		[TestCase(4.5, 4500.0)]
+		public void ConvertKnownPetaBytesPerSecondToTeraBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBytesPerSecond.ToTeraBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBytesPerSecondToKibibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBytesPerSecond.ToKibibitsPerSecond(value);
+				var convertBack = DataTransferRate.KibibitsPerSecond.ToPetaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.4e-8, 500000.0)]
+		[TestCase(8.1e-8, 632812.5)]
+		[TestCase(2.5e-8, 195312.5)]
+		public void ConvertKnownPetaBytesPerSecondToKibibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBytesPerSecond.ToKibibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBytesPerSecondToMebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBytesPerSecond.ToMebibitsPerSecond(value);
+				var convertBack = DataTransferRate.MebibitsPerSecond.ToPetaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0001234, 941467.2851563)]
+		[TestCase(0.000017, 129699.7070313)]
+		[TestCase(0.000015, 114440.9179688)]
+		public void ConvertKnownPetaBytesPerSecondToMebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBytesPerSecond.ToMebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBytesPerSecondToGibibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBytesPerSecond.ToGibibitsPerSecond(value);
+				var convertBack = DataTransferRate.GibibitsPerSecond.ToPetaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.064, 476837.1582031)]
+		[TestCase(0.01999, 148937.1061325)]
+		[TestCase(0.1234, 919401.6456604)]
+		public void ConvertKnownPetaBytesPerSecondToGibibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBytesPerSecond.ToGibibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBytesPerSecondToTebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBytesPerSecond.ToTebibitsPerSecond(value);
+				var convertBack = DataTransferRate.TebibitsPerSecond.ToPetaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4.5, 32741.80926383)]
+		[TestCase(25.0, 181898.9403546)]
+		[TestCase(1.1, 8003.553375602)]
+		public void ConvertKnownPetaBytesPerSecondToTebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBytesPerSecond.ToTebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBytesPerSecondToPebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBytesPerSecond.ToPebibitsPerSecond(value);
+				var convertBack = DataTransferRate.PebibitsPerSecond.ToPetaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(812.5, 5773.159728051)]
+		[TestCase(2.5, 17.763568394)]
+		[TestCase(150.0, 1065.81410364)]
+		public void ConvertKnownPetaBytesPerSecondToPebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBytesPerSecond.ToPebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBytesPerSecondToKibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBytesPerSecond.ToKibibytesPerSecond(value);
+				var convertBack = DataTransferRate.KibibytesPerSecond.ToPetaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.5e-7, 146484.375)]
+		[TestCase(6.7e-7, 654296.875)]
+		[TestCase(2.5e-7, 244140.625)]
+		public void ConvertKnownPetaBytesPerSecondToKibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBytesPerSecond.ToKibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBytesPerSecondToMebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBytesPerSecond.ToMebibytesPerSecond(value);
+				var convertBack = DataTransferRate.MebibytesPerSecond.ToPetaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00064, 610351.5625)]
+		[TestCase(0.000909, 866889.9536133)]
+		[TestCase(0.00011, 104904.1748047)]
+		public void ConvertKnownPetaBytesPerSecondToMebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBytesPerSecond.ToMebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBytesPerSecondToGibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBytesPerSecond.ToGibibytesPerSecond(value);
+				var convertBack = DataTransferRate.GibibytesPerSecond.ToPetaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.81, 754371.2854385)]
+		[TestCase(0.5555, 517349.6901989)]
+		[TestCase(0.17, 158324.8376846)]
+		public void ConvertKnownPetaBytesPerSecondToGibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBytesPerSecond.ToGibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBytesPerSecondToTebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBytesPerSecond.ToTebibytesPerSecond(value);
+				var convertBack = DataTransferRate.TebibytesPerSecond.ToPetaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7, 6093.614501879)]
+		[TestCase(8.1, 7366.907084361)]
+		[TestCase(2.5, 2273.736754432)]
+		public void ConvertKnownPetaBytesPerSecondToTebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBytesPerSecond.ToTebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPetaBytesPerSecondToPebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.PetaBytesPerSecond.ToPebibytesPerSecond(value);
+				var convertBack = DataTransferRate.PebibytesPerSecond.ToPetaBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(12.0, 10.6581410364)]
+		[TestCase(90.9, 80.73541835074)]
+		[TestCase(8.1, 7.194245199571)]
+		public void ConvertKnownPetaBytesPerSecondToPebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.PetaBytesPerSecond.ToPebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class TebibitsPerSecondTests
+	{
+		[Property]
+		public void FromTebibitsPerSecondToBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibitsPerSecond.ToBitsPerSecond(value);
+				var convertBack = DataTransferRate.BitsPerSecond.ToTebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5.555e-7, 610778.7092296)]
+		[TestCase(2.5e-7, 274877.906944)]
+		[TestCase(3.66e-7, 402421.255766)]
+		public void ConvertKnownTebibitsPerSecondToBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibitsPerSecond.ToBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsPerSecondToKiloBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibitsPerSecond.ToKiloBitsPerSecond(value);
+				var convertBack = DataTransferRate.KiloBitsPerSecond.ToTebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0008125, 893353.197568)]
+		[TestCase(0.00067, 736672.7906099)]
+		[TestCase(0.0007, 769658.1394432)]
+		public void ConvertKnownTebibitsPerSecondToKiloBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibitsPerSecond.ToKiloBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsPerSecondToMegaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibitsPerSecond.ToMegaBitsPerSecond(value);
+				var convertBack = DataTransferRate.MegaBitsPerSecond.ToTebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.909, 999456.0696484)]
+		[TestCase(0.42195, 463938.9313401)]
+		[TestCase(0.1234, 135679.7348676)]
+		public void ConvertKnownTebibitsPerSecondToMegaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibitsPerSecond.ToMegaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsPerSecondToGigaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibitsPerSecond.ToGigaBitsPerSecond(value);
+				var convertBack = DataTransferRate.GigaBitsPerSecond.ToTebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(8.1, 8906.044184986)]
+		[TestCase(55.55, 61077.87092296)]
+		[TestCase(64.0, 70368.74417766)]
+		public void ConvertKnownTebibitsPerSecondToGigaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibitsPerSecond.ToGigaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsPerSecondToTeraBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibitsPerSecond.ToTeraBitsPerSecond(value);
+				var convertBack = DataTransferRate.TeraBitsPerSecond.ToTebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4.5, 4.947802324992)]
+		[TestCase(3.3, 3.628388371661)]
+		[TestCase(123.4, 135.6797348676)]
+		public void ConvertKnownTebibitsPerSecondToTeraBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibitsPerSecond.ToTeraBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsPerSecondToPetaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibitsPerSecond.ToPetaBitsPerSecond(value);
+				var convertBack = DataTransferRate.PetaBitsPerSecond.ToTebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(8100.0, 8.906044184986)]
+		[TestCase(9090.0, 9.994560696484)]
+		[TestCase(5555.0, 6.107787092296)]
+		public void ConvertKnownTebibitsPerSecondToPetaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibitsPerSecond.ToPetaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsPerSecondToKiloBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibitsPerSecond.ToKiloBytesPerSecond(value);
+				var convertBack = DataTransferRate.KiloBytesPerSecond.ToTebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0064, 879609.3022208)]
+		[TestCase(0.0011, 151182.8488192)]
+		[TestCase(0.0025, 343597.38368)]
+		public void ConvertKnownTebibitsPerSecondToKiloBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibitsPerSecond.ToKiloBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsPerSecondToMegaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibitsPerSecond.ToMegaBytesPerSecond(value);
+				var convertBack = DataTransferRate.MegaBytesPerSecond.ToTebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.33, 457671.7150618)]
+		[TestCase(0.9876, 135734.7104489)]
+		[TestCase(1.5, 206158.430208)]
+		public void ConvertKnownTebibitsPerSecondToMegaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibitsPerSecond.ToMegaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsPerSecondToGigaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibitsPerSecond.ToGigaBytesPerSecond(value);
+				var convertBack = DataTransferRate.GigaBytesPerSecond.ToTebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(19.99, 2747.404679905)]
+		[TestCase(42.195, 5799.236641751)]
+		[TestCase(2.5, 343.59738368)]
+		public void ConvertKnownTebibitsPerSecondToGigaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibitsPerSecond.ToGigaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsPerSecondToTeraBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibitsPerSecond.ToTeraBytesPerSecond(value);
+				var convertBack = DataTransferRate.TeraBytesPerSecond.ToTebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(8.1, 1.113255523123)]
+		[TestCase(12.0, 1.649267441664)]
+		[TestCase(812.5, 111.669149696)]
+		public void ConvertKnownTebibitsPerSecondToTeraBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibitsPerSecond.ToTeraBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsPerSecondToPetaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibitsPerSecond.ToPetaBytesPerSecond(value);
+				var convertBack = DataTransferRate.PetaBytesPerSecond.ToTebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(55550.0, 7.63473386537)]
+		[TestCase(33000.0, 4.535485464576)]
+		[TestCase(42195.0, 5.799236641751)]
+		public void ConvertKnownTebibitsPerSecondToPetaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibitsPerSecond.ToPetaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsPerSecondToKibibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibitsPerSecond.ToKibibitsPerSecond(value);
+				var convertBack = DataTransferRate.KibibitsPerSecond.ToTebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0001234, 132499.7410816)]
+		[TestCase(0.00015, 161061.2736)]
+		[TestCase(0.00025, 268435.456)]
+		public void ConvertKnownTebibitsPerSecondToKibibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibitsPerSecond.ToKibibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsPerSecondToMebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibitsPerSecond.ToMebibitsPerSecond(value);
+				var convertBack = DataTransferRate.MebibitsPerSecond.ToTebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.11, 115343.36)]
+		[TestCase(0.45, 471859.2)]
+		[TestCase(0.67, 702545.92)]
+		public void ConvertKnownTebibitsPerSecondToMebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibitsPerSecond.ToMebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsPerSecondToGibibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibitsPerSecond.ToGibibitsPerSecond(value);
+				var convertBack = DataTransferRate.GibibitsPerSecond.ToTebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7, 6860.8)]
+		[TestCase(333.0, 340992.0)]
+		[TestCase(0.7, 716.8)]
+		public void ConvertKnownTebibitsPerSecondToGibibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibitsPerSecond.ToGibibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsPerSecondToPebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibitsPerSecond.ToPebibitsPerSecond(value);
+				var convertBack = DataTransferRate.PebibitsPerSecond.ToTebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2500.0, 2.44140625)]
+		[TestCase(8125.0, 7.9345703125)]
+		[TestCase(7000.0, 6.8359375)]
+		public void ConvertKnownTebibitsPerSecondToPebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibitsPerSecond.ToPebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsPerSecondToKibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibitsPerSecond.ToKibibytesPerSecond(value);
+				var convertBack = DataTransferRate.KibibytesPerSecond.ToTebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0033, 442918.5024)]
+		[TestCase(0.007, 939524.096)]
+		[TestCase(0.0067, 899258.7776)]
+		public void ConvertKnownTebibitsPerSecondToKibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibitsPerSecond.ToKibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsPerSecondToMebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibitsPerSecond.ToMebibytesPerSecond(value);
+				var convertBack = DataTransferRate.MebibytesPerSecond.ToTebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.234, 161742.848)]
+		[TestCase(1.999, 262012.928)]
+		[TestCase(1.2, 157286.4)]
+		public void ConvertKnownTebibitsPerSecondToMebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibitsPerSecond.ToMebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsPerSecondToGibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibitsPerSecond.ToGibibytesPerSecond(value);
+				var convertBack = DataTransferRate.GibibytesPerSecond.ToTebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.1, 140.8)]
+		[TestCase(90.9, 11635.2)]
+		[TestCase(71.3, 9126.4)]
+		public void ConvertKnownTebibitsPerSecondToGibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibitsPerSecond.ToGibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsPerSecondToTebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibitsPerSecond.ToTebibytesPerSecond(value);
+				var convertBack = DataTransferRate.TebibytesPerSecond.ToTebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(17.0, 2.125)]
+		[TestCase(36.6, 4.575)]
+		[TestCase(90.9, 11.3625)]
+		public void ConvertKnownTebibitsPerSecondToTebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibitsPerSecond.ToTebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibitsPerSecondToPebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibitsPerSecond.ToPebibytesPerSecond(value);
+				var convertBack = DataTransferRate.PebibytesPerSecond.ToTebibitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(55550.0, 6.781005859375)]
+		[TestCase(67000.0, 8.1787109375)]
+		[TestCase(81000.0, 9.8876953125)]
+		public void ConvertKnownTebibitsPerSecondToPebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibitsPerSecond.ToPebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class TebibytesPerSecondTests
+	{
+		[Property]
+		public void FromTebibytesPerSecondToBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibytesPerSecond.ToBitsPerSecond(value);
+				var convertBack = DataTransferRate.BitsPerSecond.ToTebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7e-8, 589338.2324879)]
+		[TestCase(1.7e-8, 149533.5813775)]
+		[TestCase(5.555e-8, 488622.9673837)]
+		public void ConvertKnownTebibytesPerSecondToBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibytesPerSecond.ToBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesPerSecondToKiloBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibytesPerSecond.ToKiloBitsPerSecond(value);
+				var convertBack = DataTransferRate.KiloBitsPerSecond.ToTebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.000033, 290271.0697329)]
+		[TestCase(0.000081, 712483.5347988)]
+		[TestCase(0.000012, 105553.1162665)]
+		public void ConvertKnownTebibytesPerSecondToKiloBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibytesPerSecond.ToKiloBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesPerSecondToMegaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibytesPerSecond.ToMegaBitsPerSecond(value);
+				var convertBack = DataTransferRate.MegaBitsPerSecond.ToTebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.025, 219902.3255552)]
+		[TestCase(0.067, 589338.2324879)]
+		[TestCase(0.09876, 868702.1468733)]
+		public void ConvertKnownTebibytesPerSecondToMegaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibytesPerSecond.ToMegaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesPerSecondToGigaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibytesPerSecond.ToGigaBitsPerSecond(value);
+				var convertBack = DataTransferRate.GigaBitsPerSecond.ToTebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(15.0, 131941.3953331)]
+		[TestCase(19.99, 175833.8995139)]
+		[TestCase(4.5, 39582.41859994)]
+		public void ConvertKnownTebibytesPerSecondToGigaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibytesPerSecond.ToGigaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesPerSecondToTeraBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibytesPerSecond.ToTeraBitsPerSecond(value);
+				var convertBack = DataTransferRate.TeraBitsPerSecond.ToTebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5.08, 44.68415255282)]
+		[TestCase(25.0, 219.9023255552)]
+		[TestCase(7.89, 69.40117394522)]
+		public void ConvertKnownTebibytesPerSecondToTeraBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibytesPerSecond.ToTeraBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesPerSecondToPetaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibytesPerSecond.ToPetaBitsPerSecond(value);
+				var convertBack = DataTransferRate.PetaBitsPerSecond.ToTebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(987.6, 8.687021468733)]
+		[TestCase(670.0, 5.893382324879)]
+		[TestCase(120.0, 1.055531162665)]
+		public void ConvertKnownTebibytesPerSecondToPetaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibytesPerSecond.ToPetaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesPerSecondToKiloBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibytesPerSecond.ToKiloBytesPerSecond(value);
+				var convertBack = DataTransferRate.KiloBytesPerSecond.ToTebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00045, 494780.2324992)]
+		[TestCase(0.00011, 120946.2790554)]
+		[TestCase(0.00081, 890604.4184986)]
+		public void ConvertKnownTebibytesPerSecondToKiloBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibytesPerSecond.ToKiloBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesPerSecondToMegaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibytesPerSecond.ToMegaBytesPerSecond(value);
+				var convertBack = DataTransferRate.MegaBytesPerSecond.ToTebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.366, 402421.255766)]
+		[TestCase(0.81, 890604.4184986)]
+		[TestCase(0.45, 494780.2324992)]
+		public void ConvertKnownTebibytesPerSecondToMegaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibytesPerSecond.ToMegaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesPerSecondToGigaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibytesPerSecond.ToGigaBytesPerSecond(value);
+				var convertBack = DataTransferRate.GigaBytesPerSecond.ToTebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(90.9, 99945.60696484)]
+		[TestCase(8.1, 8906.044184986)]
+		[TestCase(150.0, 164926.7441664)]
+		public void ConvertKnownTebibytesPerSecondToGigaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibytesPerSecond.ToGigaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesPerSecondToTeraBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibytesPerSecond.ToTeraBytesPerSecond(value);
+				var convertBack = DataTransferRate.TeraBytesPerSecond.ToTebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5, 2.74877906944)]
+		[TestCase(71.3, 78.39517906043)]
+		[TestCase(7.0, 7.696581394432)]
+		public void ConvertKnownTebibytesPerSecondToTeraBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibytesPerSecond.ToTeraBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesPerSecondToPetaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibytesPerSecond.ToPetaBytesPerSecond(value);
+				var convertBack = DataTransferRate.PetaBytesPerSecond.ToTebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1500.0, 1.649267441664)]
+		[TestCase(8100.0, 8.906044184986)]
+		[TestCase(2500.0, 2.74877906944)]
+		public void ConvertKnownTebibytesPerSecondToPetaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibytesPerSecond.ToPetaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesPerSecondToKibibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibytesPerSecond.ToKibibitsPerSecond(value);
+				var convertBack = DataTransferRate.KibibitsPerSecond.ToTebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0000713, 612462.3364096)]
+		[TestCase(0.000045, 386547.05664)]
+		[TestCase(0.000025, 214748.3648)]
+		public void ConvertKnownTebibytesPerSecondToKibibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibytesPerSecond.ToKibibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesPerSecondToMebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibytesPerSecond.ToMebibitsPerSecond(value);
+				var convertBack = DataTransferRate.MebibitsPerSecond.ToTebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0333, 279340.6464)]
+		[TestCase(0.042195, 353957.31456)]
+		[TestCase(0.05555, 465987.1744)]
+		public void ConvertKnownTebibytesPerSecondToMebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibytesPerSecond.ToMebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesPerSecondToGibibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibytesPerSecond.ToGibibitsPerSecond(value);
+				var convertBack = DataTransferRate.GibibitsPerSecond.ToTebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(71.3, 584089.6)]
+		[TestCase(12.34, 101089.28)]
+		[TestCase(6.7, 54886.4)]
+		public void ConvertKnownTebibytesPerSecondToGibibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibytesPerSecond.ToGibibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesPerSecondToTebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibytesPerSecond.ToTebibitsPerSecond(value);
+				var convertBack = DataTransferRate.TebibitsPerSecond.ToTebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(333.0, 2664.0)]
+		[TestCase(7.89, 63.12)]
+		[TestCase(0.7, 5.6)]
+		public void ConvertKnownTebibytesPerSecondToTebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibytesPerSecond.ToTebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesPerSecondToPebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibytesPerSecond.ToPebibitsPerSecond(value);
+				var convertBack = DataTransferRate.PebibitsPerSecond.ToTebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(250.0, 1.953125)]
+		[TestCase(330.0, 2.578125)]
+		[TestCase(199.9, 1.56171875)]
+		public void ConvertKnownTebibytesPerSecondToPebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibytesPerSecond.ToPebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesPerSecondToKibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibytesPerSecond.ToKibibytesPerSecond(value);
+				var convertBack = DataTransferRate.KibibytesPerSecond.ToTebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00067, 719407.02208)]
+		[TestCase(0.00015, 161061.2736)]
+		[TestCase(0.0007, 751619.2768)]
+		public void ConvertKnownTebibytesPerSecondToKibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibytesPerSecond.ToKibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesPerSecondToMebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibytesPerSecond.ToMebibytesPerSecond(value);
+				var convertBack = DataTransferRate.MebibytesPerSecond.ToTebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.45, 471859.2)]
+		[TestCase(0.1999, 209610.3424)]
+		[TestCase(0.42195, 442446.6432)]
+		public void ConvertKnownTebibytesPerSecondToMebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibytesPerSecond.ToMebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesPerSecondToGibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibytesPerSecond.ToGibibytesPerSecond(value);
+				var convertBack = DataTransferRate.GibibytesPerSecond.ToTebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(17.0, 17408.0)]
+		[TestCase(64.0, 65536.0)]
+		[TestCase(2.5, 2560.0)]
+		public void ConvertKnownTebibytesPerSecondToGibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibytesPerSecond.ToGibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTebibytesPerSecondToPebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TebibytesPerSecond.ToPebibytesPerSecond(value);
+				var convertBack = DataTransferRate.PebibytesPerSecond.ToTebibytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1999.0, 1.9521484375)]
+		[TestCase(1100.0, 1.07421875)]
+		[TestCase(3660.0, 3.57421875)]
+		public void ConvertKnownTebibytesPerSecondToPebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TebibytesPerSecond.ToPebibytesPerSecond(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -1920,6 +7750,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromTeraBitsPerSecondToPetaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TeraBitsPerSecond.ToPetaBitsPerSecond(value);
+				var convertBack = DataTransferRate.PetaBitsPerSecond.ToTeraBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1999.0, 1.999)]
+		[TestCase(7890.0, 7.89)]
+		[TestCase(9876.0, 9.876)]
+		public void ConvertKnownTeraBitsPerSecondToPetaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TeraBitsPerSecond.ToPetaBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromTeraBitsPerSecondToKiloBytesPerSecondAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -2000,6 +7850,26 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[Property]
+		public void FromTeraBitsPerSecondToPetaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TeraBitsPerSecond.ToPetaBytesPerSecond(value);
+				var convertBack = DataTransferRate.PetaBytesPerSecond.ToTeraBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(15000.0, 1.875)]
+		[TestCase(17000.0, 2.125)]
+		[TestCase(64000.0, 8.0)]
+		public void ConvertKnownTeraBitsPerSecondToPetaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TeraBitsPerSecond.ToPetaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
 		public void FromTeraBitsPerSecondToKibibitsPerSecondAndBack()
 		{
 			Prop.ForAll<int>(value =>
@@ -2012,7 +7882,7 @@ namespace PutridParrot.Units.Tests
 
 		[TestCase(0.0009, 878906.25)]
 		[TestCase(6.1e-6, 5957.031)]
-		[TestCase(12e-9, 11.71875)]
+		[TestCase(12.0e-9, 11.71875)]
 		public void ConvertKnownTeraBitsPerSecondToKibibitsPerSecond(double input, double expectation)
 		{
 			var result = DataTransferRate.TeraBitsPerSecond.ToKibibitsPerSecond(input);
@@ -2030,12 +7900,172 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(0.9, 858306.59999)]
 		[TestCase(4.6e-3, 4386.9)]
 		[TestCase(0.00123, 1173.0194092)]
+		[TestCase(0.7, 667572.0214844)]
 		public void ConvertKnownTeraBitsPerSecondToMebibitsPerSecond(double input, double expectation)
 		{
 			var result = DataTransferRate.TeraBitsPerSecond.ToMebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTeraBitsPerSecondToGibibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TeraBitsPerSecond.ToGibibitsPerSecond(value);
+				var convertBack = DataTransferRate.GibibitsPerSecond.ToTeraBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(71.3, 66403.29957008)]
+		[TestCase(55.55, 51734.96901989)]
+		[TestCase(333.0, 310130.417347)]
+		public void ConvertKnownTeraBitsPerSecondToGibibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TeraBitsPerSecond.ToGibibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTeraBitsPerSecondToTebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TeraBitsPerSecond.ToTebibitsPerSecond(value);
+				var convertBack = DataTransferRate.TebibitsPerSecond.ToTeraBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.89, 7.175913196988)]
+		[TestCase(25.0, 22.73736754432)]
+		[TestCase(333.0, 302.8617356904)]
+		public void ConvertKnownTeraBitsPerSecondToTebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TeraBitsPerSecond.ToTebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTeraBitsPerSecondToPebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TeraBitsPerSecond.ToPebibitsPerSecond(value);
+				var convertBack = DataTransferRate.PebibitsPerSecond.ToTeraBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5080.0, 4.511946372077)]
+		[TestCase(9876.0, 8.771650072958)]
+		[TestCase(1200.0, 1.06581410364)]
+		public void ConvertKnownTeraBitsPerSecondToPebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TeraBitsPerSecond.ToPebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTeraBitsPerSecondToKibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TeraBitsPerSecond.ToKibibytesPerSecond(value);
+				var convertBack = DataTransferRate.KibibytesPerSecond.ToTeraBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0081, 988769.53125)]
+		[TestCase(0.007, 854492.1875)]
+		[TestCase(0.0017, 207519.53125)]
+		public void ConvertKnownTeraBitsPerSecondToKibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TeraBitsPerSecond.ToKibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTeraBitsPerSecondToMebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TeraBitsPerSecond.ToMebibytesPerSecond(value);
+				var convertBack = DataTransferRate.MebibytesPerSecond.ToTeraBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.9876, 117731.0943604)]
+		[TestCase(1.999, 238299.369812)]
+		[TestCase(0.7, 83446.50268555)]
+		public void ConvertKnownTeraBitsPerSecondToMebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TeraBitsPerSecond.ToMebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTeraBitsPerSecondToGibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TeraBitsPerSecond.ToGibibytesPerSecond(value);
+				var convertBack = DataTransferRate.GibibytesPerSecond.ToTeraBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(90.9, 10582.15275407)]
+		[TestCase(150.0, 17462.29827404)]
+		[TestCase(7.89, 918.5168892145)]
+		public void ConvertKnownTeraBitsPerSecondToGibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TeraBitsPerSecond.ToGibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTeraBitsPerSecondToTebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TeraBitsPerSecond.ToTebibytesPerSecond(value);
+				var convertBack = DataTransferRate.TebibytesPerSecond.ToTeraBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(33.0, 3.751665644813)]
+		[TestCase(98.76, 11.22771209339)]
+		[TestCase(17.0, 1.932676241267)]
+		public void ConvertKnownTeraBitsPerSecondToTebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TeraBitsPerSecond.ToTebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTeraBitsPerSecondToPebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TeraBitsPerSecond.ToPebibytesPerSecond(value);
+				var convertBack = DataTransferRate.PebibytesPerSecond.ToTeraBitsPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(81250.0, 9.020562075079)]
+		[TestCase(33000.0, 3.663735981263)]
+		[TestCase(17000.0, 1.887379141863)]
+		public void ConvertKnownTeraBitsPerSecondToPebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TeraBitsPerSecond.ToPebibytesPerSecond(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -2114,7 +8144,7 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[TestCase(0.008, 64.0)]
-		[TestCase(3e-7, 0.0024)]
+		[TestCase(3.0e-7, 0.0024)]
 		[TestCase(0.00023, 1.84)]
 		public void ConvertKnownTeraBytesPerSecondToGigaBitsPerSecond(double input, double expectation)
 		{
@@ -2139,6 +8169,26 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownTeraBytesPerSecondToTeraBitsPerSecond(double input, double expectation)
 		{
 			var result = DataTransferRate.TeraBytesPerSecond.ToTeraBitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTeraBytesPerSecondToPetaBitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TeraBytesPerSecond.ToPetaBitsPerSecond(value);
+				var convertBack = DataTransferRate.PetaBitsPerSecond.ToTeraBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(700.0, 5.6)]
+		[TestCase(1234.0, 9.872)]
+		[TestCase(199.9, 1.5992)]
+		public void ConvertKnownTeraBytesPerSecondToPetaBitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TeraBytesPerSecond.ToPetaBitsPerSecond(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -2175,7 +8225,7 @@ namespace PutridParrot.Units.Tests
 
 		[TestCase(0.009, 9000.0)]
 		[TestCase(0.234, 234000.0)]
-		[TestCase(2.0, 2e+6)]
+		[TestCase(2.0, 2.0e+6)]
 		public void ConvertKnownTeraBytesPerSecondToMegaBytesPerSecond(double input, double expectation)
 		{
 			var result = DataTransferRate.TeraBytesPerSecond.ToMegaBytesPerSecond(input);
@@ -2199,6 +8249,26 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownTeraBytesPerSecondToGigaBytesPerSecond(double input, double expectation)
 		{
 			var result = DataTransferRate.TeraBytesPerSecond.ToGigaBytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTeraBytesPerSecondToPetaBytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TeraBytesPerSecond.ToPetaBytesPerSecond(value);
+				var convertBack = DataTransferRate.PetaBytesPerSecond.ToTeraBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4500.0, 4.5)]
+		[TestCase(1700.0, 1.7)]
+		[TestCase(8125.0, 8.125)]
+		public void ConvertKnownTeraBytesPerSecondToPetaBytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TeraBytesPerSecond.ToPetaBytesPerSecond(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -2233,12 +8303,172 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(0.01, 76293.95)]
 		[TestCase(0.008, 61035.156)]
 		[TestCase(2.0, 15258789.0625)]
+		[TestCase(0.0508, 387573.2421875)]
 		public void ConvertKnownTeraBytesPerSecondToMebibitsPerSecond(double input, double expectation)
 		{
 			var result = DataTransferRate.TeraBytesPerSecond.ToMebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTeraBytesPerSecondToGibibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TeraBytesPerSecond.ToGibibitsPerSecond(value);
+				var convertBack = DataTransferRate.GibibitsPerSecond.ToTeraBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(19.99, 148937.1061325)]
+		[TestCase(3.3, 24586.91596985)]
+		[TestCase(90.9, 677257.7762604)]
+		public void ConvertKnownTeraBytesPerSecondToGibibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TeraBytesPerSecond.ToGibibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTeraBytesPerSecondToTebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TeraBytesPerSecond.ToTebibitsPerSecond(value);
+				var convertBack = DataTransferRate.TebibitsPerSecond.ToTeraBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(812.5, 5911.715561524)]
+		[TestCase(3.3, 24.01066012681)]
+		[TestCase(4.5, 32.74180926383)]
+		public void ConvertKnownTeraBytesPerSecondToTebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TeraBytesPerSecond.ToTebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTeraBytesPerSecondToPebibitsPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TeraBytesPerSecond.ToPebibitsPerSecond(value);
+				var convertBack = DataTransferRate.PebibitsPerSecond.ToTeraBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(508.0, 3.609557097661)]
+		[TestCase(199.9, 1.420374928784)]
+		[TestCase(250.0, 1.7763568394)]
+		public void ConvertKnownTeraBytesPerSecondToPebibitsPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TeraBytesPerSecond.ToPebibitsPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTeraBytesPerSecondToKibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TeraBytesPerSecond.ToKibibytesPerSecond(value);
+				var convertBack = DataTransferRate.KibibytesPerSecond.ToTeraBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00064, 625000.0)]
+		[TestCase(0.000366, 357421.875)]
+		[TestCase(0.00025, 244140.625)]
+		public void ConvertKnownTeraBytesPerSecondToKibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TeraBytesPerSecond.ToKibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTeraBytesPerSecondToMebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TeraBytesPerSecond.ToMebibytesPerSecond(value);
+				var convertBack = DataTransferRate.MebibytesPerSecond.ToTeraBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.15, 143051.1474609)]
+		[TestCase(0.8125, 774860.3820801)]
+		[TestCase(0.25, 238418.5791016)]
+		public void ConvertKnownTeraBytesPerSecondToMebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TeraBytesPerSecond.ToMebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTeraBytesPerSecondToGibibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TeraBytesPerSecond.ToGibibytesPerSecond(value);
+				var convertBack = DataTransferRate.GibibytesPerSecond.ToTeraBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.89, 7348.135113716)]
+		[TestCase(25.0, 23283.06436539)]
+		[TestCase(0.7, 651.9258022308)]
+		public void ConvertKnownTeraBytesPerSecondToGibibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TeraBytesPerSecond.ToGibibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTeraBytesPerSecondToTebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TeraBytesPerSecond.ToTebibytesPerSecond(value);
+				var convertBack = DataTransferRate.TebibytesPerSecond.ToTeraBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(19.99, 18.18079908844)]
+		[TestCase(55.55, 50.52243068349)]
+		[TestCase(25.0, 22.73736754432)]
+		public void ConvertKnownTeraBytesPerSecondToTebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TeraBytesPerSecond.ToTebibytesPerSecond(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTeraBytesPerSecondToPebibytesPerSecondAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = DataTransferRate.TeraBytesPerSecond.ToPebibytesPerSecond(value);
+				var convertBack = DataTransferRate.PebibytesPerSecond.ToTeraBytesPerSecond(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3300.0, 2.93098878501)]
+		[TestCase(5555.0, 4.933831121434)]
+		[TestCase(8125.0, 7.216449660064)]
+		public void ConvertKnownTeraBytesPerSecondToPebibytesPerSecond(double input, double expectation)
+		{
+			var result = DataTransferRate.TeraBytesPerSecond.ToPebibytesPerSecond(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 

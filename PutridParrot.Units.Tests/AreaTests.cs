@@ -454,7 +454,7 @@ namespace PutridParrot.Units.Tests
 
 		[TestCase(678900000.0, 0.437999124)]
 		[TestCase(10000000000.0, 6.4516)]
-		[TestCase(9e12, 5806.44)]
+		[TestCase(9.0e12, 5806.44)]
 		public void ConvertKnownSquareInchesToSquareKilometres(double input, double expectation)
 		{
 			var result = Area.SquareInches.ToSquareKilometres(input);
@@ -494,7 +494,7 @@ namespace PutridParrot.Units.Tests
 
 		[TestCase(1007008000.0, 0.2508433450668)]
 		[TestCase(1.2e12, 298.9172023262932)]
-		[TestCase(250e7, 0.6227441715131)]
+		[TestCase(250.0e7, 0.6227441715131)]
 		public void ConvertKnownSquareInchesToSquareMiles(double input, double expectation)
 		{
 			var result = Area.SquareInches.ToSquareMiles(input);
@@ -514,7 +514,7 @@ namespace PutridParrot.Units.Tests
 
 		[TestCase(900.0, 0.694444)]
 		[TestCase(15000.0, 11.574074)]
-		[TestCase(3e6, 2314.814815)]
+		[TestCase(3.0e6, 2314.814815)]
 		public void ConvertKnownSquareInchesToSquareYards(double input, double expectation)
 		{
 			var result = Area.SquareInches.ToSquareYards(input);
@@ -573,7 +573,7 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[TestCase(900100.0, 0.143496199)]
-		[TestCase(5e6, 0.7971125395)]
+		[TestCase(5.0e6, 0.7971125395)]
 		[TestCase(12345678.0, 1.9681789486)]
 		public void ConvertKnownSquareInchesToAcres(double input, double expectation)
 		{

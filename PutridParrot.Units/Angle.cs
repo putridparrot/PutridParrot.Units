@@ -47,6 +47,12 @@ namespace PutridParrot.Units
 			/// <param name="value">The Degrees input value</param>
 			/// <returns>The value in Seconds Of Arc</returns>
 			public static double ToSecondsOfArc(double value) => value * 3600.0;
+			/// <summary>
+			/// Converts the supplied Degrees value to Turns
+			/// </summary>
+			/// <param name="value">The Degrees input value</param>
+			/// <returns>The value in Turns</returns>
+			public static double ToTurns(double value) => value / 360.0;
 		}
 		/// <summary>
 		/// Gradians conversion functions
@@ -83,6 +89,12 @@ namespace PutridParrot.Units
 			/// <param name="value">The Gradians input value</param>
 			/// <returns>The value in Seconds Of Arc</returns>
 			public static double ToSecondsOfArc(double value) => value * 3240.0;
+			/// <summary>
+			/// Converts the supplied Gradians value to Turns
+			/// </summary>
+			/// <param name="value">The Gradians input value</param>
+			/// <returns>The value in Turns</returns>
+			public static double ToTurns(double value) => value / 400.0;
 		}
 		/// <summary>
 		/// Milliradians conversion functions
@@ -119,6 +131,12 @@ namespace PutridParrot.Units
 			/// <param name="value">The Milliradians input value</param>
 			/// <returns>The value in Seconds Of Arc</returns>
 			public static double ToSecondsOfArc(double value) => value * (3600.0 * 180.0)/(1000.0 * Math.PI);
+			/// <summary>
+			/// Converts the supplied Milliradians value to Turns
+			/// </summary>
+			/// <param name="value">The Milliradians input value</param>
+			/// <returns>The value in Turns</returns>
+			public static double ToTurns(double value) => value / (2000.0 * Math.PI);
 		}
 		/// <summary>
 		/// Minute Of Arc conversion functions
@@ -155,6 +173,12 @@ namespace PutridParrot.Units
 			/// <param name="value">The Minute Of Arc input value</param>
 			/// <returns>The value in Seconds Of Arc</returns>
 			public static double ToSecondsOfArc(double value) => value * 60.0;
+			/// <summary>
+			/// Converts the supplied Minute Of Arc value to Turns
+			/// </summary>
+			/// <param name="value">The Minute Of Arc input value</param>
+			/// <returns>The value in Turns</returns>
+			public static double ToTurns(double value) => value / 21600.0;
 		}
 		/// <summary>
 		/// Radians conversion functions
@@ -191,6 +215,12 @@ namespace PutridParrot.Units
 			/// <param name="value">The Radians input value</param>
 			/// <returns>The value in Seconds Of Arc</returns>
 			public static double ToSecondsOfArc(double value) => value * (3600.0 * 180.0)/Math.PI;
+			/// <summary>
+			/// Converts the supplied Radians value to Turns
+			/// </summary>
+			/// <param name="value">The Radians input value</param>
+			/// <returns>The value in Turns</returns>
+			public static double ToTurns(double value) => value / (2.0 * Math.PI);
 		}
 		/// <summary>
 		/// Seconds Of Arc conversion functions
@@ -227,6 +257,54 @@ namespace PutridParrot.Units
 			/// <param name="value">The Seconds Of Arc input value</param>
 			/// <returns>The value in Minute Of Arc</returns>
 			public static double ToMinuteOfArc(double value) => value / 60.0;
+			/// <summary>
+			/// Converts the supplied Seconds Of Arc value to Turns
+			/// </summary>
+			/// <param name="value">The Seconds Of Arc input value</param>
+			/// <returns>The value in Turns</returns>
+			public static double ToTurns(double value) => value / 1.296e+6;
+		}
+		/// <summary>
+		/// Turns conversion functions
+		/// </summary>
+		public static class Turns
+		{
+			/// <summary>
+			/// Converts the supplied Turns value to Degrees
+			/// </summary>
+			/// <param name="value">The Turns input value</param>
+			/// <returns>The value in Degrees</returns>
+			public static double ToDegrees(double value) => value * 360.0;
+			/// <summary>
+			/// Converts the supplied Turns value to Radians
+			/// </summary>
+			/// <param name="value">The Turns input value</param>
+			/// <returns>The value in Radians</returns>
+			public static double ToRadians(double value) => value * 2.0 * Math.PI;
+			/// <summary>
+			/// Converts the supplied Turns value to Gradians
+			/// </summary>
+			/// <param name="value">The Turns input value</param>
+			/// <returns>The value in Gradians</returns>
+			public static double ToGradians(double value) => value * 400.0;
+			/// <summary>
+			/// Converts the supplied Turns value to Milliradians
+			/// </summary>
+			/// <param name="value">The Turns input value</param>
+			/// <returns>The value in Milliradians</returns>
+			public static double ToMilliradians(double value) => value * 2000.0 * Math.PI;
+			/// <summary>
+			/// Converts the supplied Turns value to Minute Of Arc
+			/// </summary>
+			/// <param name="value">The Turns input value</param>
+			/// <returns>The value in Minute Of Arc</returns>
+			public static double ToMinuteOfArc(double value) => value * 21600.0;
+			/// <summary>
+			/// Converts the supplied Turns value to Seconds Of Arc
+			/// </summary>
+			/// <param name="value">The Turns input value</param>
+			/// <returns>The value in Seconds Of Arc</returns>
+			public static double ToSecondsOfArc(double value) => value * 1.296e+6;
 		}
 	}
 }

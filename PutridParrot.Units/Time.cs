@@ -21,25 +21,25 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Centuries input value</param>
 			/// <returns>The value in Nanoseconds</returns>
-			public static double ToNanoseconds(double value) => value * 3.154e+18;
+			public static double ToNanoseconds(double value) => value * 3.1536e+18;
 			/// <summary>
 			/// Converts the supplied Centuries value to Microseconds
 			/// </summary>
 			/// <param name="value">The Centuries input value</param>
 			/// <returns>The value in Microseconds</returns>
-			public static double ToMicroseconds(double value) => value * 3.154e+15;
+			public static double ToMicroseconds(double value) => value * 3153600000000000.0;
 			/// <summary>
 			/// Converts the supplied Centuries value to Milliseconds
 			/// </summary>
 			/// <param name="value">The Centuries input value</param>
 			/// <returns>The value in Milliseconds</returns>
-			public static double ToMilliseconds(double value) => value * 3.154e+12;
+			public static double ToMilliseconds(double value) => value * 3153600000000.0;
 			/// <summary>
 			/// Converts the supplied Centuries value to Seconds
 			/// </summary>
 			/// <param name="value">The Centuries input value</param>
 			/// <returns>The value in Seconds</returns>
-			public static double ToSeconds(double value) => value * 3.154e+9;
+			public static double ToSeconds(double value) => value * 3153600000.0;
 			/// <summary>
 			/// Converts the supplied Centuries value to Minutes
 			/// </summary>
@@ -63,7 +63,7 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Centuries input value</param>
 			/// <returns>The value in Weeks</returns>
-			public static double ToWeeks(double value) => value * 5214.29;
+			public static double ToWeeks(double value) => value * 5214.2857142857143;
 			/// <summary>
 			/// Converts the supplied Centuries value to Months
 			/// </summary>
@@ -135,7 +135,7 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Days input value</param>
 			/// <returns>The value in Months</returns>
-			public static double ToMonths(double value) => value / 30.4167;
+			public static double ToMonths(double value) => value / 30.416666666666667;
 			/// <summary>
 			/// Converts the supplied Days value to Years
 			/// </summary>
@@ -165,25 +165,25 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Decades input value</param>
 			/// <returns>The value in Nanoseconds</returns>
-			public static double ToNanoseconds(double value) => value * 3.154e+17;
+			public static double ToNanoseconds(double value) => value * 315360000000000000.0;
 			/// <summary>
 			/// Converts the supplied Decades value to Microseconds
 			/// </summary>
 			/// <param name="value">The Decades input value</param>
 			/// <returns>The value in Microseconds</returns>
-			public static double ToMicroseconds(double value) => value * 3.154e+14;
+			public static double ToMicroseconds(double value) => value * 315360000000000.0;
 			/// <summary>
 			/// Converts the supplied Decades value to Milliseconds
 			/// </summary>
 			/// <param name="value">The Decades input value</param>
 			/// <returns>The value in Milliseconds</returns>
-			public static double ToMilliseconds(double value) => value * 3.154e+11;
+			public static double ToMilliseconds(double value) => value * 315360000000.0;
 			/// <summary>
 			/// Converts the supplied Decades value to Seconds
 			/// </summary>
 			/// <param name="value">The Decades input value</param>
 			/// <returns>The value in Seconds</returns>
-			public static double ToSeconds(double value) => value * 3.154e+8;
+			public static double ToSeconds(double value) => value * 315360000.0;
 			/// <summary>
 			/// Converts the supplied Decades value to Minutes
 			/// </summary>
@@ -207,7 +207,7 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Decades input value</param>
 			/// <returns>The value in Weeks</returns>
-			public static double ToWeeks(double value) => value * 521.429;
+			public static double ToWeeks(double value) => value * 521.42857142857143;
 			/// <summary>
 			/// Converts the supplied Decades value to Months
 			/// </summary>
@@ -279,7 +279,7 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Hours input value</param>
 			/// <returns>The value in Months</returns>
-			public static double ToMonths(double value) => value / 730.001;
+			public static double ToMonths(double value) => value / 730.0;
 			/// <summary>
 			/// Converts the supplied Hours value to Years
 			/// </summary>
@@ -321,13 +321,13 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Microseconds input value</param>
 			/// <returns>The value in Seconds</returns>
-			public static double ToSeconds(double value) => value / 1e+6;
+			public static double ToSeconds(double value) => value / 1.0e+6;
 			/// <summary>
 			/// Converts the supplied Microseconds value to Minutes
 			/// </summary>
 			/// <param name="value">The Microseconds input value</param>
 			/// <returns>The value in Minutes</returns>
-			public static double ToMinutes(double value) => value / 6e+7;
+			public static double ToMinutes(double value) => value / 6.0e+7;
 			/// <summary>
 			/// Converts the supplied Microseconds value to Hours
 			/// </summary>
@@ -351,25 +351,25 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Microseconds input value</param>
 			/// <returns>The value in Months</returns>
-			public static double ToMonths(double value) => value / 2629746000000.0;
+			public static double ToMonths(double value) => value / 2.628e+12;
 			/// <summary>
 			/// Converts the supplied Microseconds value to Years
 			/// </summary>
 			/// <param name="value">The Microseconds input value</param>
 			/// <returns>The value in Years</returns>
-			public static double ToYears(double value) => value / 3.154e+13;
+			public static double ToYears(double value) => value / 31536000000000.0;
 			/// <summary>
 			/// Converts the supplied Microseconds value to Decades
 			/// </summary>
 			/// <param name="value">The Microseconds input value</param>
 			/// <returns>The value in Decades</returns>
-			public static double ToDecades(double value) => value / 3.154e+14;
+			public static double ToDecades(double value) => value / 315360000000000.0;
 			/// <summary>
 			/// Converts the supplied Microseconds value to Centuries
 			/// </summary>
 			/// <param name="value">The Microseconds input value</param>
 			/// <returns>The value in Centuries</returns>
-			public static double ToCenturies(double value) => value / 3.154e+15;
+			public static double ToCenturies(double value) => value / 3153600000000000.0;
 		}
 		/// <summary>
 		/// Milliseconds conversion functions
@@ -381,7 +381,7 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Milliseconds input value</param>
 			/// <returns>The value in Nanoseconds</returns>
-			public static double ToNanoseconds(double value) => value * 1e+6;
+			public static double ToNanoseconds(double value) => value * 1.0e+6;
 			/// <summary>
 			/// Converts the supplied Milliseconds value to Microseconds
 			/// </summary>
@@ -423,25 +423,25 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Milliseconds input value</param>
 			/// <returns>The value in Months</returns>
-			public static double ToMonths(double value) => value / 2629746000.0;
+			public static double ToMonths(double value) => value / 2.628e+9;
 			/// <summary>
 			/// Converts the supplied Milliseconds value to Years
 			/// </summary>
 			/// <param name="value">The Milliseconds input value</param>
 			/// <returns>The value in Years</returns>
-			public static double ToYears(double value) => value / 31556952000.0;
+			public static double ToYears(double value) => value / 31536000000.0;
 			/// <summary>
 			/// Converts the supplied Milliseconds value to Decades
 			/// </summary>
 			/// <param name="value">The Milliseconds input value</param>
 			/// <returns>The value in Decades</returns>
-			public static double ToDecades(double value) => value / 3.154e+11;
+			public static double ToDecades(double value) => value / 315360000000.0;
 			/// <summary>
 			/// Converts the supplied Milliseconds value to Centuries
 			/// </summary>
 			/// <param name="value">The Milliseconds input value</param>
 			/// <returns>The value in Centuries</returns>
-			public static double ToCenturies(double value) => value / 3.154e+12;
+			public static double ToCenturies(double value) => value / 3153600000000.0;
 		}
 		/// <summary>
 		/// Minutes conversion functions
@@ -453,13 +453,13 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Minutes input value</param>
 			/// <returns>The value in Nanoseconds</returns>
-			public static double ToNanoseconds(double value) => value * 6e+10;
+			public static double ToNanoseconds(double value) => value * 6.0e+10;
 			/// <summary>
 			/// Converts the supplied Minutes value to Microseconds
 			/// </summary>
 			/// <param name="value">The Minutes input value</param>
 			/// <returns>The value in Microseconds</returns>
-			public static double ToMicroseconds(double value) => value * 6e+7;
+			public static double ToMicroseconds(double value) => value * 6.0e+7;
 			/// <summary>
 			/// Converts the supplied Minutes value to Milliseconds
 			/// </summary>
@@ -525,19 +525,19 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Months input value</param>
 			/// <returns>The value in Nanoseconds</returns>
-			public static double ToNanoseconds(double value) => value * 2629746000000000.0;
+			public static double ToNanoseconds(double value) => value * 2.628e+15;
 			/// <summary>
 			/// Converts the supplied Months value to Microseconds
 			/// </summary>
 			/// <param name="value">The Months input value</param>
 			/// <returns>The value in Microseconds</returns>
-			public static double ToMicroseconds(double value) => value * 2629746000000.0;
+			public static double ToMicroseconds(double value) => value * 2.628e+12;
 			/// <summary>
 			/// Converts the supplied Months value to Milliseconds
 			/// </summary>
 			/// <param name="value">The Months input value</param>
 			/// <returns>The value in Milliseconds</returns>
-			public static double ToMilliseconds(double value) => value * 2629746000.0;
+			public static double ToMilliseconds(double value) => value * 2.628e+9;
 			/// <summary>
 			/// Converts the supplied Months value to Seconds
 			/// </summary>
@@ -555,19 +555,19 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Months input value</param>
 			/// <returns>The value in Hours</returns>
-			public static double ToHours(double value) => value * 730.001;
+			public static double ToHours(double value) => value * 730.0;
 			/// <summary>
 			/// Converts the supplied Months value to Days
 			/// </summary>
 			/// <param name="value">The Months input value</param>
 			/// <returns>The value in Days</returns>
-			public static double ToDays(double value) => value * 30.4167;
+			public static double ToDays(double value) => value * 30.416666666666667;
 			/// <summary>
 			/// Converts the supplied Months value to Weeks
 			/// </summary>
 			/// <param name="value">The Months input value</param>
 			/// <returns>The value in Weeks</returns>
-			public static double ToWeeks(double value) => value * 4.34524;
+			public static double ToWeeks(double value) => value * 4.3452380952380952;
 			/// <summary>
 			/// Converts the supplied Months value to Years
 			/// </summary>
@@ -603,19 +603,19 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Nanoseconds input value</param>
 			/// <returns>The value in Milliseconds</returns>
-			public static double ToMilliseconds(double value) => value / 1e+6;
+			public static double ToMilliseconds(double value) => value / 1.0e+6;
 			/// <summary>
 			/// Converts the supplied Nanoseconds value to Seconds
 			/// </summary>
 			/// <param name="value">The Nanoseconds input value</param>
 			/// <returns>The value in Seconds</returns>
-			public static double ToSeconds(double value) => value / 1e+9;
+			public static double ToSeconds(double value) => value / 1.0e+9;
 			/// <summary>
 			/// Converts the supplied Nanoseconds value to Minutes
 			/// </summary>
 			/// <param name="value">The Nanoseconds input value</param>
 			/// <returns>The value in Minutes</returns>
-			public static double ToMinutes(double value) => value / 6e+10;
+			public static double ToMinutes(double value) => value / 6.0e+10;
 			/// <summary>
 			/// Converts the supplied Nanoseconds value to Hours
 			/// </summary>
@@ -639,25 +639,25 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Nanoseconds input value</param>
 			/// <returns>The value in Months</returns>
-			public static double ToMonths(double value) => value / 2629746000000000.0;
+			public static double ToMonths(double value) => value / 2.628e+15;
 			/// <summary>
 			/// Converts the supplied Nanoseconds value to Years
 			/// </summary>
 			/// <param name="value">The Nanoseconds input value</param>
 			/// <returns>The value in Years</returns>
-			public static double ToYears(double value) => value / 3.154e+16;
+			public static double ToYears(double value) => value / 31536000000000000.0;
 			/// <summary>
 			/// Converts the supplied Nanoseconds value to Decades
 			/// </summary>
 			/// <param name="value">The Nanoseconds input value</param>
 			/// <returns>The value in Decades</returns>
-			public static double ToDecades(double value) => value / 3.154e+17;
+			public static double ToDecades(double value) => value / 315360000000000000.0;
 			/// <summary>
 			/// Converts the supplied Nanoseconds value to Centuries
 			/// </summary>
 			/// <param name="value">The Nanoseconds input value</param>
 			/// <returns>The value in Centuries</returns>
-			public static double ToCenturies(double value) => value / 3.154e+18;
+			public static double ToCenturies(double value) => value / 3.1536e+18;
 		}
 		/// <summary>
 		/// Seconds conversion functions
@@ -669,13 +669,13 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Seconds input value</param>
 			/// <returns>The value in Nanoseconds</returns>
-			public static double ToNanoseconds(double value) => value * 1e+9;
+			public static double ToNanoseconds(double value) => value * 1.0e+9;
 			/// <summary>
 			/// Converts the supplied Seconds value to Microseconds
 			/// </summary>
 			/// <param name="value">The Seconds input value</param>
 			/// <returns>The value in Microseconds</returns>
-			public static double ToMicroseconds(double value) => value * 1e+6;
+			public static double ToMicroseconds(double value) => value * 1.0e+6;
 			/// <summary>
 			/// Converts the supplied Seconds value to Milliseconds
 			/// </summary>
@@ -723,13 +723,13 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Seconds input value</param>
 			/// <returns>The value in Decades</returns>
-			public static double ToDecades(double value) => value / 3.154e+8;
+			public static double ToDecades(double value) => value / 315360000.0;
 			/// <summary>
 			/// Converts the supplied Seconds value to Centuries
 			/// </summary>
 			/// <param name="value">The Seconds input value</param>
 			/// <returns>The value in Centuries</returns>
-			public static double ToCenturies(double value) => value / 3.154e+9;
+			public static double ToCenturies(double value) => value / 3153600000.0;
 		}
 		/// <summary>
 		/// Weeks conversion functions
@@ -783,25 +783,25 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Weeks input value</param>
 			/// <returns>The value in Months</returns>
-			public static double ToMonths(double value) => value / 4.34524;
+			public static double ToMonths(double value) => value / 4.3452380952380952;
 			/// <summary>
 			/// Converts the supplied Weeks value to Years
 			/// </summary>
 			/// <param name="value">The Weeks input value</param>
 			/// <returns>The value in Years</returns>
-			public static double ToYears(double value) => value / 52.143;
+			public static double ToYears(double value) => value / 52.142857142857143;
 			/// <summary>
 			/// Converts the supplied Weeks value to Decades
 			/// </summary>
 			/// <param name="value">The Weeks input value</param>
 			/// <returns>The value in Decades</returns>
-			public static double ToDecades(double value) => value / 521.429;
+			public static double ToDecades(double value) => value / 521.42857142857143;
 			/// <summary>
 			/// Converts the supplied Weeks value to Centuries
 			/// </summary>
 			/// <param name="value">The Weeks input value</param>
 			/// <returns>The value in Centuries</returns>
-			public static double ToCenturies(double value) => value / 5214.29;
+			public static double ToCenturies(double value) => value / 5214.2857142857143;
 		}
 		/// <summary>
 		/// Years conversion functions
@@ -813,19 +813,19 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Years input value</param>
 			/// <returns>The value in Nanoseconds</returns>
-			public static double ToNanoseconds(double value) => value * 3.154e+16;
+			public static double ToNanoseconds(double value) => value * 31536000000000000.0;
 			/// <summary>
 			/// Converts the supplied Years value to Microseconds
 			/// </summary>
 			/// <param name="value">The Years input value</param>
 			/// <returns>The value in Microseconds</returns>
-			public static double ToMicroseconds(double value) => value * 3.154e+13;
+			public static double ToMicroseconds(double value) => value * 31536000000000.0;
 			/// <summary>
 			/// Converts the supplied Years value to Milliseconds
 			/// </summary>
 			/// <param name="value">The Years input value</param>
 			/// <returns>The value in Milliseconds</returns>
-			public static double ToMilliseconds(double value) => value * 31556952000.0;
+			public static double ToMilliseconds(double value) => value * 31536000000.0;
 			/// <summary>
 			/// Converts the supplied Years value to Seconds
 			/// </summary>
@@ -855,7 +855,7 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Years input value</param>
 			/// <returns>The value in Weeks</returns>
-			public static double ToWeeks(double value) => value * 52.143;
+			public static double ToWeeks(double value) => value * 52.142857142857143;
 			/// <summary>
 			/// Converts the supplied Years value to Months
 			/// </summary>

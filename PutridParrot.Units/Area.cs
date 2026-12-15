@@ -213,7 +213,7 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Square Kilometres input value</param>
 			/// <returns>The value in Square Metres</returns>
-			public static double ToSquareMetres(double value) => value * 1e+6;
+			public static double ToSquareMetres(double value) => value * 1.0e+6;
 			/// <summary>
 			/// Converts the supplied Square Kilometres value to Square Miles
 			/// </summary>
@@ -261,7 +261,7 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Square Metres input value</param>
 			/// <returns>The value in Square Kilometres</returns>
-			public static double ToSquareKilometres(double value) => value / 1e+6;
+			public static double ToSquareKilometres(double value) => value / 1.0e+6;
 			/// <summary>
 			/// Converts the supplied Square Metres value to Square Miles
 			/// </summary>
