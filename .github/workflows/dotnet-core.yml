@@ -12,6 +12,11 @@ jobs:
 
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: read
+      packages: write # Publish to GitHub
+      id-token: write # Sign in to NuGet with trusted publishing
+
     steps:
     - uses: actions/checkout@v7
 
@@ -33,9 +38,16 @@ jobs:
         name: PutridParrot.Units
         path: /home/runner/work/PutridParrot.Units/PutridParrot.Units/PutridParrot.Units/bin/Release/PutridParrot.Units.*.nupkg
     # Pull requests and manual runs on other branches only build and test
+    # Uses the trusted publishing policy on nuget.org, which names this repository and workflow file
+    - name: Log in to NuGet
+      if: github.ref == 'refs/heads/main'
+      id: nuget-login
+      uses: NuGet/login@v1
+      with:
+        user: PutridParrot
     - name: Publish to Nuget
       if: github.ref == 'refs/heads/main'
-      run: dotnet nuget push /home/runner/work/PutridParrot.Units/PutridParrot.Units/PutridParrot.Units/bin/Release/*.nupkg --skip-duplicate --api-key ${{secrets.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json
+      run: dotnet nuget push /home/runner/work/PutridParrot.Units/PutridParrot.Units/PutridParrot.Units/bin/Release/*.nupkg --skip-duplicate --api-key ${{ steps.nuget-login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json
     - name: Publish to GitHub
       if: github.ref == 'refs/heads/main'
       run: |
