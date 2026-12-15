@@ -21,13 +21,13 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Gigahertz input value</param>
 			/// <returns>The value in Hertz</returns>
-			public static double ToHertz(double value) => value * 1e+9;
+			public static double ToHertz(double value) => value * 1.0e+9;
 			/// <summary>
 			/// Converts the supplied Gigahertz value to Kilohertz
 			/// </summary>
 			/// <param name="value">The Gigahertz input value</param>
 			/// <returns>The value in Kilohertz</returns>
-			public static double ToKilohertz(double value) => value * 1e+6;
+			public static double ToKilohertz(double value) => value * 1.0e+6;
 			/// <summary>
 			/// Converts the supplied Gigahertz value to Megahertz
 			/// </summary>
@@ -51,13 +51,13 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Hertz input value</param>
 			/// <returns>The value in Megahertz</returns>
-			public static double ToMegahertz(double value) => value / 1e+6;
+			public static double ToMegahertz(double value) => value / 1.0e+6;
 			/// <summary>
 			/// Converts the supplied Hertz value to Gigahertz
 			/// </summary>
 			/// <param name="value">The Hertz input value</param>
 			/// <returns>The value in Gigahertz</returns>
-			public static double ToGigahertz(double value) => value / 1e+9;
+			public static double ToGigahertz(double value) => value / 1.0e+9;
 		}
 		/// <summary>
 		/// Kilohertz conversion functions
@@ -81,7 +81,7 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Kilohertz input value</param>
 			/// <returns>The value in Gigahertz</returns>
-			public static double ToGigahertz(double value) => value / 1e+6;
+			public static double ToGigahertz(double value) => value / 1.0e+6;
 		}
 		/// <summary>
 		/// Megahertz conversion functions
@@ -93,7 +93,7 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Megahertz input value</param>
 			/// <returns>The value in Hertz</returns>
-			public static double ToHertz(double value) => value * 1e+6;
+			public static double ToHertz(double value) => value * 1.0e+6;
 			/// <summary>
 			/// Converts the supplied Megahertz value to Kilohertz
 			/// </summary>

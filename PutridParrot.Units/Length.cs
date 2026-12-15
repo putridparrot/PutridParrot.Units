@@ -64,6 +64,18 @@ namespace PutridParrot.Units
 			/// <param name="value">The Centimetres input value</param>
 			/// <returns>The value in Nautical Miles</returns>
 			public static double ToNauticalMiles(double value) => value / 185200.0;
+			/// <summary>
+			/// Converts the supplied Centimetres value to Micrometres
+			/// </summary>
+			/// <param name="value">The Centimetres input value</param>
+			/// <returns>The value in Micrometres</returns>
+			public static double ToMicrometres(double value) => value * 10000.0;
+			/// <summary>
+			/// Converts the supplied Centimetres value to Nanometres
+			/// </summary>
+			/// <param name="value">The Centimetres input value</param>
+			/// <returns>The value in Nanometres</returns>
+			public static double ToNanometres(double value) => value * 1.0e+7;
 		}
 		/// <summary>
 		/// Feet conversion functions
@@ -118,6 +130,18 @@ namespace PutridParrot.Units
 			/// <param name="value">The Feet input value</param>
 			/// <returns>The value in Nautical Miles</returns>
 			public static double ToNauticalMiles(double value) => value / 6076.12;
+			/// <summary>
+			/// Converts the supplied Feet value to Micrometres
+			/// </summary>
+			/// <param name="value">The Feet input value</param>
+			/// <returns>The value in Micrometres</returns>
+			public static double ToMicrometres(double value) => value * 304800.0;
+			/// <summary>
+			/// Converts the supplied Feet value to Nanometres
+			/// </summary>
+			/// <param name="value">The Feet input value</param>
+			/// <returns>The value in Nanometres</returns>
+			public static double ToNanometres(double value) => value * 3.048e+8;
 		}
 		/// <summary>
 		/// Inches conversion functions
@@ -172,6 +196,18 @@ namespace PutridParrot.Units
 			/// <param name="value">The Inches input value</param>
 			/// <returns>The value in Nautical Miles</returns>
 			public static double ToNauticalMiles(double value) => value / 72913.4;
+			/// <summary>
+			/// Converts the supplied Inches value to Micrometres
+			/// </summary>
+			/// <param name="value">The Inches input value</param>
+			/// <returns>The value in Micrometres</returns>
+			public static double ToMicrometres(double value) => value * 25400.0;
+			/// <summary>
+			/// Converts the supplied Inches value to Nanometres
+			/// </summary>
+			/// <param name="value">The Inches input value</param>
+			/// <returns>The value in Nanometres</returns>
+			public static double ToNanometres(double value) => value * 2.54e+7;
 		}
 		/// <summary>
 		/// Kilometres conversion functions
@@ -226,6 +262,18 @@ namespace PutridParrot.Units
 			/// <param name="value">The Kilometres input value</param>
 			/// <returns>The value in Nautical Miles</returns>
 			public static double ToNauticalMiles(double value) => value / 1.85200;
+			/// <summary>
+			/// Converts the supplied Kilometres value to Micrometres
+			/// </summary>
+			/// <param name="value">The Kilometres input value</param>
+			/// <returns>The value in Micrometres</returns>
+			public static double ToMicrometres(double value) => value * 1.0e+9;
+			/// <summary>
+			/// Converts the supplied Kilometres value to Nanometres
+			/// </summary>
+			/// <param name="value">The Kilometres input value</param>
+			/// <returns>The value in Nanometres</returns>
+			public static double ToNanometres(double value) => value * 1.0e+12;
 		}
 		/// <summary>
 		/// Metres conversion functions
@@ -280,6 +328,84 @@ namespace PutridParrot.Units
 			/// <param name="value">The Metres input value</param>
 			/// <returns>The value in Nautical Miles</returns>
 			public static double ToNauticalMiles(double value) => value / 1852.0;
+			/// <summary>
+			/// Converts the supplied Metres value to Micrometres
+			/// </summary>
+			/// <param name="value">The Metres input value</param>
+			/// <returns>The value in Micrometres</returns>
+			public static double ToMicrometres(double value) => value * 1.0e+6;
+			/// <summary>
+			/// Converts the supplied Metres value to Nanometres
+			/// </summary>
+			/// <param name="value">The Metres input value</param>
+			/// <returns>The value in Nanometres</returns>
+			public static double ToNanometres(double value) => value * 1.0e+9;
+		}
+		/// <summary>
+		/// Micrometres conversion functions
+		/// </summary>
+		public static class Micrometres
+		{
+			/// <summary>
+			/// Converts the supplied Micrometres value to Millimetres
+			/// </summary>
+			/// <param name="value">The Micrometres input value</param>
+			/// <returns>The value in Millimetres</returns>
+			public static double ToMillimetres(double value) => value / 1000.0;
+			/// <summary>
+			/// Converts the supplied Micrometres value to Centimetres
+			/// </summary>
+			/// <param name="value">The Micrometres input value</param>
+			/// <returns>The value in Centimetres</returns>
+			public static double ToCentimetres(double value) => value / 10000.0;
+			/// <summary>
+			/// Converts the supplied Micrometres value to Metres
+			/// </summary>
+			/// <param name="value">The Micrometres input value</param>
+			/// <returns>The value in Metres</returns>
+			public static double ToMetres(double value) => value / 1.0e+6;
+			/// <summary>
+			/// Converts the supplied Micrometres value to Kilometres
+			/// </summary>
+			/// <param name="value">The Micrometres input value</param>
+			/// <returns>The value in Kilometres</returns>
+			public static double ToKilometres(double value) => value / 1.0e+9;
+			/// <summary>
+			/// Converts the supplied Micrometres value to Inches
+			/// </summary>
+			/// <param name="value">The Micrometres input value</param>
+			/// <returns>The value in Inches</returns>
+			public static double ToInches(double value) => value / 25400.0;
+			/// <summary>
+			/// Converts the supplied Micrometres value to Feet
+			/// </summary>
+			/// <param name="value">The Micrometres input value</param>
+			/// <returns>The value in Feet</returns>
+			public static double ToFeet(double value) => value / 304800.0;
+			/// <summary>
+			/// Converts the supplied Micrometres value to Yards
+			/// </summary>
+			/// <param name="value">The Micrometres input value</param>
+			/// <returns>The value in Yards</returns>
+			public static double ToYards(double value) => value / 914400.0;
+			/// <summary>
+			/// Converts the supplied Micrometres value to Miles
+			/// </summary>
+			/// <param name="value">The Micrometres input value</param>
+			/// <returns>The value in Miles</returns>
+			public static double ToMiles(double value) => value / 1609344000.0;
+			/// <summary>
+			/// Converts the supplied Micrometres value to Nautical Miles
+			/// </summary>
+			/// <param name="value">The Micrometres input value</param>
+			/// <returns>The value in Nautical Miles</returns>
+			public static double ToNauticalMiles(double value) => value / 1.852e+9;
+			/// <summary>
+			/// Converts the supplied Micrometres value to Nanometres
+			/// </summary>
+			/// <param name="value">The Micrometres input value</param>
+			/// <returns>The value in Nanometres</returns>
+			public static double ToNanometres(double value) => value * 1000.0;
 		}
 		/// <summary>
 		/// Miles conversion functions
@@ -334,6 +460,18 @@ namespace PutridParrot.Units
 			/// <param name="value">The Miles input value</param>
 			/// <returns>The value in Nautical Miles</returns>
 			public static double ToNauticalMiles(double value) => value / 1.15078;
+			/// <summary>
+			/// Converts the supplied Miles value to Micrometres
+			/// </summary>
+			/// <param name="value">The Miles input value</param>
+			/// <returns>The value in Micrometres</returns>
+			public static double ToMicrometres(double value) => value * 1609344000.0;
+			/// <summary>
+			/// Converts the supplied Miles value to Nanometres
+			/// </summary>
+			/// <param name="value">The Miles input value</param>
+			/// <returns>The value in Nanometres</returns>
+			public static double ToNanometres(double value) => value * 1609344000000.0;
 		}
 		/// <summary>
 		/// Millimetres conversion functions
@@ -388,6 +526,84 @@ namespace PutridParrot.Units
 			/// <param name="value">The Millimetres input value</param>
 			/// <returns>The value in Nautical Miles</returns>
 			public static double ToNauticalMiles(double value) => value / 1852000.0;
+			/// <summary>
+			/// Converts the supplied Millimetres value to Micrometres
+			/// </summary>
+			/// <param name="value">The Millimetres input value</param>
+			/// <returns>The value in Micrometres</returns>
+			public static double ToMicrometres(double value) => value * 1000.0;
+			/// <summary>
+			/// Converts the supplied Millimetres value to Nanometres
+			/// </summary>
+			/// <param name="value">The Millimetres input value</param>
+			/// <returns>The value in Nanometres</returns>
+			public static double ToNanometres(double value) => value * 1.0e+6;
+		}
+		/// <summary>
+		/// Nanometres conversion functions
+		/// </summary>
+		public static class Nanometres
+		{
+			/// <summary>
+			/// Converts the supplied Nanometres value to Millimetres
+			/// </summary>
+			/// <param name="value">The Nanometres input value</param>
+			/// <returns>The value in Millimetres</returns>
+			public static double ToMillimetres(double value) => value / 1.0e+6;
+			/// <summary>
+			/// Converts the supplied Nanometres value to Centimetres
+			/// </summary>
+			/// <param name="value">The Nanometres input value</param>
+			/// <returns>The value in Centimetres</returns>
+			public static double ToCentimetres(double value) => value / 1.0e+7;
+			/// <summary>
+			/// Converts the supplied Nanometres value to Metres
+			/// </summary>
+			/// <param name="value">The Nanometres input value</param>
+			/// <returns>The value in Metres</returns>
+			public static double ToMetres(double value) => value / 1.0e+9;
+			/// <summary>
+			/// Converts the supplied Nanometres value to Kilometres
+			/// </summary>
+			/// <param name="value">The Nanometres input value</param>
+			/// <returns>The value in Kilometres</returns>
+			public static double ToKilometres(double value) => value / 1.0e+12;
+			/// <summary>
+			/// Converts the supplied Nanometres value to Inches
+			/// </summary>
+			/// <param name="value">The Nanometres input value</param>
+			/// <returns>The value in Inches</returns>
+			public static double ToInches(double value) => value / 2.54e+7;
+			/// <summary>
+			/// Converts the supplied Nanometres value to Feet
+			/// </summary>
+			/// <param name="value">The Nanometres input value</param>
+			/// <returns>The value in Feet</returns>
+			public static double ToFeet(double value) => value / 3.048e+8;
+			/// <summary>
+			/// Converts the supplied Nanometres value to Yards
+			/// </summary>
+			/// <param name="value">The Nanometres input value</param>
+			/// <returns>The value in Yards</returns>
+			public static double ToYards(double value) => value / 9.144e+8;
+			/// <summary>
+			/// Converts the supplied Nanometres value to Miles
+			/// </summary>
+			/// <param name="value">The Nanometres input value</param>
+			/// <returns>The value in Miles</returns>
+			public static double ToMiles(double value) => value / 1609344000000.0;
+			/// <summary>
+			/// Converts the supplied Nanometres value to Nautical Miles
+			/// </summary>
+			/// <param name="value">The Nanometres input value</param>
+			/// <returns>The value in Nautical Miles</returns>
+			public static double ToNauticalMiles(double value) => value / 1.852e+12;
+			/// <summary>
+			/// Converts the supplied Nanometres value to Micrometres
+			/// </summary>
+			/// <param name="value">The Nanometres input value</param>
+			/// <returns>The value in Micrometres</returns>
+			public static double ToMicrometres(double value) => value / 1000.0;
 		}
 		/// <summary>
 		/// Nautical Miles conversion functions
@@ -442,6 +658,18 @@ namespace PutridParrot.Units
 			/// <param name="value">The Nautical Miles input value</param>
 			/// <returns>The value in Miles</returns>
 			public static double ToMiles(double value) => value * 1.15078;
+			/// <summary>
+			/// Converts the supplied Nautical Miles value to Micrometres
+			/// </summary>
+			/// <param name="value">The Nautical Miles input value</param>
+			/// <returns>The value in Micrometres</returns>
+			public static double ToMicrometres(double value) => value * 1.852e+9;
+			/// <summary>
+			/// Converts the supplied Nautical Miles value to Nanometres
+			/// </summary>
+			/// <param name="value">The Nautical Miles input value</param>
+			/// <returns>The value in Nanometres</returns>
+			public static double ToNanometres(double value) => value * 1.852e+12;
 		}
 		/// <summary>
 		/// Yards conversion functions
@@ -496,6 +724,18 @@ namespace PutridParrot.Units
 			/// <param name="value">The Yards input value</param>
 			/// <returns>The value in Nautical Miles</returns>
 			public static double ToNauticalMiles(double value) => value / 2025.37;
+			/// <summary>
+			/// Converts the supplied Yards value to Micrometres
+			/// </summary>
+			/// <param name="value">The Yards input value</param>
+			/// <returns>The value in Micrometres</returns>
+			public static double ToMicrometres(double value) => value * 914400.0;
+			/// <summary>
+			/// Converts the supplied Yards value to Nanometres
+			/// </summary>
+			/// <param name="value">The Yards input value</param>
+			/// <returns>The value in Nanometres</returns>
+			public static double ToNanometres(double value) => value * 9.144e+8;
 		}
 	}
 }

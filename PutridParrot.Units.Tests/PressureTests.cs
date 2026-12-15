@@ -92,6 +92,106 @@ namespace PutridParrot.Units.Tests
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
+		[Property]
+		public void FromAtmospheresToKilopascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Atmospheres.ToKilopascals(value);
+				var convertBack = Pressure.Kilopascals.ToAtmospheres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(25.0, 2533.125)]
+		[TestCase(1.1, 111.4575)]
+		[TestCase(12.0, 1215.9)]
+		public void ConvertKnownAtmospheresToKilopascals(double input, double expectation)
+		{
+			var result = Pressure.Atmospheres.ToKilopascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromAtmospheresToHectopascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Atmospheres.ToHectopascals(value);
+				var convertBack = Pressure.Hectopascals.ToAtmospheres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4.5, 4559.625)]
+		[TestCase(812.5, 823265.625)]
+		[TestCase(2.5, 2533.125)]
+		public void ConvertKnownAtmospheresToHectopascals(double input, double expectation)
+		{
+			var result = Pressure.Atmospheres.ToHectopascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromAtmospheresToMegapascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Atmospheres.ToMegapascals(value);
+				var convertBack = Pressure.Megapascals.ToAtmospheres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(17.0, 1.722525)]
+		[TestCase(36.6, 3.708495)]
+		[TestCase(25.0, 2.533125)]
+		public void ConvertKnownAtmospheresToMegapascals(double input, double expectation)
+		{
+			var result = Pressure.Atmospheres.ToMegapascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromAtmospheresToMillimetresOfMercuryAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Atmospheres.ToMillimetresOfMercury(value);
+				var convertBack = Pressure.MillimetresOfMercury.ToAtmospheres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.89, 5996.399145715)]
+		[TestCase(17.0, 12919.99815934)]
+		[TestCase(812.5, 617499.9120271)]
+		public void ConvertKnownAtmospheresToMillimetresOfMercury(double input, double expectation)
+		{
+			var result = Pressure.Atmospheres.ToMillimetresOfMercury(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromAtmospheresToInchesOfMercuryAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Atmospheres.ToInchesOfMercury(value);
+				var convertBack = Pressure.InchesOfMercury.ToAtmospheres(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7, 200.4724123843)]
+		[TestCase(71.3, 2133.385522836)]
+		[TestCase(1.1, 32.91338113772)]
+		public void ConvertKnownAtmospheresToInchesOfMercury(double input, double expectation)
+		{
+			var result = Pressure.Atmospheres.ToInchesOfMercury(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 	}
 	public class BarsTests
 	{
@@ -172,6 +272,1021 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownBarsToPsi(double input, double expectation)
 		{
 			var result = Pressure.Bars.ToPsi(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBarsToKilopascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Bars.ToKilopascals(value);
+				var convertBack = Pressure.Kilopascals.ToBars(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(36.6, 3660.0)]
+		[TestCase(5.08, 508.0)]
+		[TestCase(6.7, 670.0)]
+		public void ConvertKnownBarsToKilopascals(double input, double expectation)
+		{
+			var result = Pressure.Bars.ToKilopascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBarsToHectopascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Bars.ToHectopascals(value);
+				var convertBack = Pressure.Hectopascals.ToBars(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(55.55, 55550.0)]
+		[TestCase(6.7, 6700.0)]
+		[TestCase(98.76, 98760.0)]
+		public void ConvertKnownBarsToHectopascals(double input, double expectation)
+		{
+			var result = Pressure.Bars.ToHectopascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBarsToMegapascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Bars.ToMegapascals(value);
+				var convertBack = Pressure.Megapascals.ToBars(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(19.99, 1.999)]
+		[TestCase(70.0, 7.0)]
+		[TestCase(45.0, 4.5)]
+		public void ConvertKnownBarsToMegapascals(double input, double expectation)
+		{
+			var result = Pressure.Bars.ToMegapascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBarsToMillimetresOfMercuryAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Bars.ToMillimetresOfMercury(value);
+				var convertBack = Pressure.MillimetresOfMercury.ToBars(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4.5, 3375.277091305)]
+		[TestCase(90.9, 68180.59724437)]
+		[TestCase(17.0, 12751.04678938)]
+		public void ConvertKnownBarsToMillimetresOfMercury(double input, double expectation)
+		{
+			var result = Pressure.Bars.ToMillimetresOfMercury(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBarsToInchesOfMercuryAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Bars.ToInchesOfMercury(value);
+				var convertBack = Pressure.InchesOfMercury.ToBars(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.1, 32.48298163111)]
+		[TestCase(42.195, 1246.017645386)]
+		[TestCase(333.0, 9833.484439236)]
+		public void ConvertKnownBarsToInchesOfMercury(double input, double expectation)
+		{
+			var result = Pressure.Bars.ToInchesOfMercury(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class HectopascalsTests
+	{
+		[Property]
+		public void FromHectopascalsToPascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Hectopascals.ToPascals(value);
+				var convertBack = Pressure.Pascals.ToHectopascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(98.76, 9876.0)]
+		[TestCase(19.99, 1999.0)]
+		[TestCase(36.6, 3660.0)]
+		public void ConvertKnownHectopascalsToPascals(double input, double expectation)
+		{
+			var result = Pressure.Hectopascals.ToPascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromHectopascalsToBarsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Hectopascals.ToBars(value);
+				var convertBack = Pressure.Bars.ToHectopascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6400.0, 6.4)]
+		[TestCase(8125.0, 8.125)]
+		[TestCase(4500.0, 4.5)]
+		public void ConvertKnownHectopascalsToBars(double input, double expectation)
+		{
+			var result = Pressure.Hectopascals.ToBars(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromHectopascalsToAtmospheresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Hectopascals.ToAtmospheres(value);
+				var convertBack = Pressure.Atmospheres.ToHectopascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3660.0, 3.612139156181)]
+		[TestCase(6700.0, 6.612385886997)]
+		[TestCase(1200.0, 1.184307920059)]
+		public void ConvertKnownHectopascalsToAtmospheres(double input, double expectation)
+		{
+			var result = Pressure.Hectopascals.ToAtmospheres(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromHectopascalsToTorrsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Hectopascals.ToTorrs(value);
+				var convertBack = Pressure.Torrs.ToHectopascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(333.0, 249.7705403405)]
+		[TestCase(98.76, 74.07609178386)]
+		[TestCase(36.6, 27.45225758697)]
+		public void ConvertKnownHectopascalsToTorrs(double input, double expectation)
+		{
+			var result = Pressure.Hectopascals.ToTorrs(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromHectopascalsToPsiAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Hectopascals.ToPsi(value);
+				var convertBack = Pressure.Psi.ToHectopascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(150.0, 2.175566065953)]
+		[TestCase(250.0, 3.625943443255)]
+		[TestCase(123.4, 1.789765683591)]
+		public void ConvertKnownHectopascalsToPsi(double input, double expectation)
+		{
+			var result = Pressure.Hectopascals.ToPsi(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromHectopascalsToKilopascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Hectopascals.ToKilopascals(value);
+				var convertBack = Pressure.Kilopascals.ToHectopascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(25.0, 2.5)]
+		[TestCase(70.0, 7.0)]
+		[TestCase(333.0, 33.3)]
+		public void ConvertKnownHectopascalsToKilopascals(double input, double expectation)
+		{
+			var result = Pressure.Hectopascals.ToKilopascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromHectopascalsToMegapascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Hectopascals.ToMegapascals(value);
+				var convertBack = Pressure.Megapascals.ToHectopascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(71300.0, 7.13)]
+		[TestCase(78900.0, 7.89)]
+		[TestCase(33300.0, 3.33)]
+		public void ConvertKnownHectopascalsToMegapascals(double input, double expectation)
+		{
+			var result = Pressure.Hectopascals.ToMegapascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromHectopascalsToMillimetresOfMercuryAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Hectopascals.ToMillimetresOfMercury(value);
+				var convertBack = Pressure.MillimetresOfMercury.ToHectopascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(12.0, 9.000738910148)]
+		[TestCase(333.0, 249.7705047566)]
+		[TestCase(98.76, 74.07608123052)]
+		public void ConvertKnownHectopascalsToMillimetresOfMercury(double input, double expectation)
+		{
+			var result = Pressure.Hectopascals.ToMillimetresOfMercury(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromHectopascalsToInchesOfMercuryAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Hectopascals.ToInchesOfMercury(value);
+				var convertBack = Pressure.InchesOfMercury.ToHectopascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(199.9, 5.903043661872)]
+		[TestCase(42.195, 1.246017645386)]
+		[TestCase(50.8, 1.500123151691)]
+		public void ConvertKnownHectopascalsToInchesOfMercury(double input, double expectation)
+		{
+			var result = Pressure.Hectopascals.ToInchesOfMercury(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class InchesOfMercuryTests
+	{
+		[Property]
+		public void FromInchesOfMercuryToPascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.InchesOfMercury.ToPascals(value);
+				var convertBack = Pressure.Pascals.ToInchesOfMercury(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(25.0, 84659.71600853)]
+		[TestCase(3.3, 11175.08251313)]
+		[TestCase(17.0, 57568.6068858)]
+		public void ConvertKnownInchesOfMercuryToPascals(double input, double expectation)
+		{
+			var result = Pressure.InchesOfMercury.ToPascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromInchesOfMercuryToBarsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.InchesOfMercury.ToBars(value);
+				var convertBack = Pressure.Bars.ToInchesOfMercury(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(170.0, 5.75686068858)]
+		[TestCase(42.195, 1.428886686792)]
+		[TestCase(199.9, 6.769390892042)]
+		public void ConvertKnownInchesOfMercuryToBars(double input, double expectation)
+		{
+			var result = Pressure.InchesOfMercury.ToBars(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromInchesOfMercuryToAtmospheresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.InchesOfMercury.ToAtmospheres(value);
+				var convertBack = Pressure.Atmospheres.ToInchesOfMercury(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(78.9, 2.636921428304)]
+		[TestCase(45.0, 1.503947582683)]
+		[TestCase(55.55, 1.856539738179)]
+		public void ConvertKnownInchesOfMercuryToAtmospheres(double input, double expectation)
+		{
+			var result = Pressure.InchesOfMercury.ToAtmospheres(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromInchesOfMercuryToTorrsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.InchesOfMercury.ToTorrs(value);
+				var convertBack = Pressure.Torrs.ToInchesOfMercury(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4.5, 114.3000162839)]
+		[TestCase(90.9, 2308.860328935)]
+		[TestCase(812.5, 20637.50294015)]
+		public void ConvertKnownInchesOfMercuryToTorrs(double input, double expectation)
+		{
+			var result = Pressure.InchesOfMercury.ToTorrs(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromInchesOfMercuryToPsiAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.InchesOfMercury.ToPsi(value);
+				var convertBack = Pressure.Psi.ToInchesOfMercury(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(36.6, 17.97624179741)]
+		[TestCase(42.195, 20.72424925251)]
+		[TestCase(55.55, 27.28361289198)]
+		public void ConvertKnownInchesOfMercuryToPsi(double input, double expectation)
+		{
+			var result = Pressure.InchesOfMercury.ToPsi(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromInchesOfMercuryToKilopascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.InchesOfMercury.ToKilopascals(value);
+				var convertBack = Pressure.Kilopascals.ToInchesOfMercury(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5, 8.465971600853)]
+		[TestCase(150.0, 507.9582960512)]
+		[TestCase(98.76, 334.4397421201)]
+		public void ConvertKnownInchesOfMercuryToKilopascals(double input, double expectation)
+		{
+			var result = Pressure.InchesOfMercury.ToKilopascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromInchesOfMercuryToHectopascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.InchesOfMercury.ToHectopascals(value);
+				var convertBack = Pressure.Hectopascals.ToInchesOfMercury(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(42.195, 1428.886686792)]
+		[TestCase(71.3, 2414.495100563)]
+		[TestCase(25.0, 846.5971600853)]
+		public void ConvertKnownInchesOfMercuryToHectopascals(double input, double expectation)
+		{
+			var result = Pressure.InchesOfMercury.ToHectopascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromInchesOfMercuryToMegapascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.InchesOfMercury.ToMegapascals(value);
+				var convertBack = Pressure.Megapascals.ToInchesOfMercury(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(366.0, 1.239418242365)]
+		[TestCase(555.5, 1.881138889709)]
+		[TestCase(987.6, 3.344397421201)]
+		public void ConvertKnownInchesOfMercuryToMegapascals(double input, double expectation)
+		{
+			var result = Pressure.InchesOfMercury.ToMegapascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromInchesOfMercuryToMillimetresOfMercuryAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.InchesOfMercury.ToMillimetresOfMercury(value);
+				var convertBack = Pressure.MillimetresOfMercury.ToInchesOfMercury(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(64.0, 1625.6)]
+		[TestCase(0.7, 17.78)]
+		[TestCase(25.0, 635.0)]
+		public void ConvertKnownInchesOfMercuryToMillimetresOfMercury(double input, double expectation)
+		{
+			var result = Pressure.InchesOfMercury.ToMillimetresOfMercury(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class KilopascalsTests
+	{
+		[Property]
+		public void FromKilopascalsToPascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Kilopascals.ToPascals(value);
+				var convertBack = Pressure.Pascals.ToKilopascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(98.76, 98760.0)]
+		[TestCase(8.1, 8100.0)]
+		[TestCase(90.9, 90900.0)]
+		public void ConvertKnownKilopascalsToPascals(double input, double expectation)
+		{
+			var result = Pressure.Kilopascals.ToPascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilopascalsToBarsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Kilopascals.ToBars(value);
+				var convertBack = Pressure.Bars.ToKilopascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(333.0, 3.33)]
+		[TestCase(640.0, 6.4)]
+		[TestCase(150.0, 1.5)]
+		public void ConvertKnownKilopascalsToBars(double input, double expectation)
+		{
+			var result = Pressure.Kilopascals.ToBars(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilopascalsToAtmospheresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Kilopascals.ToAtmospheres(value);
+				var convertBack = Pressure.Atmospheres.ToKilopascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(700.0, 6.908462867012)]
+		[TestCase(120.0, 1.184307920059)]
+		[TestCase(150.0, 1.480384900074)]
+		public void ConvertKnownKilopascalsToAtmospheres(double input, double expectation)
+		{
+			var result = Pressure.Kilopascals.ToAtmospheres(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilopascalsToTorrsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Kilopascals.ToTorrs(value);
+				var convertBack = Pressure.Torrs.ToKilopascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.3, 24.75203552924)]
+		[TestCase(98.76, 740.7609178386)]
+		[TestCase(55.55, 416.6592647422)]
+		public void ConvertKnownKilopascalsToTorrs(double input, double expectation)
+		{
+			var result = Pressure.Kilopascals.ToTorrs(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilopascalsToPsiAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Kilopascals.ToPsi(value);
+				var convertBack = Pressure.Psi.ToKilopascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(71.3, 10.34119070016)]
+		[TestCase(25.0, 3.625943443255)]
+		[TestCase(150.0, 21.75566065953)]
+		public void ConvertKnownKilopascalsToPsi(double input, double expectation)
+		{
+			var result = Pressure.Kilopascals.ToPsi(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilopascalsToHectopascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Kilopascals.ToHectopascals(value);
+				var convertBack = Pressure.Hectopascals.ToKilopascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(36.6, 366.0)]
+		[TestCase(7.89, 78.9)]
+		[TestCase(123.4, 1234.0)]
+		public void ConvertKnownKilopascalsToHectopascals(double input, double expectation)
+		{
+			var result = Pressure.Kilopascals.ToHectopascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilopascalsToMegapascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Kilopascals.ToMegapascals(value);
+				var convertBack = Pressure.Megapascals.ToKilopascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3300.0, 3.3)]
+		[TestCase(6400.0, 6.4)]
+		[TestCase(7000.0, 7.0)]
+		public void ConvertKnownKilopascalsToMegapascals(double input, double expectation)
+		{
+			var result = Pressure.Kilopascals.ToMegapascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilopascalsToMillimetresOfMercuryAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Kilopascals.ToMillimetresOfMercury(value);
+				var convertBack = Pressure.MillimetresOfMercury.ToKilopascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(55.55, 416.6592053823)]
+		[TestCase(19.99, 149.9373090115)]
+		[TestCase(812.5, 6094.250303746)]
+		public void ConvertKnownKilopascalsToMillimetresOfMercury(double input, double expectation)
+		{
+			var result = Pressure.Kilopascals.ToMillimetresOfMercury(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilopascalsToInchesOfMercuryAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Kilopascals.ToInchesOfMercury(value);
+				var convertBack = Pressure.InchesOfMercury.ToKilopascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(12.0, 3.543597996121)]
+		[TestCase(333.0, 98.33484439236)]
+		[TestCase(25.0, 7.382495825253)]
+		public void ConvertKnownKilopascalsToInchesOfMercury(double input, double expectation)
+		{
+			var result = Pressure.Kilopascals.ToInchesOfMercury(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class MegapascalsTests
+	{
+		[Property]
+		public void FromMegapascalsToPascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Megapascals.ToPascals(value);
+				var convertBack = Pressure.Pascals.ToMegapascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.67, 670000.0)]
+		[TestCase(0.8125, 812500.0)]
+		[TestCase(0.9876, 987600.0)]
+		public void ConvertKnownMegapascalsToPascals(double input, double expectation)
+		{
+			var result = Pressure.Megapascals.ToPascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegapascalsToBarsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Megapascals.ToBars(value);
+				var convertBack = Pressure.Bars.ToMegapascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(123.4, 1234.0)]
+		[TestCase(333.0, 3330.0)]
+		[TestCase(64.0, 640.0)]
+		public void ConvertKnownMegapascalsToBars(double input, double expectation)
+		{
+			var result = Pressure.Megapascals.ToBars(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegapascalsToAtmospheresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Megapascals.ToAtmospheres(value);
+				var convertBack = Pressure.Atmospheres.ToMegapascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(64.0, 631.6308906982)]
+		[TestCase(6.7, 66.12385886997)]
+		[TestCase(12.0, 118.4307920059)]
+		public void ConvertKnownMegapascalsToAtmospheres(double input, double expectation)
+		{
+			var result = Pressure.Megapascals.ToAtmospheres(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegapascalsToTorrsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Megapascals.ToTorrs(value);
+				var convertBack = Pressure.Torrs.ToMegapascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(123.4, 925576.1164569)]
+		[TestCase(4.5, 33752.77572169)]
+		[TestCase(3.3, 24752.03552924)]
+		public void ConvertKnownMegapascalsToTorrs(double input, double expectation)
+		{
+			var result = Pressure.Megapascals.ToTorrs(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegapascalsToPsiAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Megapascals.ToPsi(value);
+				var convertBack = Pressure.Psi.ToMegapascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.1, 159.5415115032)]
+		[TestCase(17.0, 2465.641541414)]
+		[TestCase(98.76, 14323.92697824)]
+		public void ConvertKnownMegapascalsToPsi(double input, double expectation)
+		{
+			var result = Pressure.Megapascals.ToPsi(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegapascalsToKilopascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Megapascals.ToKilopascals(value);
+				var convertBack = Pressure.Kilopascals.ToMegapascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(64.0, 64000.0)]
+		[TestCase(333.0, 333000.0)]
+		[TestCase(8.1, 8100.0)]
+		public void ConvertKnownMegapascalsToKilopascals(double input, double expectation)
+		{
+			var result = Pressure.Megapascals.ToKilopascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegapascalsToHectopascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Megapascals.ToHectopascals(value);
+				var convertBack = Pressure.Hectopascals.ToMegapascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(12.34, 123400.0)]
+		[TestCase(90.9, 909000.0)]
+		[TestCase(3.3, 33000.0)]
+		public void ConvertKnownMegapascalsToHectopascals(double input, double expectation)
+		{
+			var result = Pressure.Megapascals.ToHectopascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegapascalsToMillimetresOfMercuryAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Megapascals.ToMillimetresOfMercury(value);
+				var convertBack = Pressure.MillimetresOfMercury.ToMegapascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(123.4, 925575.9845935)]
+		[TestCase(17.0, 127510.4678938)]
+		[TestCase(8.1, 60754.9876435)]
+		public void ConvertKnownMegapascalsToMillimetresOfMercury(double input, double expectation)
+		{
+			var result = Pressure.Megapascals.ToMillimetresOfMercury(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegapascalsToInchesOfMercuryAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Megapascals.ToInchesOfMercury(value);
+				var convertBack = Pressure.InchesOfMercury.ToMegapascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5.08, 1500.123151691)]
+		[TestCase(8.1, 2391.928647382)]
+		[TestCase(123.4, 36439.99939345)]
+		public void ConvertKnownMegapascalsToInchesOfMercury(double input, double expectation)
+		{
+			var result = Pressure.Megapascals.ToInchesOfMercury(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class MillimetresOfMercuryTests
+	{
+		[Property]
+		public void FromMillimetresOfMercuryToPascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.MillimetresOfMercury.ToPascals(value);
+				var convertBack = Pressure.Pascals.ToMillimetresOfMercury(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(42.195, 5625.538136976)]
+		[TestCase(123.4, 16451.98260701)]
+		[TestCase(19.99, 2665.114524426)]
+		public void ConvertKnownMillimetresOfMercuryToPascals(double input, double expectation)
+		{
+			var result = Pressure.MillimetresOfMercury.ToPascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMillimetresOfMercuryToBarsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.MillimetresOfMercury.ToBars(value);
+				var convertBack = Pressure.Bars.ToMillimetresOfMercury(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5555.0, 7.406058620903)]
+		[TestCase(1999.0, 2.665114524426)]
+		[TestCase(3330.0, 4.43963550092)]
+		public void ConvertKnownMillimetresOfMercuryToBars(double input, double expectation)
+		{
+			var result = Pressure.MillimetresOfMercury.ToBars(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMillimetresOfMercuryToAtmospheresAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.MillimetresOfMercury.ToAtmospheres(value);
+				var convertBack = Pressure.Atmospheres.ToMillimetresOfMercury(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5555.0, 7.309211567632)]
+		[TestCase(2500.0, 3.28947415285)]
+		[TestCase(6700.0, 8.815790729637)]
+		public void ConvertKnownMillimetresOfMercuryToAtmospheres(double input, double expectation)
+		{
+			var result = Pressure.MillimetresOfMercury.ToAtmospheres(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMillimetresOfMercuryToTorrsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.MillimetresOfMercury.ToTorrs(value);
+				var convertBack = Pressure.Torrs.ToMillimetresOfMercury(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(90.9, 90.90001295019)]
+		[TestCase(333.0, 333.0000474413)]
+		[TestCase(25.0, 25.00000356166)]
+		public void ConvertKnownMillimetresOfMercuryToTorrs(double input, double expectation)
+		{
+			var result = Pressure.MillimetresOfMercury.ToTorrs(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMillimetresOfMercuryToPsiAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.MillimetresOfMercury.ToPsi(value);
+				var convertBack = Pressure.Psi.ToMillimetresOfMercury(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(123.4, 2.386158338498)]
+		[TestCase(250.0, 4.834194364866)]
+		[TestCase(70.0, 1.353574422162)]
+		public void ConvertKnownMillimetresOfMercuryToPsi(double input, double expectation)
+		{
+			var result = Pressure.MillimetresOfMercury.ToPsi(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMillimetresOfMercuryToKilopascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.MillimetresOfMercury.ToKilopascals(value);
+				var convertBack = Pressure.Kilopascals.ToMillimetresOfMercury(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(150.0, 19.99835811225)]
+		[TestCase(8.1, 1.079911338062)]
+		[TestCase(812.5, 108.3244397747)]
+		public void ConvertKnownMillimetresOfMercuryToKilopascals(double input, double expectation)
+		{
+			var result = Pressure.MillimetresOfMercury.ToKilopascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMillimetresOfMercuryToHectopascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.MillimetresOfMercury.ToHectopascals(value);
+				var convertBack = Pressure.Hectopascals.ToMillimetresOfMercury(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(19.99, 26.65114524426)]
+		[TestCase(55.55, 74.06058620903)]
+		[TestCase(3.3, 4.399638784695)]
+		public void ConvertKnownMillimetresOfMercuryToHectopascals(double input, double expectation)
+		{
+			var result = Pressure.MillimetresOfMercury.ToHectopascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMillimetresOfMercuryToMegapascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.MillimetresOfMercury.ToMegapascals(value);
+				var convertBack = Pressure.Megapascals.ToMillimetresOfMercury(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(33000.0, 4.399638784695)]
+		[TestCase(25000.0, 3.333059685375)]
+		[TestCase(19990.0, 2.665114524426)]
+		public void ConvertKnownMillimetresOfMercuryToMegapascals(double input, double expectation)
+		{
+			var result = Pressure.MillimetresOfMercury.ToMegapascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMillimetresOfMercuryToInchesOfMercuryAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.MillimetresOfMercury.ToInchesOfMercury(value);
+				var convertBack = Pressure.InchesOfMercury.ToMillimetresOfMercury(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(250.0, 9.842519685039)]
+		[TestCase(81.0, 3.188976377953)]
+		[TestCase(78.9, 3.106299212598)]
+		public void ConvertKnownMillimetresOfMercuryToInchesOfMercury(double input, double expectation)
+		{
+			var result = Pressure.MillimetresOfMercury.ToInchesOfMercury(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -258,6 +1373,106 @@ namespace PutridParrot.Units.Tests
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
+		[Property]
+		public void FromPascalsToKilopascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Pascals.ToKilopascals(value);
+				var convertBack = Pressure.Kilopascals.ToPascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7130.0, 7.13)]
+		[TestCase(1100.0, 1.1)]
+		[TestCase(1999.0, 1.999)]
+		public void ConvertKnownPascalsToKilopascals(double input, double expectation)
+		{
+			var result = Pressure.Pascals.ToKilopascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPascalsToHectopascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Pascals.ToHectopascals(value);
+				var convertBack = Pressure.Hectopascals.ToPascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(250.0, 2.5)]
+		[TestCase(508.0, 5.08)]
+		[TestCase(812.5, 8.125)]
+		public void ConvertKnownPascalsToHectopascals(double input, double expectation)
+		{
+			var result = Pressure.Pascals.ToHectopascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPascalsToMegapascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Pascals.ToMegapascals(value);
+				var convertBack = Pressure.Megapascals.ToPascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5e+6, 2.5)]
+		[TestCase(5.08e+6, 5.08)]
+		[TestCase(3.66e+6, 3.66)]
+		public void ConvertKnownPascalsToMegapascals(double input, double expectation)
+		{
+			var result = Pressure.Pascals.ToMegapascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPascalsToMillimetresOfMercuryAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Pascals.ToMillimetresOfMercury(value);
+				var convertBack = Pressure.MillimetresOfMercury.ToPascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(909.0, 6.818059724437)]
+		[TestCase(366.0, 2.745225367595)]
+		[TestCase(333.0, 2.497705047566)]
+		public void ConvertKnownPascalsToMillimetresOfMercury(double input, double expectation)
+		{
+			var result = Pressure.Pascals.ToMillimetresOfMercury(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPascalsToInchesOfMercuryAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Pascals.ToInchesOfMercury(value);
+				var convertBack = Pressure.InchesOfMercury.ToPascals(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3660.0, 1.080797388817)]
+		[TestCase(5555.0, 1.640390572371)]
+		[TestCase(15000.0, 4.429497495152)]
+		public void ConvertKnownPascalsToInchesOfMercury(double input, double expectation)
+		{
+			var result = Pressure.Pascals.ToInchesOfMercury(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 	}
 	public class PsiTests
 	{
@@ -341,6 +1556,106 @@ namespace PutridParrot.Units.Tests
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
+		[Property]
+		public void FromPsiToKilopascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Psi.ToKilopascals(value);
+				var convertBack = Pressure.Kilopascals.ToPsi(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.3, 22.75269906746)]
+		[TestCase(17.0, 117.2108739839)]
+		[TestCase(25.0, 172.3689323292)]
+		public void ConvertKnownPsiToKilopascals(double input, double expectation)
+		{
+			var result = Pressure.Psi.ToKilopascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPsiToHectopascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Psi.ToHectopascals(value);
+				var convertBack = Pressure.Hectopascals.ToPsi(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5, 172.3689323292)]
+		[TestCase(19.99, 1378.261982904)]
+		[TestCase(17.0, 1172.108739839)]
+		public void ConvertKnownPsiToHectopascals(double input, double expectation)
+		{
+			var result = Pressure.Psi.ToHectopascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPsiToMegapascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Psi.ToMegapascals(value);
+				var convertBack = Pressure.Megapascals.ToPsi(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1234.0, 8.50813049977)]
+		[TestCase(670.0, 4.619487386423)]
+		[TestCase(555.5, 3.830037676355)]
+		public void ConvertKnownPsiToMegapascals(double input, double expectation)
+		{
+			var result = Pressure.Psi.ToMegapascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPsiToMillimetresOfMercuryAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Psi.ToMillimetresOfMercury(value);
+				var convertBack = Pressure.MillimetresOfMercury.ToPsi(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(812.5, 42018.37672815)]
+		[TestCase(36.6, 1892.766262462)]
+		[TestCase(17.0, 879.1537284658)]
+		public void ConvertKnownPsiToMillimetresOfMercury(double input, double expectation)
+		{
+			var result = Pressure.Psi.ToMillimetresOfMercury(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPsiToInchesOfMercuryAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Psi.ToInchesOfMercury(value);
+				var convertBack = Pressure.InchesOfMercury.ToPsi(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(55.55, 113.100948625)]
+		[TestCase(98.76, 201.0774020919)]
+		[TestCase(17.0, 34.6123515144)]
+		public void ConvertKnownPsiToInchesOfMercury(double input, double expectation)
+		{
+			var result = Pressure.Psi.ToInchesOfMercury(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 	}
 	public class TorrsTests
 	{
@@ -421,6 +1736,106 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownTorrsToPsi(double input, double expectation)
 		{
 			var result = Pressure.Torrs.ToPsi(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTorrsToKilopascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Torrs.ToKilopascals(value);
+				var convertBack = Pressure.Kilopascals.ToTorrs(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(71.3, 9.505884868421)]
+		[TestCase(98.76, 13.16691710526)]
+		[TestCase(50.8, 6.772776315789)]
+		public void ConvertKnownTorrsToKilopascals(double input, double expectation)
+		{
+			var result = Pressure.Torrs.ToKilopascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTorrsToHectopascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Torrs.ToHectopascals(value);
+				var convertBack = Pressure.Hectopascals.ToTorrs(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(98.76, 131.6691710526)]
+		[TestCase(3.3, 4.399638157895)]
+		[TestCase(7.89, 10.51913486842)]
+		public void ConvertKnownTorrsToHectopascals(double input, double expectation)
+		{
+			var result = Pressure.Torrs.ToHectopascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTorrsToMegapascalsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Torrs.ToMegapascals(value);
+				var convertBack = Pressure.Megapascals.ToTorrs(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(70000.0, 9.332565789474)]
+		[TestCase(12340.0, 1.645198026316)]
+		[TestCase(11000.0, 1.466546052632)]
+		public void ConvertKnownTorrsToMegapascals(double input, double expectation)
+		{
+			var result = Pressure.Torrs.ToMegapascals(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTorrsToMillimetresOfMercuryAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Torrs.ToMillimetresOfMercury(value);
+				var convertBack = Pressure.MillimetresOfMercury.ToTorrs(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(8.1, 8.099998846023)]
+		[TestCase(7.0, 6.999999002736)]
+		[TestCase(4.5, 4.499999358902)]
+		public void ConvertKnownTorrsToMillimetresOfMercury(double input, double expectation)
+		{
+			var result = Pressure.Torrs.ToMillimetresOfMercury(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTorrsToInchesOfMercuryAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Pressure.Torrs.ToInchesOfMercury(value);
+				var convertBack = Pressure.InchesOfMercury.ToTorrs(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(250.0, 9.842518282812)]
+		[TestCase(812.5, 31.98818441914)]
+		[TestCase(45.0, 1.771653290906)]
+		public void ConvertKnownTorrsToInchesOfMercury(double input, double expectation)
+		{
+			var result = Pressure.Torrs.ToInchesOfMercury(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 

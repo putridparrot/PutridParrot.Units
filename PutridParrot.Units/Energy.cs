@@ -129,7 +129,7 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Calories input value</param>
 			/// <returns>The value in Electronvolts</returns>
-			public static double ToElectronvolts(double value) => value * 2.6131936951817e+19;
+			public static double ToElectronvolts(double value) => value * 2.6114473967543831e+19;
 		}
 		/// <summary>
 		/// Electronvolts conversion functions
@@ -147,7 +147,7 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Electronvolts input value</param>
 			/// <returns>The value in Kilocalories</returns>
-			public static double ToKilocalories(double value) => value / 26131952998320305078272.00;
+			public static double ToKilocalories(double value) => value / 2.6114473967543831e+22;
 			/// <summary>
 			/// Converts the supplied Electronvolts value to Joules
 			/// </summary>
@@ -165,13 +165,13 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Electronvolts input value</param>
 			/// <returns>The value in Calories</returns>
-			public static double ToCalories(double value) => value / 2.6131936951817e+19;
+			public static double ToCalories(double value) => value / 2.6114473967543831e+19;
 			/// <summary>
 			/// Converts the supplied Electronvolts value to US Therms
 			/// </summary>
 			/// <param name="value">The Electronvolts input value</param>
 			/// <returns>The value in US Therms</returns>
-			public static double ToUSTherms(double value) => value / 6.5835660010911e+26;
+			public static double ToUSTherms(double value) => value / 6.5835687377775102e+26;
 			/// <summary>
 			/// Converts the supplied Electronvolts value to Watt Hours
 			/// </summary>
@@ -231,7 +231,7 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Foot Pounds input value</param>
 			/// <returns>The value in US Therms</returns>
-			public static double ToUSTherms(double value) => value / 77816937.099186;
+			public static double ToUSTherms(double value) => value / 77798350.530625661;
 			/// <summary>
 			/// Converts the supplied Foot Pounds value to Watt Hours
 			/// </summary>
@@ -369,7 +369,7 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Kilocalories input value</param>
 			/// <returns>The value in Electronvolts</returns>
-			public static double ToElectronvolts(double value) => value * 26131952998320305078272.00;
+			public static double ToElectronvolts(double value) => value * 2.6114473967543831e+22;
 		}
 		/// <summary>
 		/// Kilojoules conversion functions
@@ -405,7 +405,7 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Kilojoules input value</param>
 			/// <returns>The value in US Therms</returns>
-			public static double ToUSTherms(double value) => value / 105480.04;
+			public static double ToUSTherms(double value) => value / 105480.4;
 			/// <summary>
 			/// Converts the supplied Kilojoules value to Watt Hours
 			/// </summary>
@@ -501,7 +501,7 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The US Therms input value</param>
 			/// <returns>The value in Kilojoules</returns>
-			public static double ToKilojoules(double value) => value * 105480.04;
+			public static double ToKilojoules(double value) => value * 105480.4;
 			/// <summary>
 			/// Converts the supplied US Therms value to Kilocalories
 			/// </summary>
@@ -543,13 +543,13 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The US Therms input value</param>
 			/// <returns>The value in Foot Pounds</returns>
-			public static double ToFootPounds(double value) => value * 77816937.099186;
+			public static double ToFootPounds(double value) => value * 77798350.530625661;
 			/// <summary>
 			/// Converts the supplied US Therms value to Electronvolts
 			/// </summary>
 			/// <param name="value">The US Therms input value</param>
 			/// <returns>The value in Electronvolts</returns>
-			public static double ToElectronvolts(double value) => value * 6.5835660010911e+26;
+			public static double ToElectronvolts(double value) => value * 6.5835687377775102e+26;
 		}
 		/// <summary>
 		/// Watt Hours conversion functions

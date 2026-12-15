@@ -12,6 +12,72 @@ namespace PutridParrot.Units
 	public static class Mass
 	{
 		/// <summary>
+		/// Atomic Mass Units conversion functions
+		/// </summary>
+		public static class AtomicMassUnits
+		{
+			/// <summary>
+			/// Converts the supplied Atomic Mass Units value to Milligrams
+			/// </summary>
+			/// <param name="value">The Atomic Mass Units input value</param>
+			/// <returns>The value in Milligrams</returns>
+			public static double ToMilligrams(double value) => value * 1.66053906892e-21;
+			/// <summary>
+			/// Converts the supplied Atomic Mass Units value to Grams
+			/// </summary>
+			/// <param name="value">The Atomic Mass Units input value</param>
+			/// <returns>The value in Grams</returns>
+			public static double ToGrams(double value) => value * 1.66053906892e-24;
+			/// <summary>
+			/// Converts the supplied Atomic Mass Units value to Kilograms
+			/// </summary>
+			/// <param name="value">The Atomic Mass Units input value</param>
+			/// <returns>The value in Kilograms</returns>
+			public static double ToKilograms(double value) => value * 1.66053906892e-27;
+			/// <summary>
+			/// Converts the supplied Atomic Mass Units value to Tonnes
+			/// </summary>
+			/// <param name="value">The Atomic Mass Units input value</param>
+			/// <returns>The value in Tonnes</returns>
+			public static double ToTonnes(double value) => value * 1.66053906892e-30;
+			/// <summary>
+			/// Converts the supplied Atomic Mass Units value to Ounces
+			/// </summary>
+			/// <param name="value">The Atomic Mass Units input value</param>
+			/// <returns>The value in Ounces</returns>
+			public static double ToOunces(double value) => value / 1.7072481855809801e+25;
+			/// <summary>
+			/// Converts the supplied Atomic Mass Units value to Pounds
+			/// </summary>
+			/// <param name="value">The Atomic Mass Units input value</param>
+			/// <returns>The value in Pounds</returns>
+			public static double ToPounds(double value) => value / 2.7315970969295681e+26;
+			/// <summary>
+			/// Converts the supplied Atomic Mass Units value to Stones
+			/// </summary>
+			/// <param name="value">The Atomic Mass Units input value</param>
+			/// <returns>The value in Stones</returns>
+			public static double ToStones(double value) => value * 2.614901425574811e-28;
+			/// <summary>
+			/// Converts the supplied Atomic Mass Units value to Carats
+			/// </summary>
+			/// <param name="value">The Atomic Mass Units input value</param>
+			/// <returns>The value in Carats</returns>
+			public static double ToCarats(double value) => value * 8.3026953446e-24;
+			/// <summary>
+			/// Converts the supplied Atomic Mass Units value to US Tons
+			/// </summary>
+			/// <param name="value">The Atomic Mass Units input value</param>
+			/// <returns>The value in US Tons</returns>
+			public static double ToUSTons(double value) => value / 5.4631941938591362e+29;
+			/// <summary>
+			/// Converts the supplied Atomic Mass Units value to Imperial Tons
+			/// </summary>
+			/// <param name="value">The Atomic Mass Units input value</param>
+			/// <returns>The value in Imperial Tons</returns>
+			public static double ToImperialTons(double value) => value / 6.1187774971222325e+29;
+		}
+		/// <summary>
 		/// Carats conversion functions
 		/// </summary>
 		public static class Carats
@@ -39,7 +105,7 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Carats input value</param>
 			/// <returns>The value in Tonnes</returns>
-			public static double ToTonnes(double value) => value / 5e+6;
+			public static double ToTonnes(double value) => value / 5.0e+6;
 			/// <summary>
 			/// Converts the supplied Carats value to Ounces
 			/// </summary>
@@ -58,6 +124,24 @@ namespace PutridParrot.Units
 			/// <param name="value">The Carats input value</param>
 			/// <returns>The value in Stones</returns>
 			public static double ToStones(double value) => value * 3.1495e-5;
+			/// <summary>
+			/// Converts the supplied Carats value to US Tons
+			/// </summary>
+			/// <param name="value">The Carats input value</param>
+			/// <returns>The value in US Tons</returns>
+			public static double ToUSTons(double value) => value / 4535923.7;
+			/// <summary>
+			/// Converts the supplied Carats value to Imperial Tons
+			/// </summary>
+			/// <param name="value">The Carats input value</param>
+			/// <returns>The value in Imperial Tons</returns>
+			public static double ToImperialTons(double value) => value / 5080234.544;
+			/// <summary>
+			/// Converts the supplied Carats value to Atomic Mass Units
+			/// </summary>
+			/// <param name="value">The Carats input value</param>
+			/// <returns>The value in Atomic Mass Units</returns>
+			public static double ToAtomicMassUnits(double value) => value / 8.3026953446e-24;
 		}
 		/// <summary>
 		/// Grams conversion functions
@@ -81,7 +165,7 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Grams input value</param>
 			/// <returns>The value in Tonnes</returns>
-			public static double ToTonnes(double value) => value * 1e-6;
+			public static double ToTonnes(double value) => value * 1.0e-6;
 			/// <summary>
 			/// Converts the supplied Grams value to Ounces
 			/// </summary>
@@ -106,6 +190,90 @@ namespace PutridParrot.Units
 			/// <param name="value">The Grams input value</param>
 			/// <returns>The value in Carats</returns>
 			public static double ToCarats(double value) => value * 5.0;
+			/// <summary>
+			/// Converts the supplied Grams value to US Tons
+			/// </summary>
+			/// <param name="value">The Grams input value</param>
+			/// <returns>The value in US Tons</returns>
+			public static double ToUSTons(double value) => value / 907184.74;
+			/// <summary>
+			/// Converts the supplied Grams value to Imperial Tons
+			/// </summary>
+			/// <param name="value">The Grams input value</param>
+			/// <returns>The value in Imperial Tons</returns>
+			public static double ToImperialTons(double value) => value / 1016046.9088;
+			/// <summary>
+			/// Converts the supplied Grams value to Atomic Mass Units
+			/// </summary>
+			/// <param name="value">The Grams input value</param>
+			/// <returns>The value in Atomic Mass Units</returns>
+			public static double ToAtomicMassUnits(double value) => value / 1.66053906892e-24;
+		}
+		/// <summary>
+		/// Imperial Tons conversion functions
+		/// </summary>
+		public static class ImperialTons
+		{
+			/// <summary>
+			/// Converts the supplied Imperial Tons value to Milligrams
+			/// </summary>
+			/// <param name="value">The Imperial Tons input value</param>
+			/// <returns>The value in Milligrams</returns>
+			public static double ToMilligrams(double value) => value * 1016046908.8;
+			/// <summary>
+			/// Converts the supplied Imperial Tons value to Grams
+			/// </summary>
+			/// <param name="value">The Imperial Tons input value</param>
+			/// <returns>The value in Grams</returns>
+			public static double ToGrams(double value) => value * 1016046.9088;
+			/// <summary>
+			/// Converts the supplied Imperial Tons value to Kilograms
+			/// </summary>
+			/// <param name="value">The Imperial Tons input value</param>
+			/// <returns>The value in Kilograms</returns>
+			public static double ToKilograms(double value) => value * 1016.0469088;
+			/// <summary>
+			/// Converts the supplied Imperial Tons value to Tonnes
+			/// </summary>
+			/// <param name="value">The Imperial Tons input value</param>
+			/// <returns>The value in Tonnes</returns>
+			public static double ToTonnes(double value) => value * 1.0160469088;
+			/// <summary>
+			/// Converts the supplied Imperial Tons value to Ounces
+			/// </summary>
+			/// <param name="value">The Imperial Tons input value</param>
+			/// <returns>The value in Ounces</returns>
+			public static double ToOunces(double value) => value * 35840.0;
+			/// <summary>
+			/// Converts the supplied Imperial Tons value to Pounds
+			/// </summary>
+			/// <param name="value">The Imperial Tons input value</param>
+			/// <returns>The value in Pounds</returns>
+			public static double ToPounds(double value) => value * 2240.0;
+			/// <summary>
+			/// Converts the supplied Imperial Tons value to Stones
+			/// </summary>
+			/// <param name="value">The Imperial Tons input value</param>
+			/// <returns>The value in Stones</returns>
+			public static double ToStones(double value) => value * 160.0;
+			/// <summary>
+			/// Converts the supplied Imperial Tons value to Carats
+			/// </summary>
+			/// <param name="value">The Imperial Tons input value</param>
+			/// <returns>The value in Carats</returns>
+			public static double ToCarats(double value) => value * 5080234.544;
+			/// <summary>
+			/// Converts the supplied Imperial Tons value to US Tons
+			/// </summary>
+			/// <param name="value">The Imperial Tons input value</param>
+			/// <returns>The value in US Tons</returns>
+			public static double ToUSTons(double value) => value * 1.12;
+			/// <summary>
+			/// Converts the supplied Imperial Tons value to Atomic Mass Units
+			/// </summary>
+			/// <param name="value">The Imperial Tons input value</param>
+			/// <returns>The value in Atomic Mass Units</returns>
+			public static double ToAtomicMassUnits(double value) => value * 6.1187774971222325e+29;
 		}
 		/// <summary>
 		/// Kilograms conversion functions
@@ -117,7 +285,7 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Kilograms input value</param>
 			/// <returns>The value in Milligrams</returns>
-			public static double ToMilligrams(double value) => value * 1e+6;
+			public static double ToMilligrams(double value) => value * 1.0e+6;
 			/// <summary>
 			/// Converts the supplied Kilograms value to Grams
 			/// </summary>
@@ -154,6 +322,24 @@ namespace PutridParrot.Units
 			/// <param name="value">The Kilograms input value</param>
 			/// <returns>The value in Carats</returns>
 			public static double ToCarats(double value) => value * 5000.0;
+			/// <summary>
+			/// Converts the supplied Kilograms value to US Tons
+			/// </summary>
+			/// <param name="value">The Kilograms input value</param>
+			/// <returns>The value in US Tons</returns>
+			public static double ToUSTons(double value) => value / 907.18474;
+			/// <summary>
+			/// Converts the supplied Kilograms value to Imperial Tons
+			/// </summary>
+			/// <param name="value">The Kilograms input value</param>
+			/// <returns>The value in Imperial Tons</returns>
+			public static double ToImperialTons(double value) => value / 1016.0469088;
+			/// <summary>
+			/// Converts the supplied Kilograms value to Atomic Mass Units
+			/// </summary>
+			/// <param name="value">The Kilograms input value</param>
+			/// <returns>The value in Atomic Mass Units</returns>
+			public static double ToAtomicMassUnits(double value) => value / 1.66053906892e-27;
 		}
 		/// <summary>
 		/// Milligrams conversion functions
@@ -171,13 +357,13 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Milligrams input value</param>
 			/// <returns>The value in Kilograms</returns>
-			public static double ToKilograms(double value) => value / 1e+6;
+			public static double ToKilograms(double value) => value / 1.0e+6;
 			/// <summary>
 			/// Converts the supplied Milligrams value to Tonnes
 			/// </summary>
 			/// <param name="value">The Milligrams input value</param>
 			/// <returns>The value in Tonnes</returns>
-			public static double ToTonnes(double value) => value / 1e+9;
+			public static double ToTonnes(double value) => value / 1.0e+9;
 			/// <summary>
 			/// Converts the supplied Milligrams value to Ounces
 			/// </summary>
@@ -202,6 +388,24 @@ namespace PutridParrot.Units
 			/// <param name="value">The Milligrams input value</param>
 			/// <returns>The value in Carats</returns>
 			public static double ToCarats(double value) => value / 200.0;
+			/// <summary>
+			/// Converts the supplied Milligrams value to US Tons
+			/// </summary>
+			/// <param name="value">The Milligrams input value</param>
+			/// <returns>The value in US Tons</returns>
+			public static double ToUSTons(double value) => value / 907184740.0;
+			/// <summary>
+			/// Converts the supplied Milligrams value to Imperial Tons
+			/// </summary>
+			/// <param name="value">The Milligrams input value</param>
+			/// <returns>The value in Imperial Tons</returns>
+			public static double ToImperialTons(double value) => value / 1016046908.8;
+			/// <summary>
+			/// Converts the supplied Milligrams value to Atomic Mass Units
+			/// </summary>
+			/// <param name="value">The Milligrams input value</param>
+			/// <returns>The value in Atomic Mass Units</returns>
+			public static double ToAtomicMassUnits(double value) => value / 1.66053906892e-21;
 		}
 		/// <summary>
 		/// Ounces conversion functions
@@ -250,6 +454,24 @@ namespace PutridParrot.Units
 			/// <param name="value">The Ounces input value</param>
 			/// <returns>The value in Carats</returns>
 			public static double ToCarats(double value) => value / 0.00705479;
+			/// <summary>
+			/// Converts the supplied Ounces value to US Tons
+			/// </summary>
+			/// <param name="value">The Ounces input value</param>
+			/// <returns>The value in US Tons</returns>
+			public static double ToUSTons(double value) => value / 32000.0;
+			/// <summary>
+			/// Converts the supplied Ounces value to Imperial Tons
+			/// </summary>
+			/// <param name="value">The Ounces input value</param>
+			/// <returns>The value in Imperial Tons</returns>
+			public static double ToImperialTons(double value) => value / 35840.0;
+			/// <summary>
+			/// Converts the supplied Ounces value to Atomic Mass Units
+			/// </summary>
+			/// <param name="value">The Ounces input value</param>
+			/// <returns>The value in Atomic Mass Units</returns>
+			public static double ToAtomicMassUnits(double value) => value * 1.7072481855809801e+25;
 		}
 		/// <summary>
 		/// Pounds conversion functions
@@ -298,6 +520,24 @@ namespace PutridParrot.Units
 			/// <param name="value">The Pounds input value</param>
 			/// <returns>The value in Carats</returns>
 			public static double ToCarats(double value) => value / 0.000440925;
+			/// <summary>
+			/// Converts the supplied Pounds value to US Tons
+			/// </summary>
+			/// <param name="value">The Pounds input value</param>
+			/// <returns>The value in US Tons</returns>
+			public static double ToUSTons(double value) => value / 2000.0;
+			/// <summary>
+			/// Converts the supplied Pounds value to Imperial Tons
+			/// </summary>
+			/// <param name="value">The Pounds input value</param>
+			/// <returns>The value in Imperial Tons</returns>
+			public static double ToImperialTons(double value) => value / 2240.0;
+			/// <summary>
+			/// Converts the supplied Pounds value to Atomic Mass Units
+			/// </summary>
+			/// <param name="value">The Pounds input value</param>
+			/// <returns>The value in Atomic Mass Units</returns>
+			public static double ToAtomicMassUnits(double value) => value * 2.7315970969295681e+26;
 		}
 		/// <summary>
 		/// Stones conversion functions
@@ -346,6 +586,24 @@ namespace PutridParrot.Units
 			/// <param name="value">The Stones input value</param>
 			/// <returns>The value in Carats</returns>
 			public static double ToCarats(double value) => value / 3.1495e-5;
+			/// <summary>
+			/// Converts the supplied Stones value to US Tons
+			/// </summary>
+			/// <param name="value">The Stones input value</param>
+			/// <returns>The value in US Tons</returns>
+			public static double ToUSTons(double value) => value * 0.007;
+			/// <summary>
+			/// Converts the supplied Stones value to Imperial Tons
+			/// </summary>
+			/// <param name="value">The Stones input value</param>
+			/// <returns>The value in Imperial Tons</returns>
+			public static double ToImperialTons(double value) => value / 160.0;
+			/// <summary>
+			/// Converts the supplied Stones value to Atomic Mass Units
+			/// </summary>
+			/// <param name="value">The Stones input value</param>
+			/// <returns>The value in Atomic Mass Units</returns>
+			public static double ToAtomicMassUnits(double value) => value / 2.614901425574811e-28;
 		}
 		/// <summary>
 		/// Tonnes conversion functions
@@ -357,13 +615,13 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Tonnes input value</param>
 			/// <returns>The value in Milligrams</returns>
-			public static double ToMilligrams(double value) => value * 1e+9;
+			public static double ToMilligrams(double value) => value * 1.0e+9;
 			/// <summary>
 			/// Converts the supplied Tonnes value to Grams
 			/// </summary>
 			/// <param name="value">The Tonnes input value</param>
 			/// <returns>The value in Grams</returns>
-			public static double ToGrams(double value) => value * 1e+6;
+			public static double ToGrams(double value) => value * 1.0e+6;
 			/// <summary>
 			/// Converts the supplied Tonnes value to Kilograms
 			/// </summary>
@@ -393,7 +651,91 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Tonnes input value</param>
 			/// <returns>The value in Carats</returns>
-			public static double ToCarats(double value) => value * 5e+6;
+			public static double ToCarats(double value) => value * 5.0e+6;
+			/// <summary>
+			/// Converts the supplied Tonnes value to US Tons
+			/// </summary>
+			/// <param name="value">The Tonnes input value</param>
+			/// <returns>The value in US Tons</returns>
+			public static double ToUSTons(double value) => value / 0.90718474;
+			/// <summary>
+			/// Converts the supplied Tonnes value to Imperial Tons
+			/// </summary>
+			/// <param name="value">The Tonnes input value</param>
+			/// <returns>The value in Imperial Tons</returns>
+			public static double ToImperialTons(double value) => value / 1.0160469088;
+			/// <summary>
+			/// Converts the supplied Tonnes value to Atomic Mass Units
+			/// </summary>
+			/// <param name="value">The Tonnes input value</param>
+			/// <returns>The value in Atomic Mass Units</returns>
+			public static double ToAtomicMassUnits(double value) => value / 1.66053906892e-30;
+		}
+		/// <summary>
+		/// US Tons conversion functions
+		/// </summary>
+		public static class USTons
+		{
+			/// <summary>
+			/// Converts the supplied US Tons value to Milligrams
+			/// </summary>
+			/// <param name="value">The US Tons input value</param>
+			/// <returns>The value in Milligrams</returns>
+			public static double ToMilligrams(double value) => value * 907184740.0;
+			/// <summary>
+			/// Converts the supplied US Tons value to Grams
+			/// </summary>
+			/// <param name="value">The US Tons input value</param>
+			/// <returns>The value in Grams</returns>
+			public static double ToGrams(double value) => value * 907184.74;
+			/// <summary>
+			/// Converts the supplied US Tons value to Kilograms
+			/// </summary>
+			/// <param name="value">The US Tons input value</param>
+			/// <returns>The value in Kilograms</returns>
+			public static double ToKilograms(double value) => value * 907.18474;
+			/// <summary>
+			/// Converts the supplied US Tons value to Tonnes
+			/// </summary>
+			/// <param name="value">The US Tons input value</param>
+			/// <returns>The value in Tonnes</returns>
+			public static double ToTonnes(double value) => value * 0.90718474;
+			/// <summary>
+			/// Converts the supplied US Tons value to Ounces
+			/// </summary>
+			/// <param name="value">The US Tons input value</param>
+			/// <returns>The value in Ounces</returns>
+			public static double ToOunces(double value) => value * 32000.0;
+			/// <summary>
+			/// Converts the supplied US Tons value to Pounds
+			/// </summary>
+			/// <param name="value">The US Tons input value</param>
+			/// <returns>The value in Pounds</returns>
+			public static double ToPounds(double value) => value * 2000.0;
+			/// <summary>
+			/// Converts the supplied US Tons value to Stones
+			/// </summary>
+			/// <param name="value">The US Tons input value</param>
+			/// <returns>The value in Stones</returns>
+			public static double ToStones(double value) => value / 0.007;
+			/// <summary>
+			/// Converts the supplied US Tons value to Carats
+			/// </summary>
+			/// <param name="value">The US Tons input value</param>
+			/// <returns>The value in Carats</returns>
+			public static double ToCarats(double value) => value * 4535923.7;
+			/// <summary>
+			/// Converts the supplied US Tons value to Imperial Tons
+			/// </summary>
+			/// <param name="value">The US Tons input value</param>
+			/// <returns>The value in Imperial Tons</returns>
+			public static double ToImperialTons(double value) => value / 1.12;
+			/// <summary>
+			/// Converts the supplied US Tons value to Atomic Mass Units
+			/// </summary>
+			/// <param name="value">The US Tons input value</param>
+			/// <returns>The value in Atomic Mass Units</returns>
+			public static double ToAtomicMassUnits(double value) => value * 5.4631941938591362e+29;
 		}
 	}
 }

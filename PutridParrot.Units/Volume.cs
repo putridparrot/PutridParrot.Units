@@ -111,7 +111,7 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Cubic Feet input value</param>
 			/// <returns>The value in US Cups</returns>
-			public static double ToUSCups(double value) => value * 117.987;
+			public static double ToUSCups(double value) => value * 119.68831168831169;
 			/// <summary>
 			/// Converts the supplied Cubic Feet value to Cubic Metres
 			/// </summary>
@@ -231,7 +231,7 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Cubic Inches input value</param>
 			/// <returns>The value in US Cups</returns>
-			public static double ToUSCups(double value) => value / 14.6457;
+			public static double ToUSCups(double value) => value / 14.4375;
 			/// <summary>
 			/// Converts the supplied Cubic Inches value to Cubic Metres
 			/// </summary>
@@ -351,7 +351,7 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Cubic Metres input value</param>
 			/// <returns>The value in US Cups</returns>
-			public static double ToUSCups(double value) => value * 4166.67;
+			public static double ToUSCups(double value) => value / 0.0002365882365;
 			/// <summary>
 			/// Converts the supplied Cubic Metres value to Cubic Feet
 			/// </summary>
@@ -1071,7 +1071,7 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The Oil Barrels input value</param>
 			/// <returns>The value in US Cups</returns>
-			public static double ToUSCups(double value) => value * 662.447;
+			public static double ToUSCups(double value) => value * 672.0;
 			/// <summary>
 			/// Converts the supplied Oil Barrels value to Cubic Metres
 			/// </summary>
@@ -1671,25 +1671,25 @@ namespace PutridParrot.Units
 			/// </summary>
 			/// <param name="value">The US Cups input value</param>
 			/// <returns>The value in Cubic Metres</returns>
-			public static double ToCubicMetres(double value) => value / 4166.67;
+			public static double ToCubicMetres(double value) => value * 0.0002365882365;
 			/// <summary>
 			/// Converts the supplied US Cups value to Cubic Feet
 			/// </summary>
 			/// <param name="value">The US Cups input value</param>
 			/// <returns>The value in Cubic Feet</returns>
-			public static double ToCubicFeet(double value) => value / 117.987;
+			public static double ToCubicFeet(double value) => value / 119.68831168831169;
 			/// <summary>
 			/// Converts the supplied US Cups value to Cubic Inches
 			/// </summary>
 			/// <param name="value">The US Cups input value</param>
 			/// <returns>The value in Cubic Inches</returns>
-			public static double ToCubicInches(double value) => value * 14.6457;
+			public static double ToCubicInches(double value) => value * 14.4375;
 			/// <summary>
 			/// Converts the supplied US Cups value to Oil Barrels
 			/// </summary>
 			/// <param name="value">The US Cups input value</param>
 			/// <returns>The value in Oil Barrels</returns>
-			public static double ToOilBarrels(double value) => value / 662.447;
+			public static double ToOilBarrels(double value) => value / 672.0;
 		}
 		/// <summary>
 		/// US Fluid Ounces conversion functions

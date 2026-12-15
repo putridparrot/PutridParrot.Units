@@ -323,9 +323,9 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(77.0, 9084.99)]
-		[TestCase(8.0, 943.895)]
-		[TestCase(4.79714, 566.0)]
+		[TestCase(12.0, 1436.25974026)]
+		[TestCase(1.1, 131.6571428571)]
+		[TestCase(64.0, 7660.051948052)]
 		public void ConvertKnownCubicFeetToUSCups(double input, double expectation)
 		{
 			var result = Volume.CubicFeet.ToUSCups(input);
@@ -706,9 +706,9 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(7.0, 0.477956)]
-		[TestCase(77.0, 5.25752)]
-		[TestCase(123.0, 8.39837)]
+		[TestCase(25.0, 1.731601731602)]
+		[TestCase(110.0, 7.619047619048)]
+		[TestCase(333.0, 23.06493506494)]
 		public void ConvertKnownCubicInchesToUSCups(double input, double expectation)
 		{
 			var result = Volume.CubicInches.ToUSCups(input);
@@ -1089,9 +1089,9 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(7.0, 29166.7)]
-		[TestCase(11.0, 45833.37)]
-		[TestCase(66.0, 275000.22)]
+		[TestCase(5.08, 21471.90441567)]
+		[TestCase(98.76, 417434.1102543)]
+		[TestCase(71.3, 301367.4773302)]
 		public void ConvertKnownCubicMetresToUSCups(double input, double expectation)
 		{
 			var result = Volume.CubicMetres.ToUSCups(input);
@@ -3387,9 +3387,9 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(55.0, 36434.5849)]
-		[TestCase(0.686847, 455.0)]
-		[TestCase(9.2, 6094.51)]
+		[TestCase(6.7, 4502.4)]
+		[TestCase(64.0, 43008.0)]
+		[TestCase(333.0, 223776.0)]
 		public void ConvertKnownOilBarrelsToUSCups(double input, double expectation)
 		{
 			var result = Volume.OilBarrels.ToUSCups(input);
@@ -5302,9 +5302,9 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(4555.0, 1.0932)]
-		[TestCase(100900.0, 24.216)]
-		[TestCase(7800.0, 1.872)]
+		[TestCase(9876.0, 2.336545423674)]
+		[TestCase(33300.0, 7.87838827545)]
+		[TestCase(25000.0, 5.9147059125)]
 		public void ConvertKnownUSCupsToCubicMetres(double input, double expectation)
 		{
 			var result = Volume.USCups.ToCubicMetres(input);
@@ -5322,9 +5322,9 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(88.0, 0.745846)]
-		[TestCase(471.947, 4.0)]
-		[TestCase(123.0, 1.04249)]
+		[TestCase(670.0, 5.597873263889)]
+		[TestCase(700.0, 5.848524305556)]
+		[TestCase(333.0, 2.7822265625)]
 		public void ConvertKnownUSCupsToCubicFeet(double input, double expectation)
 		{
 			var result = Volume.USCups.ToCubicFeet(input);
@@ -5342,9 +5342,9 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(6.0, 87.8742)]
-		[TestCase(2.3, 33.6851)]
-		[TestCase(0.9, 13.1811)]
+		[TestCase(1.1, 15.88125)]
+		[TestCase(333.0, 4807.6875)]
+		[TestCase(64.0, 924.0)]
 		public void ConvertKnownUSCupsToCubicInches(double input, double expectation)
 		{
 			var result = Volume.USCups.ToCubicInches(input);
@@ -5362,9 +5362,9 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(43721.5, 66.0)]
-		[TestCase(1111.0, 1.677115)]
-		[TestCase(3312.24, 5.0)]
+		[TestCase(3660.0, 5.446428571429)]
+		[TestCase(1999.0, 2.974702380952)]
+		[TestCase(3330.0, 4.955357142857)]
 		public void ConvertKnownUSCupsToOilBarrels(double input, double expectation)
 		{
 			var result = Volume.USCups.ToOilBarrels(input);

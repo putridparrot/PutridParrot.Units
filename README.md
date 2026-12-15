@@ -35,6 +35,13 @@ var fahrenheit = Temperature.Celsius.ToFahrenheit(12.0);
 
 Each unit of measure then includes functions to convert to each for example, converting each Temperature unit of measure to each other Temperature.
 
+### Acceleration
+
+	* Centimetres Per Second Squared (cmps2)
+	* Feet Per Second Squared (fps2)
+	* Metres Per Second Squared (mps2)
+	* Standard Gravity (gn)
+
 ### Angle
 
 	* Degrees (deg)
@@ -43,6 +50,7 @@ Each unit of measure then includes functions to convert to each for example, con
 	* Minute Of Arc (arcmin)
 	* Radians (rad)
 	* Seconds Of Arc (arcseconds)
+	* Turns (turn)
 
 ### Area
 
@@ -58,30 +66,59 @@ Each unit of measure then includes functions to convert to each for example, con
 ### Data Storage
 
 	* Bits (b)
+	* Bytes (B)
+	* Gibibits (Gib)
+	* Gibibytes (GiB)
 	* Gigabits (Gb)
 	* Gigabytes (GB)
-	* Kibibits (kibibit)
-	* Kilobits (k)
+	* Kibibits (Kib)
+	* Kibibytes (KiB)
+	* Kilobits (kb)
 	* Kilobytes (KB)
-	* Mebibits (mebibit)
+	* Mebibits (Mib)
+	* Mebibytes (MiB)
 	* Megabits (Mb)
 	* Megabytes (MB)
+	* Pebibits (Pib)
+	* Pebibytes (PiB)
+	* Petabits (Pb)
+	* Petabytes (PB)
+	* Tebibits (Tib)
+	* Tebibytes (TiB)
 	* Terabits (Tb)
 	* Terabytes (TB)
 
 ### Data Transfer Rate
 
 	* Bits Per Second (bps)
+	* Gibibits Per Second (Gibitps)
+	* Gibibytes Per Second (GiBps)
 	* GigaBits Per Second (Gbps)
 	* GigaBytes Per Second (GBps)
 	* Kibibits Per Second (Kibitps)
+	* Kibibytes Per Second (KiBps)
 	* KiloBits Per Second (kbps)
 	* KiloBytes Per Second (kBps)
-	* Mebibits Per Second (Mibit)
+	* Mebibits Per Second (Mibitps)
+	* Mebibytes Per Second (MiBps)
 	* MegaBits Per Second (Mbps)
 	* MegaBytes Per Second (MBps)
+	* Pebibits Per Second (Pibitps)
+	* Pebibytes Per Second (PiBps)
+	* PetaBits Per Second (Pbps)
+	* PetaBytes Per Second (PBps)
+	* Tebibits Per Second (Tibitps)
+	* Tebibytes Per Second (TiBps)
 	* TeraBits Per Second (Tbps)
 	* TeraBytes Per Second (TBps)
+
+### Density
+
+	* Grams Per Cubic Centimetre (gcm3)
+	* Kilograms Per Cubic Metre (kgm3)
+	* Pounds Per Cubic Foot (lbft3)
+	* Pounds Per Cubic Inch (lbin3)
+	* Pounds Per US Gallon (lbusgal)
 
 ### Energy
 
@@ -96,12 +133,23 @@ Each unit of measure then includes functions to convert to each for example, con
 	* US Therms (ustherm)
 	* Watt Hours (Wh)
 
+### Flow Rate
+
+	* Cubic Feet Per Minute (cfm)
+	* Cubic Metres Per Hour (m3h)
+	* Gallons Per Minute (gpm)
+	* Litres Per Minute (lpm)
+	* Litres Per Second (lps)
+	* US Gallons Per Minute (usgpm)
+
 ### Force
 
 	* Dynes (dyn)
 	* Kilogram-force (kp)
+	* Kilonewtons (kN)
 	* Newtons (N)
 	* Poundals (pdl)
+	* Pounds Force (lbf)
 
 ### Frequency
 
@@ -124,8 +172,10 @@ Each unit of measure then includes functions to convert to each for example, con
 	* Inches (inch)
 	* Kilometres (km)
 	* Metres (m)
+	* Micrometres (micrometre)
 	* Miles (mile)
 	* Millimetres (mm)
+	* Nanometres (nanometre)
 	* Nautical Miles (NM)
 	* Yards (yard)
 
@@ -143,24 +193,36 @@ Each unit of measure then includes functions to convert to each for example, con
 
 ### Mass
 
+	* Atomic Mass Units (amu)
 	* Carats (ct)
 	* Grams (g)
+	* Imperial Tons (ukton)
 	* Kilograms (kg)
 	* Milligrams (mg)
 	* Ounces (oz)
 	* Pounds (lb)
 	* Stones (stone)
 	* Tonnes (tonne)
+	* US Tons (uston)
 
 ### Power
 
+	* Btu Per Hour (btuh)
+	* Kilowatts (kW)
 	* Mechanical Horse Power (hp)
+	* Megawatts (MW)
 	* Metric Horse Power (ps)
+	* Watts (W)
 
 ### Pressure
 
 	* Atmospheres (atm)
 	* Bars (b)
+	* Hectopascals (hPa)
+	* Inches Of Mercury (inHg)
+	* Kilopascals (kPa)
+	* Megapascals (MPa)
+	* Millimetres Of Mercury (mmHg)
 	* Pascals (Pa)
 	* Psi (psi)
 	* Torrs (Torr)
@@ -195,6 +257,13 @@ Each unit of measure then includes functions to convert to each for example, con
 	* Seconds (second)
 	* Weeks (week)
 	* Years (year)
+
+### Torque
+
+	* Kilogram Force Metres (kgfm)
+	* Newton Metres (Nm)
+	* Pound Force Feet (lbfft)
+	* Pound Force Inches (lbfin)
 
 ### Volume
 

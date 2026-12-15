@@ -23,6 +23,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(5.555e-14, 175182.48)]
+		[TestCase(3.33e-14, 105014.88)]
+		[TestCase(5.08e-14, 160202.88)]
+		public void ConvertKnownCenturiesToNanoseconds(double input, double expectation)
+		{
+			var result = Time.Centuries.ToNanoseconds(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromCenturiesToMicrosecondsAndBack()
 		{
@@ -32,6 +41,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Microseconds.ToCenturies(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7e-11, 211291.2)]
+		[TestCase(1.7e-10, 536112.0)]
+		[TestCase(6.4e-11, 201830.4)]
+		public void ConvertKnownCenturiesToMicroseconds(double input, double expectation)
+		{
+			var result = Time.Centuries.ToMicroseconds(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 		[Property]
@@ -45,6 +63,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(3.66e-8, 115421.76)]
+		[TestCase(1.7e-7, 536112.0)]
+		[TestCase(2.5e-7, 788400.0)]
+		public void ConvertKnownCenturiesToMilliseconds(double input, double expectation)
+		{
+			var result = Time.Centuries.ToMilliseconds(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromCenturiesToSecondsAndBack()
 		{
@@ -54,6 +81,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Seconds.ToCenturies(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00017, 536112.0)]
+		[TestCase(0.00025, 788400.0)]
+		[TestCase(0.0000713, 224851.68)]
+		public void ConvertKnownCenturiesToSeconds(double input, double expectation)
+		{
+			var result = Time.Centuries.ToSeconds(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 		[Property]
@@ -67,6 +103,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(0.017, 893520.0)]
+		[TestCase(0.00789, 414698.4)]
+		[TestCase(0.01234, 648590.4)]
+		public void ConvertKnownCenturiesToMinutes(double input, double expectation)
+		{
+			var result = Time.Centuries.ToMinutes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromCenturiesToHoursAndBack()
 		{
@@ -76,6 +121,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Hours.ToCenturies(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.9876, 865137.6)]
+		[TestCase(0.25, 219000.0)]
+		[TestCase(0.7, 613200.0)]
+		public void ConvertKnownCenturiesToHours(double input, double expectation)
+		{
+			var result = Time.Centuries.ToHours(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 		[Property]
@@ -89,6 +143,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(9.876, 360474.0)]
+		[TestCase(12.0, 438000.0)]
+		[TestCase(9.09, 331785.0)]
+		public void ConvertKnownCenturiesToDays(double input, double expectation)
+		{
+			var result = Time.Centuries.ToDays(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromCenturiesToWeeksAndBack()
 		{
@@ -98,6 +161,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Weeks.ToCenturies(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7, 34935.71428571)]
+		[TestCase(71.3, 371778.5714286)]
+		[TestCase(98.76, 514962.8571429)]
+		public void ConvertKnownCenturiesToWeeks(double input, double expectation)
+		{
+			var result = Time.Centuries.ToWeeks(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 		[Property]
@@ -111,6 +183,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(19.99, 23988.0)]
+		[TestCase(36.6, 43920.0)]
+		[TestCase(7.89, 9468.0)]
+		public void ConvertKnownCenturiesToMonths(double input, double expectation)
+		{
+			var result = Time.Centuries.ToMonths(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromCenturiesToYearsAndBack()
 		{
@@ -122,6 +203,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(25.0, 2500.0)]
+		[TestCase(55.55, 5555.0)]
+		[TestCase(36.6, 3660.0)]
+		public void ConvertKnownCenturiesToYears(double input, double expectation)
+		{
+			var result = Time.Centuries.ToYears(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromCenturiesToDecadesAndBack()
 		{
@@ -131,6 +221,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Decades.ToCenturies(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7, 67.0)]
+		[TestCase(333.0, 3330.0)]
+		[TestCase(2.5, 25.0)]
+		public void ConvertKnownCenturiesToDecades(double input, double expectation)
+		{
+			var result = Time.Centuries.ToDecades(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 	}
@@ -147,6 +246,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(6.4e-9, 552960.0)]
+		[TestCase(4.5e-9, 388800.0)]
+		[TestCase(4.2195e-9, 364564.8)]
+		public void ConvertKnownDaysToNanoseconds(double input, double expectation)
+		{
+			var result = Time.Days.ToNanoseconds(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromDaysToMicrosecondsAndBack()
 		{
@@ -156,6 +264,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Microseconds.ToDays(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.000001999, 172713.6)]
+		[TestCase(0.0000015, 129600.0)]
+		[TestCase(0.000005555, 479952.0)]
+		public void ConvertKnownDaysToMicroseconds(double input, double expectation)
+		{
+			var result = Time.Days.ToMicroseconds(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 		[Property]
@@ -309,6 +426,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(5555.0, 1.521917808219)]
+		[TestCase(4500.0, 1.232876712329)]
+		[TestCase(25000.0, 6.849315068493)]
+		public void ConvertKnownDaysToDecades(double input, double expectation)
+		{
+			var result = Time.Days.ToDecades(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromDaysToCenturiesAndBack()
 		{
@@ -318,6 +444,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Centuries.ToDays(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(78900.0, 2.161643835616)]
+		[TestCase(333000.0, 9.123287671233)]
+		[TestCase(250000.0, 6.849315068493)]
+		public void ConvertKnownDaysToCenturies(double input, double expectation)
+		{
+			var result = Time.Days.ToCenturies(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 	}
@@ -334,6 +469,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(6.4e-13, 201830.4)]
+		[TestCase(3.3e-13, 104068.8)]
+		[TestCase(2.5e-12, 788400.0)]
+		public void ConvertKnownDecadesToNanoseconds(double input, double expectation)
+		{
+			var result = Time.Decades.ToNanoseconds(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromDecadesToMicrosecondsAndBack()
 		{
@@ -343,6 +487,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Microseconds.ToDecades(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.0e-10, 220752.0)]
+		[TestCase(9.876e-10, 311449.536)]
+		[TestCase(3.66e-10, 115421.76)]
+		public void ConvertKnownDecadesToMicroseconds(double input, double expectation)
+		{
+			var result = Time.Decades.ToMicroseconds(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 		[Property]
@@ -356,6 +509,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(9.876e-7, 311449.536)]
+		[TestCase(9.09e-7, 286662.24)]
+		[TestCase(0.0000012, 378432.0)]
+		public void ConvertKnownDecadesToMilliseconds(double input, double expectation)
+		{
+			var result = Time.Decades.ToMilliseconds(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromDecadesToSecondsAndBack()
 		{
@@ -365,6 +527,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Seconds.ToDecades(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.000789, 248819.04)]
+		[TestCase(0.000366, 115421.76)]
+		[TestCase(0.0009876, 311449.536)]
+		public void ConvertKnownDecadesToSeconds(double input, double expectation)
+		{
+			var result = Time.Decades.ToSeconds(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 		[Property]
@@ -378,6 +549,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(0.1234, 648590.4)]
+		[TestCase(0.08125, 427050.0)]
+		[TestCase(0.064, 336384.0)]
+		public void ConvertKnownDecadesToMinutes(double input, double expectation)
+		{
+			var result = Time.Decades.ToMinutes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromDecadesToHoursAndBack()
 		{
@@ -387,6 +567,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Hours.ToDecades(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4.5, 394200.0)]
+		[TestCase(9.876, 865137.6)]
+		[TestCase(0.7, 61320.0)]
+		public void ConvertKnownDecadesToHours(double input, double expectation)
+		{
+			var result = Time.Decades.ToHours(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 		[Property]
@@ -400,6 +589,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(5.08, 18542.0)]
+		[TestCase(19.99, 72963.5)]
+		[TestCase(0.7, 2555.0)]
+		public void ConvertKnownDecadesToDays(double input, double expectation)
+		{
+			var result = Time.Decades.ToDays(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromDecadesToWeeksAndBack()
 		{
@@ -409,6 +607,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Weeks.ToDecades(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5.08, 2648.857142857)]
+		[TestCase(90.9, 47397.85714286)]
+		[TestCase(6.7, 3493.571428571)]
+		public void ConvertKnownDecadesToWeeks(double input, double expectation)
+		{
+			var result = Time.Decades.ToWeeks(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 		[Property]
@@ -422,6 +629,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(123.4, 14808.0)]
+		[TestCase(12.0, 1440.0)]
+		[TestCase(19.99, 2398.8)]
+		public void ConvertKnownDecadesToMonths(double input, double expectation)
+		{
+			var result = Time.Decades.ToMonths(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromDecadesToYearsAndBack()
 		{
@@ -433,6 +649,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(2.5, 25.0)]
+		[TestCase(12.0, 120.0)]
+		[TestCase(7.89, 78.9)]
+		public void ConvertKnownDecadesToYears(double input, double expectation)
+		{
+			var result = Time.Decades.ToYears(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromDecadesToCenturiesAndBack()
 		{
@@ -442,6 +667,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Centuries.ToDecades(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(333.0, 33.3)]
+		[TestCase(12.0, 1.2)]
+		[TestCase(19.99, 1.999)]
+		public void ConvertKnownDecadesToCenturies(double input, double expectation)
+		{
+			var result = Time.Decades.ToCenturies(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 	}
@@ -458,6 +692,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(7.13e-8, 256680.0)]
+		[TestCase(9.876e-8, 355536.0)]
+		[TestCase(6.4e-8, 230400.0)]
+		public void ConvertKnownHoursToNanoseconds(double input, double expectation)
+		{
+			var result = Time.Hours.ToNanoseconds(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromHoursToMicrosecondsAndBack()
 		{
@@ -467,6 +710,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Microseconds.ToHours(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00015, 540000.0)]
+		[TestCase(0.00008125, 292500.0)]
+		[TestCase(0.0000713, 256680.0)]
+		public void ConvertKnownHoursToMicroseconds(double input, double expectation)
+		{
+			var result = Time.Hours.ToMicroseconds(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 		[Property]
@@ -620,6 +872,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(810000.0, 9.246575342466)]
+		[TestCase(450000.0, 5.13698630137)]
+		[TestCase(640000.0, 7.305936073059)]
+		public void ConvertKnownHoursToDecades(double input, double expectation)
+		{
+			var result = Time.Hours.ToDecades(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromHoursToCenturiesAndBack()
 		{
@@ -629,6 +890,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Centuries.ToHours(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5.555e+6, 6.341324200913)]
+		[TestCase(8.1e+6, 9.246575342466)]
+		[TestCase(1.2e+6, 1.369863013699)]
+		public void ConvertKnownHoursToCenturies(double input, double expectation)
+		{
+			var result = Time.Hours.ToCenturies(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 	}
@@ -645,6 +915,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(8.1, 8100.0)]
+		[TestCase(2.5, 2500.0)]
+		[TestCase(6.7, 6700.0)]
+		public void ConvertKnownMicrosecondsToNanoseconds(double input, double expectation)
+		{
+			var result = Time.Microseconds.ToNanoseconds(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromMicrosecondsToMillisecondsAndBack()
 		{
@@ -654,6 +933,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Milliseconds.ToMicroseconds(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5555.0, 5.555)]
+		[TestCase(3330.0, 3.33)]
+		[TestCase(9876.0, 9.876)]
+		public void ConvertKnownMicrosecondsToMilliseconds(double input, double expectation)
+		{
+			var result = Time.Microseconds.ToMilliseconds(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 		[Property]
@@ -667,6 +955,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(3.66e+6, 3.66)]
+		[TestCase(6.7e+6, 6.7)]
+		[TestCase(1.1e+6, 1.1)]
+		public void ConvertKnownMicrosecondsToSeconds(double input, double expectation)
+		{
+			var result = Time.Microseconds.ToSeconds(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromMicrosecondsToMinutesAndBack()
 		{
@@ -676,6 +973,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Minutes.ToMicroseconds(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.7e+8, 2.833333333333)]
+		[TestCase(1.5e+8, 2.5)]
+		[TestCase(1.1e+8, 1.833333333333)]
+		public void ConvertKnownMicrosecondsToMinutes(double input, double expectation)
+		{
+			var result = Time.Microseconds.ToMinutes(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 		[Property]
@@ -689,6 +995,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(2.5e+10, 6.944444444444)]
+		[TestCase(6.4e+9, 1.777777777778)]
+		[TestCase(4.5e+9, 1.25)]
+		public void ConvertKnownMicrosecondsToHours(double input, double expectation)
+		{
+			var result = Time.Microseconds.ToHours(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromMicrosecondsToDaysAndBack()
 		{
@@ -698,6 +1013,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Days.ToMicroseconds(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.5e+11, 1.736111111111)]
+		[TestCase(7.0e+11, 8.101851851852)]
+		[TestCase(1.234e+11, 1.428240740741)]
+		public void ConvertKnownMicrosecondsToDays(double input, double expectation)
+		{
+			var result = Time.Microseconds.ToDays(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 		[Property]
@@ -711,6 +1035,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(1.999e+12, 3.305224867725)]
+		[TestCase(8.125e+11, 1.343419312169)]
+		[TestCase(7.13e+11, 1.178902116402)]
+		public void ConvertKnownMicrosecondsToWeeks(double input, double expectation)
+		{
+			var result = Time.Microseconds.ToWeeks(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromMicrosecondsToMonthsAndBack()
 		{
@@ -720,6 +1053,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Months.ToMicroseconds(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5e+13, 9.512937595129)]
+		[TestCase(5.555e+12, 2.113774733638)]
+		[TestCase(3.66e+12, 1.392694063927)]
+		public void ConvertKnownMicrosecondsToMonths(double input, double expectation)
+		{
+			var result = Time.Microseconds.ToMonths(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 		[Property]
@@ -733,6 +1075,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(3.66e+13, 1.160578386606)]
+		[TestCase(3.33e+13, 1.055936073059)]
+		[TestCase(4.5e+13, 1.426940639269)]
+		public void ConvertKnownMicrosecondsToYears(double input, double expectation)
+		{
+			var result = Time.Microseconds.ToYears(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromMicrosecondsToDecadesAndBack()
 		{
@@ -744,6 +1095,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(9.09e+14, 2.882420091324)]
+		[TestCase(5.555e+14, 1.761478944698)]
+		[TestCase(3.33e+14, 1.055936073059)]
+		public void ConvertKnownMicrosecondsToDecades(double input, double expectation)
+		{
+			var result = Time.Microseconds.ToDecades(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromMicrosecondsToCenturiesAndBack()
 		{
@@ -753,6 +1113,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Centuries.ToMicroseconds(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.0e+15, 2.219685438864)]
+		[TestCase(1.234e+16, 3.912988330797)]
+		[TestCase(1.5e+16, 4.756468797565)]
+		public void ConvertKnownMicrosecondsToCenturies(double input, double expectation)
+		{
+			var result = Time.Microseconds.ToCenturies(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 	}
@@ -769,6 +1138,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(0.789, 789000.0)]
+		[TestCase(0.45, 450000.0)]
+		[TestCase(0.67, 670000.0)]
+		public void ConvertKnownMillisecondsToNanoseconds(double input, double expectation)
+		{
+			var result = Time.Milliseconds.ToNanoseconds(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromMillisecondsToMicrosecondsAndBack()
 		{
@@ -778,6 +1156,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Microseconds.ToMilliseconds(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4.5, 4500.0)]
+		[TestCase(25.0, 25000.0)]
+		[TestCase(812.5, 812500.0)]
+		public void ConvertKnownMillisecondsToMicroseconds(double input, double expectation)
+		{
+			var result = Time.Milliseconds.ToMicroseconds(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 		[Property]
@@ -891,9 +1278,9 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(100200300400.0, 38.102653412154631)]
 		[TestCase(90001000.0, 0.034246918329)]
 		[TestCase(8888888888.0, 3.382374104552)]
+		[TestCase(5.555e+9, 2.113774733638)]
 		public void ConvertKnownMillisecondsToMonths(double input, double expectation)
 		{
 			var result = Time.Milliseconds.ToMonths(input);
@@ -911,9 +1298,9 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(8888888888.0, 0.28167767558793383)]
-		[TestCase(123456789123.0, 3.9121899074093087)]
-		[TestCase(900080007000.0, 28.522399977032002)]
+		[TestCase(1.1e+11, 3.488077118214)]
+		[TestCase(3.66e+10, 1.160578386606)]
+		[TestCase(2.5e+11, 7.927447995941)]
 		public void ConvertKnownMillisecondsToYears(double input, double expectation)
 		{
 			var result = Time.Milliseconds.ToYears(input);
@@ -931,6 +1318,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(2.5e+12, 7.927447995941)]
+		[TestCase(7.89e+11, 2.501902587519)]
+		[TestCase(1.2e+12, 3.805175038052)]
+		public void ConvertKnownMillisecondsToDecades(double input, double expectation)
+		{
+			var result = Time.Milliseconds.ToDecades(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromMillisecondsToCenturiesAndBack()
 		{
@@ -940,6 +1336,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Centuries.ToMilliseconds(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.999e+13, 6.338787417555)]
+		[TestCase(1.2e+13, 3.805175038052)]
+		[TestCase(9.09e+12, 2.882420091324)]
+		public void ConvertKnownMillisecondsToCenturies(double input, double expectation)
+		{
+			var result = Time.Milliseconds.ToCenturies(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 	}
@@ -956,6 +1361,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(0.0000064, 384000.0)]
+		[TestCase(0.0000025, 150000.0)]
+		[TestCase(0.000009876, 592560.0)]
+		public void ConvertKnownMinutesToNanoseconds(double input, double expectation)
+		{
+			var result = Time.Minutes.ToNanoseconds(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromMinutesToMicrosecondsAndBack()
 		{
@@ -965,6 +1379,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Microseconds.ToMinutes(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00333, 199800.0)]
+		[TestCase(0.00789, 473400.0)]
+		[TestCase(0.008125, 487500.0)]
+		public void ConvertKnownMinutesToMicroseconds(double input, double expectation)
+		{
+			var result = Time.Minutes.ToMicroseconds(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 		[Property]
@@ -1118,6 +1541,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(1.234e+7, 2.347792998478)]
+		[TestCase(1.7e+7, 3.234398782344)]
+		[TestCase(5.08e+7, 9.665144596651)]
+		public void ConvertKnownMinutesToDecades(double input, double expectation)
+		{
+			var result = Time.Minutes.ToDecades(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromMinutesToCenturiesAndBack()
 		{
@@ -1127,6 +1559,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Centuries.ToMinutes(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.7e+8, 3.234398782344)]
+		[TestCase(3.66e+8, 6.963470319635)]
+		[TestCase(7.89e+7, 1.501141552511)]
+		public void ConvertKnownMinutesToCenturies(double input, double expectation)
+		{
+			var result = Time.Minutes.ToCenturies(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 	}
@@ -1143,6 +1584,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(6.4e-11, 168192.0)]
+		[TestCase(9.09e-11, 238885.2)]
+		[TestCase(4.2195e-11, 110888.46)]
+		public void ConvertKnownMonthsToNanoseconds(double input, double expectation)
+		{
+			var result = Time.Months.ToNanoseconds(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromMonthsToMicrosecondsAndBack()
 		{
@@ -1152,6 +1602,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Microseconds.ToMonths(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.234e-7, 324295.2)]
+		[TestCase(7.89e-8, 207349.2)]
+		[TestCase(6.4e-8, 168192.0)]
+		public void ConvertKnownMonthsToMicroseconds(double input, double expectation)
+		{
+			var result = Time.Months.ToMicroseconds(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 		[Property]
@@ -1165,9 +1624,9 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(0.00034, 894113.64)]
-		[TestCase(0.001, 2629746.0)]
-		[TestCase(0.006, 15778476.0)]
+		[TestCase(0.0000713, 187376.4)]
+		[TestCase(0.00017, 446760.0)]
+		[TestCase(0.00025, 657000.0)]
 		public void ConvertKnownMonthsToMilliseconds(double input, double expectation)
 		{
 			var result = Time.Months.ToMilliseconds(input);
@@ -1206,8 +1665,8 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[TestCase(0.7, 30660.0)]
-		[TestCase(1.4, 61319.99)]
 		[TestCase(5.0, 219000.0)]
+		[TestCase(9.876, 432568.8)]
 		public void ConvertKnownMonthsToMinutes(double input, double expectation)
 		{
 			var result = Time.Months.ToMinutes(input);
@@ -1305,6 +1764,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(199.9, 1.665833333333)]
+		[TestCase(1100.0, 9.166666666667)]
+		[TestCase(713.0, 5.941666666667)]
+		public void ConvertKnownMonthsToDecades(double input, double expectation)
+		{
+			var result = Time.Months.ToDecades(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromMonthsToCenturiesAndBack()
 		{
@@ -1314,6 +1782,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Centuries.ToMonths(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2500.0, 2.083333333333)]
+		[TestCase(1200.0, 1.0)]
+		[TestCase(3660.0, 3.05)]
+		public void ConvertKnownMonthsToCenturies(double input, double expectation)
+		{
+			var result = Time.Months.ToCenturies(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 	}
@@ -1430,6 +1907,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(1.234e+14, 1.428240740741)]
+		[TestCase(3.66e+14, 4.236111111111)]
+		[TestCase(5.08e+14, 5.87962962963)]
+		public void ConvertKnownNanosecondsToDays(double input, double expectation)
+		{
+			var result = Time.Nanoseconds.ToDays(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromNanosecondsToWeeksAndBack()
 		{
@@ -1439,6 +1925,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Weeks.ToNanoseconds(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4.5e+15, 7.440476190476)]
+		[TestCase(2.5e+15, 4.133597883598)]
+		[TestCase(9.09e+14, 1.502976190476)]
+		public void ConvertKnownNanosecondsToWeeks(double input, double expectation)
+		{
+			var result = Time.Nanoseconds.ToWeeks(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 		[Property]
@@ -1452,6 +1947,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(3.66e+15, 1.392694063927)]
+		[TestCase(2.5e+16, 9.512937595129)]
+		[TestCase(9.876e+15, 3.75799086758)]
+		public void ConvertKnownNanosecondsToMonths(double input, double expectation)
+		{
+			var result = Time.Nanoseconds.ToMonths(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromNanosecondsToYearsAndBack()
 		{
@@ -1461,6 +1965,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Years.ToNanoseconds(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.7e+17, 5.39066463724)]
+		[TestCase(5.555e+16, 1.761478944698)]
+		[TestCase(9.876e+16, 3.131659056317)]
+		public void ConvertKnownNanosecondsToYears(double input, double expectation)
+		{
+			var result = Time.Nanoseconds.ToYears(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 		[Property]
@@ -1474,6 +1987,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(1.7e+18, 5.39066463724)]
+		[TestCase(5.555e+17, 1.761478944698)]
+		[TestCase(421950000000000000.0, 1.337994672755)]
+		public void ConvertKnownNanosecondsToDecades(double input, double expectation)
+		{
+			var result = Time.Nanoseconds.ToDecades(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromNanosecondsToCenturiesAndBack()
 		{
@@ -1483,6 +2005,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Centuries.ToNanoseconds(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.33e+18, 1.055936073059)]
+		[TestCase(4.5e+18, 1.426940639269)]
+		[TestCase(3.3e+18, 1.046423135464)]
+		public void ConvertKnownNanosecondsToCenturies(double input, double expectation)
+		{
+			var result = Time.Nanoseconds.ToCenturies(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 	}
@@ -1499,6 +2030,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(0.0009876, 987600.0)]
+		[TestCase(0.000366, 366000.0)]
+		[TestCase(0.0001999, 199900.0)]
+		public void ConvertKnownSecondsToNanoseconds(double input, double expectation)
+		{
+			var result = Time.Seconds.ToNanoseconds(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromSecondsToMicrosecondsAndBack()
 		{
@@ -1508,6 +2048,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Microseconds.ToSeconds(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.45, 450000.0)]
+		[TestCase(0.67, 670000.0)]
+		[TestCase(0.333, 333000.0)]
+		public void ConvertKnownSecondsToMicroseconds(double input, double expectation)
+		{
+			var result = Time.Seconds.ToMicroseconds(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 		[Property]
@@ -1661,6 +2210,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(1.999e+9, 6.338787417555)]
+		[TestCase(4.5e+8, 1.426940639269)]
+		[TestCase(1.234e+9, 3.912988330797)]
+		public void ConvertKnownSecondsToDecades(double input, double expectation)
+		{
+			var result = Time.Seconds.ToDecades(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromSecondsToCenturiesAndBack()
 		{
@@ -1670,6 +2228,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Centuries.ToSeconds(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.33e+9, 1.055936073059)]
+		[TestCase(1.7e+10, 5.39066463724)]
+		[TestCase(7.89e+9, 2.501902587519)]
+		public void ConvertKnownSecondsToCenturies(double input, double expectation)
+		{
+			var result = Time.Seconds.ToCenturies(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 	}
@@ -1686,6 +2253,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(6.4e-10, 387072.0)]
+		[TestCase(8.1e-10, 489888.0)]
+		[TestCase(1.2e-9, 725760.0)]
+		public void ConvertKnownWeeksToNanoseconds(double input, double expectation)
+		{
+			var result = Time.Weeks.ToNanoseconds(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromWeeksToMicrosecondsAndBack()
 		{
@@ -1695,6 +2271,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Microseconds.ToWeeks(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.7e-7, 102816.0)]
+		[TestCase(5.08e-7, 307238.4)]
+		[TestCase(1.999e-7, 120899.52)]
+		public void ConvertKnownWeeksToMicroseconds(double input, double expectation)
+		{
+			var result = Time.Weeks.ToMicroseconds(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 		[Property]
@@ -1848,6 +2433,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(1700.0, 3.260273972603)]
+		[TestCase(1234.0, 2.366575342466)]
+		[TestCase(4219.5, 8.092191780822)]
+		public void ConvertKnownWeeksToDecades(double input, double expectation)
+		{
+			var result = Time.Weeks.ToDecades(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromWeeksToCenturiesAndBack()
 		{
@@ -1857,6 +2451,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Centuries.ToWeeks(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(15000.0, 2.876712328767)]
+		[TestCase(36600.0, 7.019178082192)]
+		[TestCase(25000.0, 4.794520547945)]
+		public void ConvertKnownWeeksToCenturies(double input, double expectation)
+		{
+			var result = Time.Weeks.ToCenturies(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 	}
@@ -1873,6 +2476,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(3.3e-12, 104068.8)]
+		[TestCase(4.2195e-12, 133066.152)]
+		[TestCase(2.5e-11, 788400.0)]
+		public void ConvertKnownYearsToNanoseconds(double input, double expectation)
+		{
+			var result = Time.Years.ToNanoseconds(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromYearsToMicrosecondsAndBack()
 		{
@@ -1882,6 +2494,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Microseconds.ToYears(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.3e-9, 104068.8)]
+		[TestCase(5.555e-9, 175182.48)]
+		[TestCase(9.09e-9, 286662.24)]
+		public void ConvertKnownYearsToMicroseconds(double input, double expectation)
+		{
+			var result = Time.Years.ToMicroseconds(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 		[Property]
@@ -1895,9 +2516,9 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(0.001, 31556952.0)]
-		[TestCase(0.0009, 28401256.8)]
-		[TestCase(0.00034, 10729363.680000002)]
+		[TestCase(0.00001234, 389154.24)]
+		[TestCase(0.0000033, 104068.8)]
+		[TestCase(0.000025, 788400.0)]
 		public void ConvertKnownYearsToMilliseconds(double input, double expectation)
 		{
 			var result = Time.Years.ToMilliseconds(input);
@@ -1997,7 +2618,7 @@ namespace PutridParrot.Units.Tests
 
 		[TestCase(7.0, 365.0)]
 		[TestCase(1.3, 67.7857)]
-		[TestCase(88.0, 4588.5839)]
+		[TestCase(8.1, 422.3571428571)]
 		public void ConvertKnownYearsToWeeks(double input, double expectation)
 		{
 			var result = Time.Years.ToWeeks(input);
@@ -2035,6 +2656,15 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
+		[TestCase(25.0, 2.5)]
+		[TestCase(42.195, 4.2195)]
+		[TestCase(90.9, 9.09)]
+		public void ConvertKnownYearsToDecades(double input, double expectation)
+		{
+			var result = Time.Years.ToDecades(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 		[Property]
 		public void FromYearsToCenturiesAndBack()
 		{
@@ -2044,6 +2674,15 @@ namespace PutridParrot.Units.Tests
 				var convertBack = Time.Centuries.ToYears(convertTo);
 				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
 			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(987.6, 9.876)]
+		[TestCase(700.0, 7.0)]
+		[TestCase(812.5, 8.125)]
+		public void ConvertKnownYearsToCenturies(double input, double expectation)
+		{
+			var result = Time.Years.ToCenturies(input);
+			Assert.AreEqual(expectation, result, 0.01);
 		}
 
 	}

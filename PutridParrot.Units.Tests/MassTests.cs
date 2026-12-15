@@ -10,6 +10,209 @@ using PropertyAttribute = FsCheck.NUnit.PropertyAttribute;
 
 namespace PutridParrot.Units.Tests
 {
+	public class AtomicMassUnitsTests
+	{
+		[Property]
+		public void FromAtomicMassUnitsToMilligramsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.AtomicMassUnits.ToMilligrams(value);
+				var convertBack = Mass.Milligrams.ToAtomicMassUnits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(8.125e+20, 1.349187993498)]
+		[TestCase(7.13e+20, 1.18396435614)]
+		[TestCase(2.5e+21, 4.1513476723)]
+		public void ConvertKnownAtomicMassUnitsToMilligrams(double input, double expectation)
+		{
+			var result = Mass.AtomicMassUnits.ToMilligrams(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromAtomicMassUnitsToGramsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.AtomicMassUnits.ToGrams(value);
+				var convertBack = Mass.Grams.ToAtomicMassUnits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(9.09e+23, 1.509430013648)]
+		[TestCase(2.5e+24, 4.1513476723)]
+		[TestCase(4.5e+24, 7.47242581014)]
+		public void ConvertKnownAtomicMassUnitsToGrams(double input, double expectation)
+		{
+			var result = Mass.AtomicMassUnits.ToGrams(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromAtomicMassUnitsToKilogramsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.AtomicMassUnits.ToKilograms(value);
+				var convertBack = Mass.Kilograms.ToAtomicMassUnits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.0e+26, 1.162377348244)]
+		[TestCase(5.08e+27, 8.435538470114)]
+		[TestCase(1.1e+27, 1.826592975812)]
+		public void ConvertKnownAtomicMassUnitsToKilograms(double input, double expectation)
+		{
+			var result = Mass.AtomicMassUnits.ToKilograms(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromAtomicMassUnitsToTonnesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.AtomicMassUnits.ToTonnes(value);
+				var convertBack = Mass.Tonnes.ToAtomicMassUnits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.3e+30, 5.479778927436)]
+		[TestCase(7.0e+29, 1.162377348244)]
+		[TestCase(3.66e+30, 6.077572992247)]
+		public void ConvertKnownAtomicMassUnitsToTonnes(double input, double expectation)
+		{
+			var result = Mass.AtomicMassUnits.ToTonnes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromAtomicMassUnitsToOuncesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.AtomicMassUnits.ToOunces(value);
+				var convertBack = Mass.Ounces.ToAtomicMassUnits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4.2195e+25, 2.471521150608)]
+		[TestCase(5.555e+25, 3.253774141871)]
+		[TestCase(5.08e+25, 2.97554863019)]
+		public void ConvertKnownAtomicMassUnitsToOunces(double input, double expectation)
+		{
+			var result = Mass.AtomicMassUnits.ToOunces(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromAtomicMassUnitsToPoundsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.AtomicMassUnits.ToPounds(value);
+				var convertBack = Mass.Pounds.ToAtomicMassUnits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(8.1e+26, 2.965298216602)]
+		[TestCase(3.66e+26, 1.339875490465)]
+		[TestCase(4.5e+26, 1.647387898112)]
+		public void ConvertKnownAtomicMassUnitsToPounds(double input, double expectation)
+		{
+			var result = Mass.AtomicMassUnits.ToPounds(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromAtomicMassUnitsToStonesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.AtomicMassUnits.ToStones(value);
+				var convertBack = Mass.Stones.ToAtomicMassUnits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.999e+28, 5.227187949724)]
+		[TestCase(5.08e+27, 1.328369924192)]
+		[TestCase(2.5e+28, 6.537253563937)]
+		public void ConvertKnownAtomicMassUnitsToStones(double input, double expectation)
+		{
+			var result = Mass.AtomicMassUnits.ToStones(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromAtomicMassUnitsToCaratsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.AtomicMassUnits.ToCarats(value);
+				var convertBack = Mass.Carats.ToAtomicMassUnits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5e+23, 2.07567383615)]
+		[TestCase(9.876e+23, 8.199741922327)]
+		[TestCase(1.2e+24, 9.96323441352)]
+		public void ConvertKnownAtomicMassUnitsToCarats(double input, double expectation)
+		{
+			var result = Mass.AtomicMassUnits.ToCarats(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromAtomicMassUnitsToUSTonsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.AtomicMassUnits.ToUSTons(value);
+				var convertBack = Mass.USTons.ToAtomicMassUnits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.13e+29, 1.305097301504)]
+		[TestCase(2.5e+30, 4.576077494756)]
+		[TestCase(3.33e+30, 6.095335223015)]
+		public void ConvertKnownAtomicMassUnitsToUSTons(double input, double expectation)
+		{
+			var result = Mass.AtomicMassUnits.ToUSTons(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromAtomicMassUnitsToImperialTonsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.AtomicMassUnits.ToImperialTons(value);
+				var convertBack = Mass.ImperialTons.ToAtomicMassUnits(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(9.876e+29, 1.614047904936)]
+		[TestCase(9.09e+29, 1.485590872405)]
+		[TestCase(5.555e+30, 9.078610886918)]
+		public void ConvertKnownAtomicMassUnitsToImperialTons(double input, double expectation)
+		{
+			var result = Mass.AtomicMassUnits.ToImperialTons(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
 	public class CaratsTests
 	{
 		[Property]
@@ -149,6 +352,66 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownCaratsToStones(double input, double expectation)
 		{
 			var result = Mass.Carats.ToStones(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromCaratsToUSTonsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.Carats.ToUSTons(value);
+				var convertBack = Mass.USTons.ToCarats(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(9.876e+6, 2.177285301338)]
+		[TestCase(3.3e+7, 7.275254652101)]
+		[TestCase(5.08e+6, 1.119948291899)]
+		public void ConvertKnownCaratsToUSTons(double input, double expectation)
+		{
+			var result = Mass.Carats.ToUSTons(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromCaratsToImperialTonsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.Carats.ToImperialTons(value);
+				var convertBack = Mass.ImperialTons.ToCarats(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.2e+7, 2.362095666267)]
+		[TestCase(5.08e+7, 9.999538320528)]
+		[TestCase(8.1e+6, 1.59441457473)]
+		public void ConvertKnownCaratsToImperialTons(double input, double expectation)
+		{
+			var result = Mass.Carats.ToImperialTons(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromCaratsToAtomicMassUnitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.Carats.ToAtomicMassUnits(value);
+				var convertBack = Mass.AtomicMassUnits.ToCarats(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4.2195e-18, 508208.458202)]
+		[TestCase(1.5e-18, 180664.22261)]
+		[TestCase(8.1e-18, 975586.8020941)]
+		public void ConvertKnownCaratsToAtomicMassUnits(double input, double expectation)
+		{
+			var result = Mass.Carats.ToAtomicMassUnits(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -295,6 +558,269 @@ namespace PutridParrot.Units.Tests
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
+		[Property]
+		public void FromGramsToUSTonsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.Grams.ToUSTons(value);
+				var convertBack = Mass.USTons.ToGrams(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.89e+6, 8.697236243193)]
+		[TestCase(1.5e+6, 1.653466966387)]
+		[TestCase(4219500.0, 4.651202576445)]
+		public void ConvertKnownGramsToUSTons(double input, double expectation)
+		{
+			var result = Mass.Grams.ToUSTons(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGramsToImperialTonsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.Grams.ToImperialTons(value);
+				var convertBack = Mass.ImperialTons.ToGrams(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.13e+6, 7.017392541867)]
+		[TestCase(1.234e+6, 1.214510855072)]
+		[TestCase(1.999e+6, 1.967428848695)]
+		public void ConvertKnownGramsToImperialTons(double input, double expectation)
+		{
+			var result = Mass.Grams.ToImperialTons(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGramsToAtomicMassUnitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.Grams.ToAtomicMassUnits(value);
+				var convertBack = Mass.AtomicMassUnits.ToGrams(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.4e-19, 385417.0082347)]
+		[TestCase(3.33e-19, 200537.2870971)]
+		[TestCase(5.555e-19, 334529.9188662)]
+		public void ConvertKnownGramsToAtomicMassUnits(double input, double expectation)
+		{
+			var result = Mass.Grams.ToAtomicMassUnits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class ImperialTonsTests
+	{
+		[Property]
+		public void FromImperialTonsToMilligramsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.ImperialTons.ToMilligrams(value);
+				var convertBack = Mass.Milligrams.ToImperialTons(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.00017, 172727.974496)]
+		[TestCase(0.00025, 254011.7272)]
+		[TestCase(0.000333, 338343.6206304)]
+		public void ConvertKnownImperialTonsToMilligrams(double input, double expectation)
+		{
+			var result = Mass.ImperialTons.ToMilligrams(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromImperialTonsToGramsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.ImperialTons.ToGrams(value);
+				var convertBack = Mass.Grams.ToImperialTons(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.64, 650270.021632)]
+		[TestCase(0.713, 724441.4459744)]
+		[TestCase(0.333, 338343.6206304)]
+		public void ConvertKnownImperialTonsToGrams(double input, double expectation)
+		{
+			var result = Mass.ImperialTons.ToGrams(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromImperialTonsToKilogramsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.ImperialTons.ToKilograms(value);
+				var convertBack = Mass.Kilograms.ToImperialTons(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(42.195, 42872.09931682)]
+		[TestCase(12.0, 12192.5629056)]
+		[TestCase(25.0, 25401.17272)]
+		public void ConvertKnownImperialTonsToKilograms(double input, double expectation)
+		{
+			var result = Mass.ImperialTons.ToKilograms(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromImperialTonsToTonnesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.ImperialTons.ToTonnes(value);
+				var convertBack = Mass.Tonnes.ToImperialTons(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(90.9, 92.35866400992)]
+		[TestCase(36.6, 37.18731686208)]
+		[TestCase(2.5, 2.540117272)]
+		public void ConvertKnownImperialTonsToTonnes(double input, double expectation)
+		{
+			var result = Mass.ImperialTons.ToTonnes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromImperialTonsToOuncesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.ImperialTons.ToOunces(value);
+				var convertBack = Mass.Ounces.ToImperialTons(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5.555, 199091.2)]
+		[TestCase(9.09, 325785.6)]
+		[TestCase(2.5, 89600.0)]
+		public void ConvertKnownImperialTonsToOunces(double input, double expectation)
+		{
+			var result = Mass.ImperialTons.ToOunces(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromImperialTonsToPoundsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.ImperialTons.ToPounds(value);
+				var convertBack = Mass.Pounds.ToImperialTons(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7, 15008.0)]
+		[TestCase(36.6, 81984.0)]
+		[TestCase(123.4, 276416.0)]
+		public void ConvertKnownImperialTonsToPounds(double input, double expectation)
+		{
+			var result = Mass.ImperialTons.ToPounds(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromImperialTonsToStonesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.ImperialTons.ToStones(value);
+				var convertBack = Mass.Stones.ToImperialTons(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(333.0, 53280.0)]
+		[TestCase(98.76, 15801.6)]
+		[TestCase(2.5, 400.0)]
+		public void ConvertKnownImperialTonsToStones(double input, double expectation)
+		{
+			var result = Mass.ImperialTons.ToStones(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromImperialTonsToCaratsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.ImperialTons.ToCarats(value);
+				var convertBack = Mass.Carats.ToImperialTons(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.045, 228610.55448)]
+		[TestCase(0.033, 167647.739952)]
+		[TestCase(0.0713, 362220.7229872)]
+		public void ConvertKnownImperialTonsToCarats(double input, double expectation)
+		{
+			var result = Mass.ImperialTons.ToCarats(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromImperialTonsToUSTonsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.ImperialTons.ToUSTons(value);
+				var convertBack = Mass.USTons.ToImperialTons(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(123.4, 138.208)]
+		[TestCase(2.5, 2.8)]
+		[TestCase(1.1, 1.232)]
+		public void ConvertKnownImperialTonsToUSTons(double input, double expectation)
+		{
+			var result = Mass.ImperialTons.ToUSTons(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromImperialTonsToAtomicMassUnitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.ImperialTons.ToAtomicMassUnits(value);
+				var convertBack = Mass.AtomicMassUnits.ToImperialTons(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(8.1e-25, 495620.9772669)]
+		[TestCase(6.7e-25, 409958.0923072)]
+		[TestCase(3.33e-25, 203755.2906542)]
+		public void ConvertKnownImperialTonsToAtomicMassUnits(double input, double expectation)
+		{
+			var result = Mass.ImperialTons.ToAtomicMassUnits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 	}
 	public class KilogramsTests
 	{
@@ -435,6 +961,66 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownKilogramsToCarats(double input, double expectation)
 		{
 			var result = Mass.Kilograms.ToCarats(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilogramsToUSTonsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.Kilograms.ToUSTons(value);
+				var convertBack = Mass.USTons.ToKilograms(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1700.0, 1.873929228571)]
+		[TestCase(6700.0, 7.385485783193)]
+		[TestCase(8125.0, 8.956279401261)]
+		public void ConvertKnownKilogramsToUSTons(double input, double expectation)
+		{
+			var result = Mass.Kilograms.ToUSTons(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilogramsToImperialTonsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.Kilograms.ToImperialTons(value);
+				var convertBack = Mass.ImperialTons.ToKilograms(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4219.5, 4.152859443255)]
+		[TestCase(1700.0, 1.673151096939)]
+		[TestCase(1999.0, 1.967428848695)]
+		public void ConvertKnownKilogramsToImperialTons(double input, double expectation)
+		{
+			var result = Mass.Kilograms.ToImperialTons(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilogramsToAtomicMassUnitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.Kilograms.ToAtomicMassUnits(value);
+				var convertBack = Mass.AtomicMassUnits.ToKilograms(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7e-22, 403483.4304957)]
+		[TestCase(1.5e-21, 903321.1130501)]
+		[TestCase(9.876e-22, 594746.6208322)]
+		public void ConvertKnownKilogramsToAtomicMassUnits(double input, double expectation)
+		{
+			var result = Mass.Kilograms.ToAtomicMassUnits(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -581,6 +1167,66 @@ namespace PutridParrot.Units.Tests
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
+		[Property]
+		public void FromMilligramsToUSTonsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.Milligrams.ToUSTons(value);
+				var convertBack = Mass.USTons.ToMilligrams(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.2e+9, 1.322773573109)]
+		[TestCase(7.0e+9, 7.716179176471)]
+		[TestCase(5.555e+9, 6.123339332185)]
+		public void ConvertKnownMilligramsToUSTons(double input, double expectation)
+		{
+			var result = Mass.Milligrams.ToUSTons(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMilligramsToImperialTonsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.Milligrams.ToImperialTons(value);
+				var convertBack = Mass.ImperialTons.ToMilligrams(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7e+9, 6.594183734994)]
+		[TestCase(5.08e+9, 4.999769160264)]
+		[TestCase(1.5e+9, 1.476309791417)]
+		public void ConvertKnownMilligramsToImperialTons(double input, double expectation)
+		{
+			var result = Mass.Milligrams.ToImperialTons(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMilligramsToAtomicMassUnitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.Milligrams.ToAtomicMassUnits(value);
+				var convertBack = Mass.AtomicMassUnits.ToMilligrams(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.999e-16, 120382.5936658)]
+		[TestCase(3.33e-16, 200537.2870971)]
+		[TestCase(9.09e-16, 547412.5945084)]
+		public void ConvertKnownMilligramsToAtomicMassUnits(double input, double expectation)
+		{
+			var result = Mass.Milligrams.ToAtomicMassUnits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 	}
 	public class OuncesTests
 	{
@@ -721,6 +1367,66 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownOuncesToCarats(double input, double expectation)
 		{
 			var result = Mass.Ounces.ToCarats(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromOuncesToUSTonsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.Ounces.ToUSTons(value);
+				var convertBack = Mass.USTons.ToOunces(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(67000.0, 2.09375)]
+		[TestCase(78900.0, 2.465625)]
+		[TestCase(123400.0, 3.85625)]
+		public void ConvertKnownOuncesToUSTons(double input, double expectation)
+		{
+			var result = Mass.Ounces.ToUSTons(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromOuncesToImperialTonsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.Ounces.ToImperialTons(value);
+				var convertBack = Mass.ImperialTons.ToOunces(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(98760.0, 2.755580357143)]
+		[TestCase(67000.0, 1.869419642857)]
+		[TestCase(81250.0, 2.267020089286)]
+		public void ConvertKnownOuncesToImperialTons(double input, double expectation)
+		{
+			var result = Mass.Ounces.ToImperialTons(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromOuncesToAtomicMassUnitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.Ounces.ToAtomicMassUnits(value);
+				var convertBack = Mass.AtomicMassUnits.ToOunces(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(8.125e-21, 138713.9150785)]
+		[TestCase(7.89e-21, 134701.8818423)]
+		[TestCase(4.5e-20, 768261.6835114)]
+		public void ConvertKnownOuncesToAtomicMassUnits(double input, double expectation)
+		{
+			var result = Mass.Ounces.ToAtomicMassUnits(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -867,6 +1573,66 @@ namespace PutridParrot.Units.Tests
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
+		[Property]
+		public void FromPoundsToUSTonsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.Pounds.ToUSTons(value);
+				var convertBack = Mass.USTons.ToPounds(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7130.0, 3.565)]
+		[TestCase(4219.5, 2.10975)]
+		[TestCase(3300.0, 1.65)]
+		public void ConvertKnownPoundsToUSTons(double input, double expectation)
+		{
+			var result = Mass.Pounds.ToUSTons(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPoundsToImperialTonsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.Pounds.ToImperialTons(value);
+				var convertBack = Mass.ImperialTons.ToPounds(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2500.0, 1.116071428571)]
+		[TestCase(19990.0, 8.924107142857)]
+		[TestCase(9876.0, 4.408928571429)]
+		public void ConvertKnownPoundsToImperialTons(double input, double expectation)
+		{
+			var result = Mass.Pounds.ToImperialTons(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromPoundsToAtomicMassUnitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.Pounds.ToAtomicMassUnits(value);
+				var convertBack = Mass.AtomicMassUnits.ToPounds(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5e-21, 682899.2742324)]
+		[TestCase(4.2195e-22, 115259.7395049)]
+		[TestCase(1.5e-21, 409739.5645394)]
+		public void ConvertKnownPoundsToAtomicMassUnits(double input, double expectation)
+		{
+			var result = Mass.Pounds.ToAtomicMassUnits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 	}
 	public class StonesTests
 	{
@@ -1010,6 +1776,66 @@ namespace PutridParrot.Units.Tests
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
+		[Property]
+		public void FromStonesToUSTonsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.Stones.ToUSTons(value);
+				var convertBack = Mass.USTons.ToStones(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1200.0, 8.4)]
+		[TestCase(330.0, 2.31)]
+		[TestCase(150.0, 1.05)]
+		public void ConvertKnownStonesToUSTons(double input, double expectation)
+		{
+			var result = Mass.Stones.ToUSTons(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromStonesToImperialTonsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.Stones.ToImperialTons(value);
+				var convertBack = Mass.ImperialTons.ToStones(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1500.0, 9.375)]
+		[TestCase(250.0, 1.5625)]
+		[TestCase(713.0, 4.45625)]
+		public void ConvertKnownStonesToImperialTons(double input, double expectation)
+		{
+			var result = Mass.Stones.ToImperialTons(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromStonesToAtomicMassUnitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.Stones.ToAtomicMassUnits(value);
+				var convertBack = Mass.AtomicMassUnits.ToStones(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.7e-22, 650120.1090692)]
+		[TestCase(6.7e-23, 256223.807692)]
+		[TestCase(5.555e-23, 212436.3062282)]
+		public void ConvertKnownStonesToAtomicMassUnits(double input, double expectation)
+		{
+			var result = Mass.Stones.ToAtomicMassUnits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 	}
 	public class TonnesTests
 	{
@@ -1150,6 +1976,269 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownTonnesToCarats(double input, double expectation)
 		{
 			var result = Mass.Tonnes.ToCarats(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTonnesToUSTonsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.Tonnes.ToUSTons(value);
+				var convertBack = Mass.USTons.ToTonnes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(71.3, 78.59479646891)]
+		[TestCase(19.99, 22.03520310538)]
+		[TestCase(123.4, 136.0252157681)]
+		public void ConvertKnownTonnesToUSTons(double input, double expectation)
+		{
+			var result = Mass.Tonnes.ToUSTons(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTonnesToImperialTonsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.Tonnes.ToImperialTons(value);
+				var convertBack = Mass.ImperialTons.ToTonnes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(42.195, 41.52859443255)]
+		[TestCase(55.55, 54.67267260879)]
+		[TestCase(12.0, 11.81047833133)]
+		public void ConvertKnownTonnesToImperialTons(double input, double expectation)
+		{
+			var result = Mass.Tonnes.ToImperialTons(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTonnesToAtomicMassUnitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.Tonnes.ToAtomicMassUnits(value);
+				var convertBack = Mass.AtomicMassUnits.ToTonnes(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5.08e-25, 305924.7502863)]
+		[TestCase(3.3e-25, 198730.644871)]
+		[TestCase(7.0e-25, 421549.8527567)]
+		public void ConvertKnownTonnesToAtomicMassUnits(double input, double expectation)
+		{
+			var result = Mass.Tonnes.ToAtomicMassUnits(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class USTonsTests
+	{
+		[Property]
+		public void FromUSTonsToMilligramsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.USTons.ToMilligrams(value);
+				var convertBack = Mass.Milligrams.ToUSTons(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.0008125, 737087.60125)]
+		[TestCase(0.0007, 635029.318)]
+		[TestCase(0.00012, 108862.1688)]
+		public void ConvertKnownUSTonsToMilligrams(double input, double expectation)
+		{
+			var result = Mass.USTons.ToMilligrams(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromUSTonsToGramsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.USTons.ToGrams(value);
+				var convertBack = Mass.Grams.ToUSTons(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.7, 635029.318)]
+		[TestCase(0.42195, 382786.601043)]
+		[TestCase(0.366, 332029.61484)]
+		public void ConvertKnownUSTonsToGrams(double input, double expectation)
+		{
+			var result = Mass.USTons.ToGrams(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromUSTonsToKilogramsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.USTons.ToKilograms(value);
+				var convertBack = Mass.Kilograms.ToUSTons(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5, 2267.96185)]
+		[TestCase(25.0, 22679.6185)]
+		[TestCase(7.89, 7157.6875986)]
+		public void ConvertKnownUSTonsToKilograms(double input, double expectation)
+		{
+			var result = Mass.USTons.ToKilograms(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromUSTonsToTonnesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.USTons.ToTonnes(value);
+				var convertBack = Mass.Tonnes.ToUSTons(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7, 6.078137758)]
+		[TestCase(36.6, 33.202961484)]
+		[TestCase(19.99, 18.1346229526)]
+		public void ConvertKnownUSTonsToTonnes(double input, double expectation)
+		{
+			var result = Mass.USTons.ToTonnes(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromUSTonsToOuncesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.USTons.ToOunces(value);
+				var convertBack = Mass.Ounces.ToUSTons(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(12.0, 384000.0)]
+		[TestCase(15.0, 480000.0)]
+		[TestCase(8.1, 259200.0)]
+		public void ConvertKnownUSTonsToOunces(double input, double expectation)
+		{
+			var result = Mass.USTons.ToOunces(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromUSTonsToPoundsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.USTons.ToPounds(value);
+				var convertBack = Mass.Pounds.ToUSTons(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7, 13400.0)]
+		[TestCase(36.6, 73200.0)]
+		[TestCase(71.3, 142600.0)]
+		public void ConvertKnownUSTonsToPounds(double input, double expectation)
+		{
+			var result = Mass.USTons.ToPounds(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromUSTonsToStonesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.USTons.ToStones(value);
+				var convertBack = Mass.Stones.ToUSTons(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(8.1, 1157.142857143)]
+		[TestCase(0.7, 100.0)]
+		[TestCase(19.99, 2855.714285714)]
+		public void ConvertKnownUSTonsToStones(double input, double expectation)
+		{
+			var result = Mass.USTons.ToStones(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromUSTonsToCaratsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.USTons.ToCarats(value);
+				var convertBack = Mass.Carats.ToUSTons(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.15, 680388.555)]
+		[TestCase(0.1999, 906731.14763)]
+		[TestCase(0.0508, 230424.92396)]
+		public void ConvertKnownUSTonsToCarats(double input, double expectation)
+		{
+			var result = Mass.USTons.ToCarats(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromUSTonsToImperialTonsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.USTons.ToImperialTons(value);
+				var convertBack = Mass.ImperialTons.ToUSTons(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7, 5.982142857143)]
+		[TestCase(812.5, 725.4464285714)]
+		[TestCase(55.55, 49.59821428571)]
+		public void ConvertKnownUSTonsToImperialTons(double input, double expectation)
+		{
+			var result = Mass.USTons.ToImperialTons(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromUSTonsToAtomicMassUnitsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Mass.USTons.ToAtomicMassUnits(value);
+				var convertBack = Mass.AtomicMassUnits.ToUSTons(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.1e-24, 600951.3613245)]
+		[TestCase(4.5e-25, 245843.7387237)]
+		[TestCase(2.5e-25, 136579.8548465)]
+		public void ConvertKnownUSTonsToAtomicMassUnits(double input, double expectation)
+		{
+			var result = Mass.USTons.ToAtomicMassUnits(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 

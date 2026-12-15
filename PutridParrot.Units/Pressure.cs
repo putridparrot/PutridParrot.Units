@@ -40,6 +40,36 @@ namespace PutridParrot.Units
 			/// <param name="value">The Atmospheres input value</param>
 			/// <returns>The value in Psi</returns>
 			public static double ToPsi(double value) => value * 14.69596432068;
+			/// <summary>
+			/// Converts the supplied Atmospheres value to Kilopascals
+			/// </summary>
+			/// <param name="value">The Atmospheres input value</param>
+			/// <returns>The value in Kilopascals</returns>
+			public static double ToKilopascals(double value) => value * 101.325;
+			/// <summary>
+			/// Converts the supplied Atmospheres value to Hectopascals
+			/// </summary>
+			/// <param name="value">The Atmospheres input value</param>
+			/// <returns>The value in Hectopascals</returns>
+			public static double ToHectopascals(double value) => value * 1013.25;
+			/// <summary>
+			/// Converts the supplied Atmospheres value to Megapascals
+			/// </summary>
+			/// <param name="value">The Atmospheres input value</param>
+			/// <returns>The value in Megapascals</returns>
+			public static double ToMegapascals(double value) => value * 0.101325;
+			/// <summary>
+			/// Converts the supplied Atmospheres value to Millimetres Of Mercury
+			/// </summary>
+			/// <param name="value">The Atmospheres input value</param>
+			/// <returns>The value in Millimetres Of Mercury</returns>
+			public static double ToMillimetresOfMercury(double value) => value * 759.99989172561128;
+			/// <summary>
+			/// Converts the supplied Atmospheres value to Inches Of Mercury
+			/// </summary>
+			/// <param name="value">The Atmospheres input value</param>
+			/// <returns>The value in Inches Of Mercury</returns>
+			public static double ToInchesOfMercury(double value) => value * 29.921255579748476;
 		}
 		/// <summary>
 		/// Bars conversion functions
@@ -70,6 +100,336 @@ namespace PutridParrot.Units
 			/// <param name="value">The Bars input value</param>
 			/// <returns>The value in Psi</returns>
 			public static double ToPsi(double value) => value * 14.50378911491;
+			/// <summary>
+			/// Converts the supplied Bars value to Kilopascals
+			/// </summary>
+			/// <param name="value">The Bars input value</param>
+			/// <returns>The value in Kilopascals</returns>
+			public static double ToKilopascals(double value) => value * 100.0;
+			/// <summary>
+			/// Converts the supplied Bars value to Hectopascals
+			/// </summary>
+			/// <param name="value">The Bars input value</param>
+			/// <returns>The value in Hectopascals</returns>
+			public static double ToHectopascals(double value) => value * 1000.0;
+			/// <summary>
+			/// Converts the supplied Bars value to Megapascals
+			/// </summary>
+			/// <param name="value">The Bars input value</param>
+			/// <returns>The value in Megapascals</returns>
+			public static double ToMegapascals(double value) => value / 10.0;
+			/// <summary>
+			/// Converts the supplied Bars value to Millimetres Of Mercury
+			/// </summary>
+			/// <param name="value">The Bars input value</param>
+			/// <returns>The value in Millimetres Of Mercury</returns>
+			public static double ToMillimetresOfMercury(double value) => value / 0.00133322387415;
+			/// <summary>
+			/// Converts the supplied Bars value to Inches Of Mercury
+			/// </summary>
+			/// <param name="value">The Bars input value</param>
+			/// <returns>The value in Inches Of Mercury</returns>
+			public static double ToInchesOfMercury(double value) => value / 0.03386388640341;
+		}
+		/// <summary>
+		/// Hectopascals conversion functions
+		/// </summary>
+		public static class Hectopascals
+		{
+			/// <summary>
+			/// Converts the supplied Hectopascals value to Pascals
+			/// </summary>
+			/// <param name="value">The Hectopascals input value</param>
+			/// <returns>The value in Pascals</returns>
+			public static double ToPascals(double value) => value * 100.0;
+			/// <summary>
+			/// Converts the supplied Hectopascals value to Bars
+			/// </summary>
+			/// <param name="value">The Hectopascals input value</param>
+			/// <returns>The value in Bars</returns>
+			public static double ToBars(double value) => value / 1000.0;
+			/// <summary>
+			/// Converts the supplied Hectopascals value to Atmospheres
+			/// </summary>
+			/// <param name="value">The Hectopascals input value</param>
+			/// <returns>The value in Atmospheres</returns>
+			public static double ToAtmospheres(double value) => value / 1013.25;
+			/// <summary>
+			/// Converts the supplied Hectopascals value to Torrs
+			/// </summary>
+			/// <param name="value">The Hectopascals input value</param>
+			/// <returns>The value in Torrs</returns>
+			public static double ToTorrs(double value) => value / 1.3332236842105263;
+			/// <summary>
+			/// Converts the supplied Hectopascals value to Psi
+			/// </summary>
+			/// <param name="value">The Hectopascals input value</param>
+			/// <returns>The value in Psi</returns>
+			public static double ToPsi(double value) => value / 68.947572931683613;
+			/// <summary>
+			/// Converts the supplied Hectopascals value to Kilopascals
+			/// </summary>
+			/// <param name="value">The Hectopascals input value</param>
+			/// <returns>The value in Kilopascals</returns>
+			public static double ToKilopascals(double value) => value / 10.0;
+			/// <summary>
+			/// Converts the supplied Hectopascals value to Megapascals
+			/// </summary>
+			/// <param name="value">The Hectopascals input value</param>
+			/// <returns>The value in Megapascals</returns>
+			public static double ToMegapascals(double value) => value / 10000.0;
+			/// <summary>
+			/// Converts the supplied Hectopascals value to Millimetres Of Mercury
+			/// </summary>
+			/// <param name="value">The Hectopascals input value</param>
+			/// <returns>The value in Millimetres Of Mercury</returns>
+			public static double ToMillimetresOfMercury(double value) => value / 1.33322387415;
+			/// <summary>
+			/// Converts the supplied Hectopascals value to Inches Of Mercury
+			/// </summary>
+			/// <param name="value">The Hectopascals input value</param>
+			/// <returns>The value in Inches Of Mercury</returns>
+			public static double ToInchesOfMercury(double value) => value / 33.86388640341;
+		}
+		/// <summary>
+		/// Inches Of Mercury conversion functions
+		/// </summary>
+		public static class InchesOfMercury
+		{
+			/// <summary>
+			/// Converts the supplied Inches Of Mercury value to Pascals
+			/// </summary>
+			/// <param name="value">The Inches Of Mercury input value</param>
+			/// <returns>The value in Pascals</returns>
+			public static double ToPascals(double value) => value * 3386.388640341;
+			/// <summary>
+			/// Converts the supplied Inches Of Mercury value to Bars
+			/// </summary>
+			/// <param name="value">The Inches Of Mercury input value</param>
+			/// <returns>The value in Bars</returns>
+			public static double ToBars(double value) => value * 0.03386388640341;
+			/// <summary>
+			/// Converts the supplied Inches Of Mercury value to Atmospheres
+			/// </summary>
+			/// <param name="value">The Inches Of Mercury input value</param>
+			/// <returns>The value in Atmospheres</returns>
+			public static double ToAtmospheres(double value) => value / 29.921255579748476;
+			/// <summary>
+			/// Converts the supplied Inches Of Mercury value to Torrs
+			/// </summary>
+			/// <param name="value">The Inches Of Mercury input value</param>
+			/// <returns>The value in Torrs</returns>
+			public static double ToTorrs(double value) => value * 25.40000361864456;
+			/// <summary>
+			/// Converts the supplied Inches Of Mercury value to Psi
+			/// </summary>
+			/// <param name="value">The Inches Of Mercury input value</param>
+			/// <returns>The value in Psi</returns>
+			public static double ToPsi(double value) => value / 2.0360206773177925;
+			/// <summary>
+			/// Converts the supplied Inches Of Mercury value to Kilopascals
+			/// </summary>
+			/// <param name="value">The Inches Of Mercury input value</param>
+			/// <returns>The value in Kilopascals</returns>
+			public static double ToKilopascals(double value) => value * 3.386388640341;
+			/// <summary>
+			/// Converts the supplied Inches Of Mercury value to Hectopascals
+			/// </summary>
+			/// <param name="value">The Inches Of Mercury input value</param>
+			/// <returns>The value in Hectopascals</returns>
+			public static double ToHectopascals(double value) => value * 33.86388640341;
+			/// <summary>
+			/// Converts the supplied Inches Of Mercury value to Megapascals
+			/// </summary>
+			/// <param name="value">The Inches Of Mercury input value</param>
+			/// <returns>The value in Megapascals</returns>
+			public static double ToMegapascals(double value) => value * 0.003386388640341;
+			/// <summary>
+			/// Converts the supplied Inches Of Mercury value to Millimetres Of Mercury
+			/// </summary>
+			/// <param name="value">The Inches Of Mercury input value</param>
+			/// <returns>The value in Millimetres Of Mercury</returns>
+			public static double ToMillimetresOfMercury(double value) => value * 25.4;
+		}
+		/// <summary>
+		/// Kilopascals conversion functions
+		/// </summary>
+		public static class Kilopascals
+		{
+			/// <summary>
+			/// Converts the supplied Kilopascals value to Pascals
+			/// </summary>
+			/// <param name="value">The Kilopascals input value</param>
+			/// <returns>The value in Pascals</returns>
+			public static double ToPascals(double value) => value * 1000.0;
+			/// <summary>
+			/// Converts the supplied Kilopascals value to Bars
+			/// </summary>
+			/// <param name="value">The Kilopascals input value</param>
+			/// <returns>The value in Bars</returns>
+			public static double ToBars(double value) => value / 100.0;
+			/// <summary>
+			/// Converts the supplied Kilopascals value to Atmospheres
+			/// </summary>
+			/// <param name="value">The Kilopascals input value</param>
+			/// <returns>The value in Atmospheres</returns>
+			public static double ToAtmospheres(double value) => value / 101.325;
+			/// <summary>
+			/// Converts the supplied Kilopascals value to Torrs
+			/// </summary>
+			/// <param name="value">The Kilopascals input value</param>
+			/// <returns>The value in Torrs</returns>
+			public static double ToTorrs(double value) => value * 7.5006168270416975;
+			/// <summary>
+			/// Converts the supplied Kilopascals value to Psi
+			/// </summary>
+			/// <param name="value">The Kilopascals input value</param>
+			/// <returns>The value in Psi</returns>
+			public static double ToPsi(double value) => value / 6.8947572931683613;
+			/// <summary>
+			/// Converts the supplied Kilopascals value to Hectopascals
+			/// </summary>
+			/// <param name="value">The Kilopascals input value</param>
+			/// <returns>The value in Hectopascals</returns>
+			public static double ToHectopascals(double value) => value * 10.0;
+			/// <summary>
+			/// Converts the supplied Kilopascals value to Megapascals
+			/// </summary>
+			/// <param name="value">The Kilopascals input value</param>
+			/// <returns>The value in Megapascals</returns>
+			public static double ToMegapascals(double value) => value / 1000.0;
+			/// <summary>
+			/// Converts the supplied Kilopascals value to Millimetres Of Mercury
+			/// </summary>
+			/// <param name="value">The Kilopascals input value</param>
+			/// <returns>The value in Millimetres Of Mercury</returns>
+			public static double ToMillimetresOfMercury(double value) => value / 0.133322387415;
+			/// <summary>
+			/// Converts the supplied Kilopascals value to Inches Of Mercury
+			/// </summary>
+			/// <param name="value">The Kilopascals input value</param>
+			/// <returns>The value in Inches Of Mercury</returns>
+			public static double ToInchesOfMercury(double value) => value / 3.386388640341;
+		}
+		/// <summary>
+		/// Megapascals conversion functions
+		/// </summary>
+		public static class Megapascals
+		{
+			/// <summary>
+			/// Converts the supplied Megapascals value to Pascals
+			/// </summary>
+			/// <param name="value">The Megapascals input value</param>
+			/// <returns>The value in Pascals</returns>
+			public static double ToPascals(double value) => value * 1.0e+6;
+			/// <summary>
+			/// Converts the supplied Megapascals value to Bars
+			/// </summary>
+			/// <param name="value">The Megapascals input value</param>
+			/// <returns>The value in Bars</returns>
+			public static double ToBars(double value) => value * 10.0;
+			/// <summary>
+			/// Converts the supplied Megapascals value to Atmospheres
+			/// </summary>
+			/// <param name="value">The Megapascals input value</param>
+			/// <returns>The value in Atmospheres</returns>
+			public static double ToAtmospheres(double value) => value / 0.101325;
+			/// <summary>
+			/// Converts the supplied Megapascals value to Torrs
+			/// </summary>
+			/// <param name="value">The Megapascals input value</param>
+			/// <returns>The value in Torrs</returns>
+			public static double ToTorrs(double value) => value * 7500.6168270416975;
+			/// <summary>
+			/// Converts the supplied Megapascals value to Psi
+			/// </summary>
+			/// <param name="value">The Megapascals input value</param>
+			/// <returns>The value in Psi</returns>
+			public static double ToPsi(double value) => value * 145.03773773020922;
+			/// <summary>
+			/// Converts the supplied Megapascals value to Kilopascals
+			/// </summary>
+			/// <param name="value">The Megapascals input value</param>
+			/// <returns>The value in Kilopascals</returns>
+			public static double ToKilopascals(double value) => value * 1000.0;
+			/// <summary>
+			/// Converts the supplied Megapascals value to Hectopascals
+			/// </summary>
+			/// <param name="value">The Megapascals input value</param>
+			/// <returns>The value in Hectopascals</returns>
+			public static double ToHectopascals(double value) => value * 10000.0;
+			/// <summary>
+			/// Converts the supplied Megapascals value to Millimetres Of Mercury
+			/// </summary>
+			/// <param name="value">The Megapascals input value</param>
+			/// <returns>The value in Millimetres Of Mercury</returns>
+			public static double ToMillimetresOfMercury(double value) => value / 0.000133322387415;
+			/// <summary>
+			/// Converts the supplied Megapascals value to Inches Of Mercury
+			/// </summary>
+			/// <param name="value">The Megapascals input value</param>
+			/// <returns>The value in Inches Of Mercury</returns>
+			public static double ToInchesOfMercury(double value) => value / 0.003386388640341;
+		}
+		/// <summary>
+		/// Millimetres Of Mercury conversion functions
+		/// </summary>
+		public static class MillimetresOfMercury
+		{
+			/// <summary>
+			/// Converts the supplied Millimetres Of Mercury value to Pascals
+			/// </summary>
+			/// <param name="value">The Millimetres Of Mercury input value</param>
+			/// <returns>The value in Pascals</returns>
+			public static double ToPascals(double value) => value * 133.322387415;
+			/// <summary>
+			/// Converts the supplied Millimetres Of Mercury value to Bars
+			/// </summary>
+			/// <param name="value">The Millimetres Of Mercury input value</param>
+			/// <returns>The value in Bars</returns>
+			public static double ToBars(double value) => value * 0.00133322387415;
+			/// <summary>
+			/// Converts the supplied Millimetres Of Mercury value to Atmospheres
+			/// </summary>
+			/// <param name="value">The Millimetres Of Mercury input value</param>
+			/// <returns>The value in Atmospheres</returns>
+			public static double ToAtmospheres(double value) => value / 759.99989172561128;
+			/// <summary>
+			/// Converts the supplied Millimetres Of Mercury value to Torrs
+			/// </summary>
+			/// <param name="value">The Millimetres Of Mercury input value</param>
+			/// <returns>The value in Torrs</returns>
+			public static double ToTorrs(double value) => value * 1.0000001424663212;
+			/// <summary>
+			/// Converts the supplied Millimetres Of Mercury value to Psi
+			/// </summary>
+			/// <param name="value">The Millimetres Of Mercury input value</param>
+			/// <returns>The value in Psi</returns>
+			public static double ToPsi(double value) => value / 51.71492520387193;
+			/// <summary>
+			/// Converts the supplied Millimetres Of Mercury value to Kilopascals
+			/// </summary>
+			/// <param name="value">The Millimetres Of Mercury input value</param>
+			/// <returns>The value in Kilopascals</returns>
+			public static double ToKilopascals(double value) => value * 0.133322387415;
+			/// <summary>
+			/// Converts the supplied Millimetres Of Mercury value to Hectopascals
+			/// </summary>
+			/// <param name="value">The Millimetres Of Mercury input value</param>
+			/// <returns>The value in Hectopascals</returns>
+			public static double ToHectopascals(double value) => value * 1.33322387415;
+			/// <summary>
+			/// Converts the supplied Millimetres Of Mercury value to Megapascals
+			/// </summary>
+			/// <param name="value">The Millimetres Of Mercury input value</param>
+			/// <returns>The value in Megapascals</returns>
+			public static double ToMegapascals(double value) => value * 0.000133322387415;
+			/// <summary>
+			/// Converts the supplied Millimetres Of Mercury value to Inches Of Mercury
+			/// </summary>
+			/// <param name="value">The Millimetres Of Mercury input value</param>
+			/// <returns>The value in Inches Of Mercury</returns>
+			public static double ToInchesOfMercury(double value) => value / 25.4;
 		}
 		/// <summary>
 		/// Pascals conversion functions
@@ -100,6 +460,36 @@ namespace PutridParrot.Units
 			/// <param name="value">The Pascals input value</param>
 			/// <returns>The value in Psi</returns>
 			public static double ToPsi(double value) => value * 0.0001450378911491;
+			/// <summary>
+			/// Converts the supplied Pascals value to Kilopascals
+			/// </summary>
+			/// <param name="value">The Pascals input value</param>
+			/// <returns>The value in Kilopascals</returns>
+			public static double ToKilopascals(double value) => value / 1000.0;
+			/// <summary>
+			/// Converts the supplied Pascals value to Hectopascals
+			/// </summary>
+			/// <param name="value">The Pascals input value</param>
+			/// <returns>The value in Hectopascals</returns>
+			public static double ToHectopascals(double value) => value / 100.0;
+			/// <summary>
+			/// Converts the supplied Pascals value to Megapascals
+			/// </summary>
+			/// <param name="value">The Pascals input value</param>
+			/// <returns>The value in Megapascals</returns>
+			public static double ToMegapascals(double value) => value / 1.0e+6;
+			/// <summary>
+			/// Converts the supplied Pascals value to Millimetres Of Mercury
+			/// </summary>
+			/// <param name="value">The Pascals input value</param>
+			/// <returns>The value in Millimetres Of Mercury</returns>
+			public static double ToMillimetresOfMercury(double value) => value / 133.322387415;
+			/// <summary>
+			/// Converts the supplied Pascals value to Inches Of Mercury
+			/// </summary>
+			/// <param name="value">The Pascals input value</param>
+			/// <returns>The value in Inches Of Mercury</returns>
+			public static double ToInchesOfMercury(double value) => value / 3386.388640341;
 		}
 		/// <summary>
 		/// Psi conversion functions
@@ -130,6 +520,36 @@ namespace PutridParrot.Units
 			/// <param name="value">The Psi input value</param>
 			/// <returns>The value in Torrs</returns>
 			public static double ToTorrs(double value) => value / 0.01933679515879;
+			/// <summary>
+			/// Converts the supplied Psi value to Kilopascals
+			/// </summary>
+			/// <param name="value">The Psi input value</param>
+			/// <returns>The value in Kilopascals</returns>
+			public static double ToKilopascals(double value) => value * 6.8947572931683613;
+			/// <summary>
+			/// Converts the supplied Psi value to Hectopascals
+			/// </summary>
+			/// <param name="value">The Psi input value</param>
+			/// <returns>The value in Hectopascals</returns>
+			public static double ToHectopascals(double value) => value * 68.947572931683613;
+			/// <summary>
+			/// Converts the supplied Psi value to Megapascals
+			/// </summary>
+			/// <param name="value">The Psi input value</param>
+			/// <returns>The value in Megapascals</returns>
+			public static double ToMegapascals(double value) => value / 145.03773773020922;
+			/// <summary>
+			/// Converts the supplied Psi value to Millimetres Of Mercury
+			/// </summary>
+			/// <param name="value">The Psi input value</param>
+			/// <returns>The value in Millimetres Of Mercury</returns>
+			public static double ToMillimetresOfMercury(double value) => value * 51.71492520387193;
+			/// <summary>
+			/// Converts the supplied Psi value to Inches Of Mercury
+			/// </summary>
+			/// <param name="value">The Psi input value</param>
+			/// <returns>The value in Inches Of Mercury</returns>
+			public static double ToInchesOfMercury(double value) => value * 2.0360206773177925;
 		}
 		/// <summary>
 		/// Torrs conversion functions
@@ -160,6 +580,36 @@ namespace PutridParrot.Units
 			/// <param name="value">The Torrs input value</param>
 			/// <returns>The value in Psi</returns>
 			public static double ToPsi(double value) => value * 0.01933679515879;
+			/// <summary>
+			/// Converts the supplied Torrs value to Kilopascals
+			/// </summary>
+			/// <param name="value">The Torrs input value</param>
+			/// <returns>The value in Kilopascals</returns>
+			public static double ToKilopascals(double value) => value / 7.5006168270416975;
+			/// <summary>
+			/// Converts the supplied Torrs value to Hectopascals
+			/// </summary>
+			/// <param name="value">The Torrs input value</param>
+			/// <returns>The value in Hectopascals</returns>
+			public static double ToHectopascals(double value) => value * 1.3332236842105263;
+			/// <summary>
+			/// Converts the supplied Torrs value to Megapascals
+			/// </summary>
+			/// <param name="value">The Torrs input value</param>
+			/// <returns>The value in Megapascals</returns>
+			public static double ToMegapascals(double value) => value / 7500.6168270416975;
+			/// <summary>
+			/// Converts the supplied Torrs value to Millimetres Of Mercury
+			/// </summary>
+			/// <param name="value">The Torrs input value</param>
+			/// <returns>The value in Millimetres Of Mercury</returns>
+			public static double ToMillimetresOfMercury(double value) => value / 1.0000001424663212;
+			/// <summary>
+			/// Converts the supplied Torrs value to Inches Of Mercury
+			/// </summary>
+			/// <param name="value">The Torrs input value</param>
+			/// <returns>The value in Inches Of Mercury</returns>
+			public static double ToInchesOfMercury(double value) => value / 25.40000361864456;
 		}
 	}
 }

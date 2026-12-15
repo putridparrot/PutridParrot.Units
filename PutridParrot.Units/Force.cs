@@ -34,6 +34,18 @@ namespace PutridParrot.Units
 			/// <param name="value">The Dynes input value</param>
 			/// <returns>The value in Kilogram-force</returns>
 			public static double ToKilogramforce(double value) => value / 980665.0;
+			/// <summary>
+			/// Converts the supplied Dynes value to Pounds Force
+			/// </summary>
+			/// <param name="value">The Dynes input value</param>
+			/// <returns>The value in Pounds Force</returns>
+			public static double ToPoundsForce(double value) => value / 444822.16152605;
+			/// <summary>
+			/// Converts the supplied Dynes value to Kilonewtons
+			/// </summary>
+			/// <param name="value">The Dynes input value</param>
+			/// <returns>The value in Kilonewtons</returns>
+			public static double ToKilonewtons(double value) => value / 1.0e+8;
 		}
 		/// <summary>
 		/// Kilogram-force conversion functions
@@ -58,6 +70,54 @@ namespace PutridParrot.Units
 			/// <param name="value">The Kilogram-force input value</param>
 			/// <returns>The value in Poundals</returns>
 			public static double ToPoundals(double value) => value * 70.93163528397;
+			/// <summary>
+			/// Converts the supplied Kilogram-force value to Pounds Force
+			/// </summary>
+			/// <param name="value">The Kilogram-force input value</param>
+			/// <returns>The value in Pounds Force</returns>
+			public static double ToPoundsForce(double value) => value / 0.45359237;
+			/// <summary>
+			/// Converts the supplied Kilogram-force value to Kilonewtons
+			/// </summary>
+			/// <param name="value">The Kilogram-force input value</param>
+			/// <returns>The value in Kilonewtons</returns>
+			public static double ToKilonewtons(double value) => value * 0.00980665;
+		}
+		/// <summary>
+		/// Kilonewtons conversion functions
+		/// </summary>
+		public static class Kilonewtons
+		{
+			/// <summary>
+			/// Converts the supplied Kilonewtons value to Newtons
+			/// </summary>
+			/// <param name="value">The Kilonewtons input value</param>
+			/// <returns>The value in Newtons</returns>
+			public static double ToNewtons(double value) => value * 1000.0;
+			/// <summary>
+			/// Converts the supplied Kilonewtons value to Dynes
+			/// </summary>
+			/// <param name="value">The Kilonewtons input value</param>
+			/// <returns>The value in Dynes</returns>
+			public static double ToDynes(double value) => value * 1.0e+8;
+			/// <summary>
+			/// Converts the supplied Kilonewtons value to Poundals
+			/// </summary>
+			/// <param name="value">The Kilonewtons input value</param>
+			/// <returns>The value in Poundals</returns>
+			public static double ToPoundals(double value) => value / 0.000138254954376;
+			/// <summary>
+			/// Converts the supplied Kilonewtons value to Kilogram-force
+			/// </summary>
+			/// <param name="value">The Kilonewtons input value</param>
+			/// <returns>The value in Kilogram-force</returns>
+			public static double ToKilogramforce(double value) => value / 0.00980665;
+			/// <summary>
+			/// Converts the supplied Kilonewtons value to Pounds Force
+			/// </summary>
+			/// <param name="value">The Kilonewtons input value</param>
+			/// <returns>The value in Pounds Force</returns>
+			public static double ToPoundsForce(double value) => value / 0.0044482216152605;
 		}
 		/// <summary>
 		/// Newtons conversion functions
@@ -82,6 +142,18 @@ namespace PutridParrot.Units
 			/// <param name="value">The Newtons input value</param>
 			/// <returns>The value in Kilogram-force</returns>
 			public static double ToKilogramforce(double value) => value / 9.80665;
+			/// <summary>
+			/// Converts the supplied Newtons value to Pounds Force
+			/// </summary>
+			/// <param name="value">The Newtons input value</param>
+			/// <returns>The value in Pounds Force</returns>
+			public static double ToPoundsForce(double value) => value / 4.4482216152605;
+			/// <summary>
+			/// Converts the supplied Newtons value to Kilonewtons
+			/// </summary>
+			/// <param name="value">The Newtons input value</param>
+			/// <returns>The value in Kilonewtons</returns>
+			public static double ToKilonewtons(double value) => value / 1000.0;
 		}
 		/// <summary>
 		/// Poundals conversion functions
@@ -106,6 +178,54 @@ namespace PutridParrot.Units
 			/// <param name="value">The Poundals input value</param>
 			/// <returns>The value in Kilogram-force</returns>
 			public static double ToKilogramforce(double value) => value / 70.93163528397;
+			/// <summary>
+			/// Converts the supplied Poundals value to Pounds Force
+			/// </summary>
+			/// <param name="value">The Poundals input value</param>
+			/// <returns>The value in Pounds Force</returns>
+			public static double ToPoundsForce(double value) => value / 32.174048556430446;
+			/// <summary>
+			/// Converts the supplied Poundals value to Kilonewtons
+			/// </summary>
+			/// <param name="value">The Poundals input value</param>
+			/// <returns>The value in Kilonewtons</returns>
+			public static double ToKilonewtons(double value) => value * 0.000138254954376;
+		}
+		/// <summary>
+		/// Pounds Force conversion functions
+		/// </summary>
+		public static class PoundsForce
+		{
+			/// <summary>
+			/// Converts the supplied Pounds Force value to Newtons
+			/// </summary>
+			/// <param name="value">The Pounds Force input value</param>
+			/// <returns>The value in Newtons</returns>
+			public static double ToNewtons(double value) => value * 4.4482216152605;
+			/// <summary>
+			/// Converts the supplied Pounds Force value to Dynes
+			/// </summary>
+			/// <param name="value">The Pounds Force input value</param>
+			/// <returns>The value in Dynes</returns>
+			public static double ToDynes(double value) => value * 444822.16152605;
+			/// <summary>
+			/// Converts the supplied Pounds Force value to Poundals
+			/// </summary>
+			/// <param name="value">The Pounds Force input value</param>
+			/// <returns>The value in Poundals</returns>
+			public static double ToPoundals(double value) => value * 32.174048556430446;
+			/// <summary>
+			/// Converts the supplied Pounds Force value to Kilogram-force
+			/// </summary>
+			/// <param name="value">The Pounds Force input value</param>
+			/// <returns>The value in Kilogram-force</returns>
+			public static double ToKilogramforce(double value) => value * 0.45359237;
+			/// <summary>
+			/// Converts the supplied Pounds Force value to Kilonewtons
+			/// </summary>
+			/// <param name="value">The Pounds Force input value</param>
+			/// <returns>The value in Kilonewtons</returns>
+			public static double ToKilonewtons(double value) => value * 0.0044482216152605;
 		}
 	}
 }

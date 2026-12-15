@@ -113,6 +113,26 @@ namespace PutridParrot.Units.Tests
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
+		[Property]
+		public void FromDegreesToTurnsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Angle.Degrees.ToTurns(value);
+				var convertBack = Angle.Turns.ToDegrees(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1100.0, 3.055555555556)]
+		[TestCase(2500.0, 6.944444444444)]
+		[TestCase(987.6, 2.743333333333)]
+		public void ConvertKnownDegreesToTurns(double input, double expectation)
+		{
+			var result = Angle.Degrees.ToTurns(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 	}
 	public class GradiansTests
 	{
@@ -213,6 +233,26 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownGradiansToSecondsOfArc(double input, double expectation)
 		{
 			var result = Angle.Gradians.ToSecondsOfArc(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromGradiansToTurnsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Angle.Gradians.ToTurns(value);
+				var convertBack = Angle.Turns.ToGradians(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2500.0, 6.25)]
+		[TestCase(3660.0, 9.15)]
+		[TestCase(789.0, 1.9725)]
+		public void ConvertKnownGradiansToTurns(double input, double expectation)
+		{
+			var result = Angle.Gradians.ToTurns(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -320,6 +360,26 @@ namespace PutridParrot.Units.Tests
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
+		[Property]
+		public void FromMilliradiansToTurnsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Angle.Milliradians.ToTurns(value);
+				var convertBack = Angle.Turns.ToMilliradians(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(17000.0, 2.705634032562)]
+		[TestCase(7130.0, 1.134774744245)]
+		[TestCase(8125.0, 1.293133912622)]
+		public void ConvertKnownMilliradiansToTurns(double input, double expectation)
+		{
+			var result = Angle.Milliradians.ToTurns(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 	}
 	public class MinuteOfArcTests
 	{
@@ -420,6 +480,26 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownMinuteOfArcToSecondsOfArc(double input, double expectation)
 		{
 			var result = Angle.MinuteOfArc.ToSecondsOfArc(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMinuteOfArcToTurnsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Angle.MinuteOfArc.ToTurns(value);
+				var convertBack = Angle.Turns.ToMinuteOfArc(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(81250.0, 3.761574074074)]
+		[TestCase(55550.0, 2.571759259259)]
+		[TestCase(78900.0, 3.652777777778)]
+		public void ConvertKnownMinuteOfArcToTurns(double input, double expectation)
+		{
+			var result = Angle.MinuteOfArc.ToTurns(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -527,6 +607,26 @@ namespace PutridParrot.Units.Tests
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
+		[Property]
+		public void FromRadiansToTurnsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Angle.Radians.ToTurns(value);
+				var convertBack = Angle.Turns.ToRadians(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.0, 1.114084601643)]
+		[TestCase(8.1, 1.289155039044)]
+		[TestCase(812.5, 129.3133912622)]
+		public void ConvertKnownRadiansToTurns(double input, double expectation)
+		{
+			var result = Angle.Radians.ToTurns(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
 	}
 	public class SecondsOfArcTests
 	{
@@ -627,6 +727,149 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownSecondsOfArcToMinuteOfArc(double input, double expectation)
 		{
 			var result = Angle.SecondsOfArc.ToMinuteOfArc(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromSecondsOfArcToTurnsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Angle.SecondsOfArc.ToTurns(value);
+				var convertBack = Angle.Turns.ToSecondsOfArc(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.2e+7, 9.259259259259)]
+		[TestCase(5.555e+6, 4.286265432099)]
+		[TestCase(1.1e+7, 8.487654320988)]
+		public void ConvertKnownSecondsOfArcToTurns(double input, double expectation)
+		{
+			var result = Angle.SecondsOfArc.ToTurns(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class TurnsTests
+	{
+		[Property]
+		public void FromTurnsToDegreesAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Angle.Turns.ToDegrees(value);
+				var convertBack = Angle.Degrees.ToTurns(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(19.99, 7196.4)]
+		[TestCase(5.08, 1828.8)]
+		[TestCase(98.76, 35553.6)]
+		public void ConvertKnownTurnsToDegrees(double input, double expectation)
+		{
+			var result = Angle.Turns.ToDegrees(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTurnsToRadiansAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Angle.Turns.ToRadians(value);
+				var convertBack = Angle.Radians.ToTurns(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(90.9, 571.1415444226)]
+		[TestCase(12.0, 75.39822368616)]
+		[TestCase(3.3, 20.73451151369)]
+		public void ConvertKnownTurnsToRadians(double input, double expectation)
+		{
+			var result = Angle.Turns.ToRadians(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTurnsToGradiansAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Angle.Turns.ToGradians(value);
+				var convertBack = Angle.Gradians.ToTurns(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(55.55, 22220.0)]
+		[TestCase(8.1, 3240.0)]
+		[TestCase(1.1, 440.0)]
+		public void ConvertKnownTurnsToGradians(double input, double expectation)
+		{
+			var result = Angle.Turns.ToGradians(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTurnsToMilliradiansAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Angle.Turns.ToMilliradians(value);
+				var convertBack = Angle.Milliradians.ToTurns(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(12.0, 75398.22368616)]
+		[TestCase(81.25, 510508.8062083)]
+		[TestCase(36.6, 229964.5822428)]
+		public void ConvertKnownTurnsToMilliradians(double input, double expectation)
+		{
+			var result = Angle.Turns.ToMilliradians(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTurnsToMinuteOfArcAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Angle.Turns.ToMinuteOfArc(value);
+				var convertBack = Angle.MinuteOfArc.ToTurns(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.13, 154008.0)]
+		[TestCase(8.125, 175500.0)]
+		[TestCase(12.0, 259200.0)]
+		public void ConvertKnownTurnsToMinuteOfArc(double input, double expectation)
+		{
+			var result = Angle.Turns.ToMinuteOfArc(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromTurnsToSecondsOfArcAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Angle.Turns.ToSecondsOfArc(value);
+				var convertBack = Angle.SecondsOfArc.ToTurns(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.1999, 259070.4)]
+		[TestCase(0.08125, 105300.0)]
+		[TestCase(0.333, 431568.0)]
+		public void ConvertKnownTurnsToSecondsOfArc(double input, double expectation)
+		{
+			var result = Angle.Turns.ToSecondsOfArc(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 

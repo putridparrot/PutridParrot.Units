@@ -44,7 +44,7 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[TestCase(0.009, 9000.0)]
-		[TestCase(1e-5, 10.0)]
+		[TestCase(1.0e-5, 10.0)]
 		[TestCase(0.000065, 65.0)]
 		public void ConvertKnownGigahertzToKilohertz(double input, double expectation)
 		{
@@ -127,7 +127,7 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[TestCase(100900900.0, 0.1009009)]
-		[TestCase(9.0, 9e-9)]
+		[TestCase(9.0, 9.0e-9)]
 		[TestCase(90909090.0, 0.09090909)]
 		public void ConvertKnownHertzToGigahertz(double input, double expectation)
 		{

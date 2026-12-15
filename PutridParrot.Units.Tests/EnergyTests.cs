@@ -287,7 +287,7 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[TestCase(9000000.0, 0.356995242)]
-		[TestCase(12e6, 0.475993657)]
+		[TestCase(12.0e6, 0.475993657)]
 		[TestCase(100200300.0, 3.974558932)]
 		public void ConvertKnownCaloriesToUSTherms(double input, double expectation)
 		{
@@ -366,9 +366,9 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(0.0000091, 237800626261534.66)]
-		[TestCase(0.0008, 20905549561453600.0)]
-		[TestCase(0.00123, 32142282450734908.0)]
+		[TestCase(7.89e-15, 206043.1996039)]
+		[TestCase(4.5e-15, 117515.1328539)]
+		[TestCase(1.999e-14, 522028.3346112)]
 		public void ConvertKnownCaloriesToElectronvolts(double input, double expectation)
 		{
 			var result = Energy.Calories.ToElectronvolts(input);
@@ -409,9 +409,9 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(100200300400.0, 1.6053857310684e-11)]
-		[TestCase(123456789.0, 1.9779957413e-14)]
-		[TestCase(900800700600.0, 1.4432417722369e-10)]
+		[TestCase(1.5e+23, 5.743941087476)]
+		[TestCase(1.7e+23, 6.50979989914)]
+		[TestCase(9.09e+22, 3.480828299011)]
 		public void ConvertKnownElectronvoltsToKilocalories(double input, double expectation)
 		{
 			var result = Energy.Electronvolts.ToKilocalories(input);
@@ -489,9 +489,9 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(666333111999.0, 1.0118737258101e-10)]
-		[TestCase(999888777666555.0, 1.5184014791308327e-7)]
-		[TestCase(12345678901234.0, 1.874778227659974e-9)]
+		[TestCase(2.5e+27, 3.79733257079)]
+		[TestCase(1.7e+27, 2.582186148137)]
+		[TestCase(6.4e+27, 9.721171381223)]
 		public void ConvertKnownElectronvoltsToUSTherms(double input, double expectation)
 		{
 			var result = Energy.Electronvolts.ToUSTherms(input);
@@ -1098,9 +1098,9 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(0.0000000666, 1740388069688132.2)]
-		[TestCase(0.000002, 52263905996640608.0)]
-		[TestCase(0.000000999, 26105821045321988.0)]
+		[TestCase(8.1e-18, 211527.2391371)]
+		[TestCase(3.33e-17, 869611.9831192)]
+		[TestCase(6.7e-18, 174966.9755825)]
 		public void ConvertKnownKilocaloriesToElectronvolts(double input, double expectation)
 		{
 			var result = Energy.Kilocalories.ToElectronvolts(input);
@@ -1488,8 +1488,8 @@ namespace PutridParrot.Units.Tests
 		}
 
 		[TestCase(0.009, 949.3236)]
-		[TestCase(3.0, 316440.12)]
-		[TestCase(1.9, 200412.075)]
+		[TestCase(4.2195, 445074.5478)]
+		[TestCase(1.1, 116028.44)]
 		public void ConvertKnownUSThermsToKilojoules(double input, double expectation)
 		{
 			var result = Energy.USTherms.ToKilojoules(input);
@@ -1627,9 +1627,9 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(0.009, 700352.43389267)]
-		[TestCase(0.02, 1556338.74198)]
-		[TestCase(0.0003, 23345.081129)]
+		[TestCase(0.0081, 630166.6392981)]
+		[TestCase(0.0025, 194495.8763266)]
+		[TestCase(0.0015, 116697.5257959)]
 		public void ConvertKnownUSThermsToFootPounds(double input, double expectation)
 		{
 			var result = Energy.USTherms.ToFootPounds(input);
@@ -1647,9 +1647,9 @@ namespace PutridParrot.Units.Tests
 			}).QuickCheckThrowOnFailure();
 		}
 
-		[TestCase(0.0000009, 592520940098199000000.0)]
-		[TestCase(0.000000001339, 8.815394875460983E+17)]
-		[TestCase(0.0000000000666, 43846549567266728.0)]
+		[TestCase(1.999e-22, 131605.5390682)]
+		[TestCase(9.09e-22, 598446.398264)]
+		[TestCase(1.1e-21, 724192.5611555)]
 		public void ConvertKnownUSThermsToElectronvolts(double input, double expectation)
 		{
 			var result = Energy.USTherms.ToElectronvolts(input);

@@ -10,6 +10,212 @@ using PropertyAttribute = FsCheck.NUnit.PropertyAttribute;
 
 namespace PutridParrot.Units.Tests
 {
+	public class BtuPerHourTests
+	{
+		[Property]
+		public void FromBtuPerHourToMechanicalHorsePowerAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Power.BtuPerHour.ToMechanicalHorsePower(value);
+				var convertBack = Power.MechanicalHorsePower.ToBtuPerHour(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(19990.0, 7.856365430655)]
+		[TestCase(12000.0, 4.716177347066)]
+		[TestCase(4219.5, 1.658325859662)]
+		public void ConvertKnownBtuPerHourToMechanicalHorsePower(double input, double expectation)
+		{
+			var result = Power.BtuPerHour.ToMechanicalHorsePower(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBtuPerHourToMetricHorsePowerAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Power.BtuPerHour.ToMetricHorsePower(value);
+				var convertBack = Power.MetricHorsePower.ToBtuPerHour(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6400.0, 2.55018087944)]
+		[TestCase(4219.5, 1.6813262845)]
+		[TestCase(8125.0, 3.237534319602)]
+		public void ConvertKnownBtuPerHourToMetricHorsePower(double input, double expectation)
+		{
+			var result = Power.BtuPerHour.ToMetricHorsePower(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBtuPerHourToWattsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Power.BtuPerHour.ToWatts(value);
+				var convertBack = Power.Watts.ToBtuPerHour(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.0, 2.051497491206)]
+		[TestCase(123.4, 36.16497005925)]
+		[TestCase(90.9, 26.64016027866)]
+		public void ConvertKnownBtuPerHourToWatts(double input, double expectation)
+		{
+			var result = Power.BtuPerHour.ToWatts(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBtuPerHourToKilowattsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Power.BtuPerHour.ToKilowatts(value);
+				var convertBack = Power.Kilowatts.ToBtuPerHour(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4219.5, 1.236613380592)]
+		[TestCase(7130.0, 2.089596730328)]
+		[TestCase(6700.0, 1.963576170154)]
+		public void ConvertKnownBtuPerHourToKilowatts(double input, double expectation)
+		{
+			var result = Power.BtuPerHour.ToKilowatts(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromBtuPerHourToMegawattsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Power.BtuPerHour.ToMegawatts(value);
+				var convertBack = Power.Megawatts.ToBtuPerHour(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3.66e+6, 1.07264011683)]
+		[TestCase(9.876e+6, 2.894369889021)]
+		[TestCase(7.13e+6, 2.089596730328)]
+		public void ConvertKnownBtuPerHourToMegawatts(double input, double expectation)
+		{
+			var result = Power.BtuPerHour.ToMegawatts(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class KilowattsTests
+	{
+		[Property]
+		public void FromKilowattsToMechanicalHorsePowerAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Power.Kilowatts.ToMechanicalHorsePower(value);
+				var convertBack = Power.MechanicalHorsePower.ToKilowatts(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5, 3.352555223988)]
+		[TestCase(7.0, 9.387154627165)]
+		[TestCase(90.9, 121.8989079442)]
+		public void ConvertKnownKilowattsToMechanicalHorsePower(double input, double expectation)
+		{
+			var result = Power.Kilowatts.ToMechanicalHorsePower(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilowattsToMetricHorsePowerAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Power.Kilowatts.ToMetricHorsePower(value);
+				var convertBack = Power.MetricHorsePower.ToKilowatts(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(90.9, 123.5896050129)]
+		[TestCase(12.0, 16.31545940765)]
+		[TestCase(71.3, 96.94102131377)]
+		public void ConvertKnownKilowattsToMetricHorsePower(double input, double expectation)
+		{
+			var result = Power.Kilowatts.ToMetricHorsePower(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilowattsToWattsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Power.Kilowatts.ToWatts(value);
+				var convertBack = Power.Watts.ToKilowatts(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(19.99, 19990.0)]
+		[TestCase(3.3, 3300.0)]
+		[TestCase(2.5, 2500.0)]
+		public void ConvertKnownKilowattsToWatts(double input, double expectation)
+		{
+			var result = Power.Kilowatts.ToWatts(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilowattsToMegawattsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Power.Kilowatts.ToMegawatts(value);
+				var convertBack = Power.Megawatts.ToKilowatts(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(3300.0, 3.3)]
+		[TestCase(1500.0, 1.5)]
+		[TestCase(5080.0, 5.08)]
+		public void ConvertKnownKilowattsToMegawatts(double input, double expectation)
+		{
+			var result = Power.Kilowatts.ToMegawatts(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromKilowattsToBtuPerHourAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Power.Kilowatts.ToBtuPerHour(value);
+				var convertBack = Power.BtuPerHour.ToKilowatts(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(64.0, 218377.0645202)]
+		[TestCase(36.6, 124884.3837725)]
+		[TestCase(2.5, 8530.35408282)]
+		public void ConvertKnownKilowattsToBtuPerHour(double input, double expectation)
+		{
+			var result = Power.Kilowatts.ToBtuPerHour(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
 	public class MechanicalHorsePowerTests
 	{
 		[Property]
@@ -29,6 +235,189 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownMechanicalHorsePowerToMetricHorsePower(double input, double expectation)
 		{
 			var result = Power.MechanicalHorsePower.ToMetricHorsePower(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMechanicalHorsePowerToWattsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Power.MechanicalHorsePower.ToWatts(value);
+				var convertBack = Power.Watts.ToMechanicalHorsePower(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5, 1864.249678956)]
+		[TestCase(150.0, 111854.9807373)]
+		[TestCase(12.0, 8948.398458987)]
+		public void ConvertKnownMechanicalHorsePowerToWatts(double input, double expectation)
+		{
+			var result = Power.MechanicalHorsePower.ToWatts(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMechanicalHorsePowerToKilowattsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Power.MechanicalHorsePower.ToKilowatts(value);
+				var convertBack = Power.Kilowatts.ToMechanicalHorsePower(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(6.7, 4.996189139601)]
+		[TestCase(333.0, 248.3180572369)]
+		[TestCase(55.55, 41.4236278664)]
+		public void ConvertKnownMechanicalHorsePowerToKilowatts(double input, double expectation)
+		{
+			var result = Power.MechanicalHorsePower.ToKilowatts(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMechanicalHorsePowerToMegawattsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Power.MechanicalHorsePower.ToMegawatts(value);
+				var convertBack = Power.Megawatts.ToMechanicalHorsePower(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(4500.0, 3.35564942212)]
+		[TestCase(6400.0, 4.772479178127)]
+		[TestCase(1500.0, 1.118549807373)]
+		public void ConvertKnownMechanicalHorsePowerToMegawatts(double input, double expectation)
+		{
+			var result = Power.MechanicalHorsePower.ToMegawatts(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMechanicalHorsePowerToBtuPerHourAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Power.MechanicalHorsePower.ToBtuPerHour(value);
+				var convertBack = Power.BtuPerHour.ToMechanicalHorsePower(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(81.25, 206735.2281836)]
+		[TestCase(150.0, 381665.0366466)]
+		[TestCase(333.0, 847296.3813555)]
+		public void ConvertKnownMechanicalHorsePowerToBtuPerHour(double input, double expectation)
+		{
+			var result = Power.MechanicalHorsePower.ToBtuPerHour(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class MegawattsTests
+	{
+		[Property]
+		public void FromMegawattsToMechanicalHorsePowerAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Power.Megawatts.ToMechanicalHorsePower(value);
+				var convertBack = Power.MechanicalHorsePower.ToMegawatts(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7.89, 10580.6642869)]
+		[TestCase(8.1, 10862.27892572)]
+		[TestCase(90.9, 121898.9079442)]
+		public void ConvertKnownMegawattsToMechanicalHorsePower(double input, double expectation)
+		{
+			var result = Power.Megawatts.ToMechanicalHorsePower(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegawattsToMetricHorsePowerAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Power.Megawatts.ToMetricHorsePower(value);
+				var convertBack = Power.MetricHorsePower.ToMegawatts(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(12.0, 16315.45940765)]
+		[TestCase(333.0, 452753.9985622)]
+		[TestCase(123.4, 167777.3075753)]
+		public void ConvertKnownMegawattsToMetricHorsePower(double input, double expectation)
+		{
+			var result = Power.Megawatts.ToMetricHorsePower(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegawattsToWattsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Power.Megawatts.ToWatts(value);
+				var convertBack = Power.Watts.ToMegawatts(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.45, 450000.0)]
+		[TestCase(0.17, 170000.0)]
+		[TestCase(0.8125, 812500.0)]
+		public void ConvertKnownMegawattsToWatts(double input, double expectation)
+		{
+			var result = Power.Megawatts.ToWatts(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegawattsToKilowattsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Power.Megawatts.ToKilowatts(value);
+				var convertBack = Power.Kilowatts.ToMegawatts(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(71.3, 71300.0)]
+		[TestCase(90.9, 90900.0)]
+		[TestCase(7.89, 7890.0)]
+		public void ConvertKnownMegawattsToKilowatts(double input, double expectation)
+		{
+			var result = Power.Megawatts.ToKilowatts(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMegawattsToBtuPerHourAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Power.Megawatts.ToBtuPerHour(value);
+				var convertBack = Power.BtuPerHour.ToMegawatts(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(0.05555, 189544.4677203)]
+		[TestCase(0.1999, 682087.1124623)]
+		[TestCase(0.081, 276383.4722834)]
+		public void ConvertKnownMegawattsToBtuPerHour(double input, double expectation)
+		{
+			var result = Power.Megawatts.ToBtuPerHour(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
@@ -52,6 +441,189 @@ namespace PutridParrot.Units.Tests
 		public void ConvertKnownMetricHorsePowerToMechanicalHorsePower(double input, double expectation)
 		{
 			var result = Power.MetricHorsePower.ToMechanicalHorsePower(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMetricHorsePowerToWattsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Power.MetricHorsePower.ToWatts(value);
+				var convertBack = Power.Watts.ToMetricHorsePower(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(2.5, 1838.746875)]
+		[TestCase(5.08, 3736.33365)]
+		[TestCase(42.195, 31034.36975625)]
+		public void ConvertKnownMetricHorsePowerToWatts(double input, double expectation)
+		{
+			var result = Power.MetricHorsePower.ToWatts(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMetricHorsePowerToKilowattsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Power.MetricHorsePower.ToKilowatts(value);
+				var convertBack = Power.Kilowatts.ToMetricHorsePower(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(17.0, 12.50347875)]
+		[TestCase(4.5, 3.309744375)]
+		[TestCase(55.55, 40.8569555625)]
+		public void ConvertKnownMetricHorsePowerToKilowatts(double input, double expectation)
+		{
+			var result = Power.MetricHorsePower.ToKilowatts(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMetricHorsePowerToMegawattsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Power.MetricHorsePower.ToMegawatts(value);
+				var convertBack = Power.Megawatts.ToMetricHorsePower(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(5080.0, 3.73633365)]
+		[TestCase(1999.0, 1.47026200125)]
+		[TestCase(6400.0, 4.707192)]
+		public void ConvertKnownMetricHorsePowerToMegawatts(double input, double expectation)
+		{
+			var result = Power.MetricHorsePower.ToMegawatts(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromMetricHorsePowerToBtuPerHourAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Power.MetricHorsePower.ToBtuPerHour(value);
+				var convertBack = Power.BtuPerHour.ToMetricHorsePower(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(123.4, 309687.836799)]
+		[TestCase(3.3, 8281.765489762)]
+		[TestCase(64.0, 160616.0579833)]
+		public void ConvertKnownMetricHorsePowerToBtuPerHour(double input, double expectation)
+		{
+			var result = Power.MetricHorsePower.ToBtuPerHour(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+	}
+	public class WattsTests
+	{
+		[Property]
+		public void FromWattsToMechanicalHorsePowerAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Power.Watts.ToMechanicalHorsePower(value);
+				var convertBack = Power.MechanicalHorsePower.ToWatts(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(812.5, 1.089580447796)]
+		[TestCase(6400.0, 8.582541373408)]
+		[TestCase(987.6, 1.324393415684)]
+		public void ConvertKnownWattsToMechanicalHorsePower(double input, double expectation)
+		{
+			var result = Power.Watts.ToMechanicalHorsePower(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromWattsToMetricHorsePowerAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Power.Watts.ToMetricHorsePower(value);
+				var convertBack = Power.MetricHorsePower.ToWatts(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1200.0, 1.631545940765)]
+		[TestCase(5080.0, 6.906877815904)]
+		[TestCase(3660.0, 4.976215119332)]
+		public void ConvertKnownWattsToMetricHorsePower(double input, double expectation)
+		{
+			var result = Power.Watts.ToMetricHorsePower(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromWattsToKilowattsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Power.Watts.ToKilowatts(value);
+				var convertBack = Power.Kilowatts.ToWatts(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(7000.0, 7.0)]
+		[TestCase(3660.0, 3.66)]
+		[TestCase(1100.0, 1.1)]
+		public void ConvertKnownWattsToKilowatts(double input, double expectation)
+		{
+			var result = Power.Watts.ToKilowatts(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromWattsToMegawattsAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Power.Watts.ToMegawatts(value);
+				var convertBack = Power.Megawatts.ToWatts(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(1.2e+6, 1.2)]
+		[TestCase(6.4e+6, 6.4)]
+		[TestCase(9.09e+6, 9.09)]
+		public void ConvertKnownWattsToMegawatts(double input, double expectation)
+		{
+			var result = Power.Watts.ToMegawatts(input);
+			Assert.AreEqual(expectation, result, 0.01);
+		}
+
+		[Property]
+		public void FromWattsToBtuPerHourAndBack()
+		{
+			Prop.ForAll<int>(value =>
+			{
+				var convertTo = Power.Watts.ToBtuPerHour(value);
+				var convertBack = Power.BtuPerHour.ToWatts(convertTo);
+				return Is.EqualTo(convertBack).Within(0.01).ApplyTo(value).IsSuccess;
+			}).QuickCheckThrowOnFailure();
+		}
+
+		[TestCase(150.0, 511.8212449692)]
+		[TestCase(3.3, 11.26006738932)]
+		[TestCase(6.7, 22.86134894196)]
+		public void ConvertKnownWattsToBtuPerHour(double input, double expectation)
+		{
+			var result = Power.Watts.ToBtuPerHour(input);
 			Assert.AreEqual(expectation, result, 0.01);
 		}
 
